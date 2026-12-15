@@ -1,0 +1,40 @@
+// Orders placed through Stripe Checkout. Amounts are integer cents.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Order {
+  id               String   @id @default(cuid())
+  stripeSessionId  String   @unique
+  stripeCustomerId String?
+  email            String
+  customerName     String?
+  phone            String?
+  /// [{ sku, name, quantity, unitAmount }]
+  items            Json
+  subtotal         Int
+  tax              Int
+  shipping         Int
+  total            Int
+  currency         String   @default("usd")
+  shippingAddress  Json?
+  hasFreight       Boolean  @default(false)
+  /// "pending" | "paid" | "failed"
+  status           String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+/// Stripe webhook event ids already handled, so a redelivery is a no-op.
+model ProcessedEvent {
+  id        String   @id
+  createdAt DateTime @default(now())
+}
