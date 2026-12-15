@@ -4,6 +4,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar from "@/components/FilterSidebar";
 import { products, getCategoryBySlug } from "@/lib/products";
+import { isBuyable } from "@/lib/purchasable";
 
 export const metadata: Metadata = {
   title: "Lab Equipment & Supplies Catalog",
@@ -12,14 +13,15 @@ export const metadata: Metadata = {
 };
 
 interface Props {
-  searchParams: Promise<{ category?: string; application?: string; price?: string; q?: string }>;
+  searchParams: Promise<{ category?: string; application?: string; price?: string; q?: string; buyable?: string }>;
 }
 
 export default async function ProductsPage({ searchParams }: Props) {
-  const { category, q } = await searchParams;
+  const { category, q, buyable } = await searchParams;
 
   const filtered = products.filter((p) => {
     if (category && p.categorySlug !== category) return false;
+    if (buyable === "1" && !isBuyable(p)) return false;
     if (q) {
       const query = q.toLowerCase();
       return (

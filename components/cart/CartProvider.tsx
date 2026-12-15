@@ -1,0 +1,161 @@
+"use client";
+
+import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore } from "react";
+import {
+  CART_STORAGE_KEY,
+  cartCount,
+  cartHasFreight,
+  cartReducer,
+  cartSubtotal,
+  parseStoredCart,
+  type CartAction,
+  type CartLine,
+} from "@/lib/cart";
+
+/* ── Browser-side cart store ───────────────────────────────────────────────
+   The cart lives in localStorage and is read through useSyncExternalStore, so
+   the server render and first client render agree (empty cart) and the saved
+   cart appears right after hydration without a state-setting effect. */
+
+const EMPTY: CartLine[] = [];
+let cached: CartLine[] | null = null;
+const listeners = new Set<() => void>();
+
+function readStorage(): CartLine[] {
+  try {
+    return parseStoredCart(window.localStorage.getItem(CART_STORAGE_KEY));
+  } catch {
+    return []; // storage blocked (private mode, disabled cookies)
+  }
+}
+
+function getLines(): CartLine[] {
+  if (cached === null) cached = readStorage();
+  return cached;
+}
+
+function dispatch(action: CartAction): void {
+  cached = cartReducer(getLines(), action);
+  try {
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cached));
+  } catch {
+    // The cart still works for this page view; it just will not persist.
+  }
+  listeners.forEach((notify) => notify());
+}
+
+function subscribe(notify: () => void): () => void {
+  listeners.add(notify);
+  // Keep tabs in step when the cart changes in another one.
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== null && event.key !== CART_STORAGE_KEY) return;
+    cached = readStorage();
+    notify();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(notify);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+const getServerLines = () => EMPTY;
+
+/* ── Context ──────────────────────────────────────────────────────────────── */
+
+interface CartContextValue {
+  lines: CartLine[];
+  count: number;
+  subtotal: number;
+  hasFreight: boolean;
+  isOpen: boolean;
+  open: () => void;
+  close: () => void;
+  add: (sku: string, quantity?: number) => void;
+  setQuantity: (sku: string, quantity: number) => void;
+  remove: (sku: string) => void;
+  clear: () => void;
+  /** Sends the cart to the server and redirects to Stripe Checkout. */
+  checkout: () => Promise<void>;
+  error: string | null;
+  pending: boolean;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+const GENERIC_CHECKOUT_ERROR = "We couldn't start checkout. Please try again, or request a quote.";
+
+export function CartProvider({ children }: { children: React.ReactNode }) {
+  const lines = useSyncExternalStore(subscribe, getLines, getServerLines);
+  const [isOpen, setIsOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  const open = useCallback(() => setIsOpen(true), []);
+  const close = useCallback(() => setIsOpen(false), []);
+
+  const change = useCallback((action: CartAction) => {
+    setError(null);
+    dispatch(action);
+  }, []);
+
+  const add = useCallback((sku: string, quantity?: number) => change({ type: "add", sku, quantity }), [change]);
+  const setQuantity = useCallback(
+    (sku: string, quantity: number) => change({ type: "setQuantity", sku, quantity }),
+    [change],
+  );
+  const remove = useCallback((sku: string) => change({ type: "remove", sku }), [change]);
+  const clear = useCallback(() => change({ type: "clear" }), [change]);
+
+  const checkout = useCallback(async () => {
+    // Read the store directly so "Buy Now" (add, then checkout) sees the new line.
+    const items = getLines();
+    if (items.length === 0) return;
+    setPending(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items }),
+      });
+      const data: { url?: unknown; error?: unknown } = await response.json().catch(() => ({}));
+      if (response.ok && typeof data.url === "string") {
+        window.location.assign(data.url);
+        return; // stay "pending" while the browser leaves for Stripe
+      }
+      setError(typeof data.error === "string" ? data.error : GENERIC_CHECKOUT_ERROR);
+    } catch {
+      setError(GENERIC_CHECKOUT_ERROR);
+    }
+    setPending(false);
+  }, []);
+
+  const value = useMemo<CartContextValue>(
+    () => ({
+      lines,
+      count: cartCount(lines),
+      subtotal: cartSubtotal(lines),
+      hasFreight: cartHasFreight(lines),
+      isOpen,
+      open,
+      close,
+      add,
+      setQuantity,
+      remove,
+      clear,
+      checkout,
+      error,
+      pending,
+    }),
+    [lines, isOpen, open, close, add, setQuantity, remove, clear, checkout, error, pending],
+  );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+export function useCart(): CartContextValue {
+  const value = useContext(CartContext);
+  if (!value) throw new Error("useCart must be used inside <CartProvider>");
+  return value;
+}

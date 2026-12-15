@@ -1,0 +1,17 @@
+/**
+ * Store wording that has to read the same everywhere it appears: the cart, the
+ * product pages, Stripe Checkout, the confirmation email and the policy pages.
+ */
+
+export const FREIGHT_NOTICE =
+  "Freight is quoted and billed separately after your order. If you don't accept the freight quote, you can cancel for a full refund any time before your order ships.";
+
+export const FREIGHT_SHIPPING_OPTION_NAME = "Freight — quoted and billed separately";
+
+export const TAX_EXEMPT_NOTICE = "Tax-exempt or buying for resale? Request a quote.";
+
+export const TAX_NOTICE = "Sales tax calculated at checkout";
+
+export const NO_STRIPE_MESSAGE = "Online checkout is not available yet — request a quote";
+
+export const OUT_OF_STOCK_NOTICE = "Out of stock online";

@@ -26,6 +26,7 @@ export default function FilterSidebar() {
   const current      = searchParams.get("category") ?? "";
   const currentPrice = searchParams.get("price") ?? "";
   const currentApp   = searchParams.get("application") ?? "";
+  const buyableOnly  = searchParams.get("buyable") === "1";
 
   function navigate(key: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
@@ -39,6 +40,22 @@ export default function FilterSidebar() {
 
   return (
     <aside aria-label="Product filters" className="space-y-8">
+      {/* Availability */}
+      <section aria-labelledby="filter-availability">
+        <h3 id="filter-availability" className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">
+          Availability
+        </h3>
+        <label className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-slate-600 hover:bg-slate-50 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={buyableOnly}
+            onChange={() => navigate("buyable", "1")}
+            className="h-4 w-4 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+          />
+          Available to buy online
+        </label>
+      </section>
+
       {/* Category */}
       <section aria-labelledby="filter-category">
         <h3 id="filter-category" className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">

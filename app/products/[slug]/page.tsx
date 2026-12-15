@@ -5,7 +5,10 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
 import QuoteForm from "@/components/QuoteForm";
+import AddToCartButton from "@/components/cart/AddToCartButton";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
+import { displayPrice, getPurchasable, isBuyable } from "@/lib/purchasable";
+import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -34,6 +37,14 @@ export default async function ProductDetailPage({ params }: Props) {
   if (!product) notFound();
 
   const related = getRelatedProducts(product, 4);
+
+  // What can be bought online from this page (see lib/purchasable.ts).
+  const buyable = isBuyable(product);
+  const hasVariants = (product.variants?.length ?? 0) > 0;
+  const ownItem = getPurchasable(product.sku);
+  const singleItem = !hasVariants && ownItem?.productId === product.id ? ownItem : undefined;
+  const hasAnyPrice = product.price !== undefined || hasVariants;
+  const outOfStock = hasAnyPrice && product.purchaseMode !== "quote" && !product.inStock;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -123,17 +134,47 @@ export default async function ProductDetailPage({ params }: Props) {
               </div>
 
               {/* Quote CTA */}
+              {buyable && (
+                <p className="text-2xl font-bold text-brand-navy mb-4">{displayPrice(product)}</p>
+              )}
+              {outOfStock && (
+                <p className="text-sm font-semibold text-slate-500 mb-4">{OUT_OF_STOCK_NOTICE}</p>
+              )}
               <div className="flex gap-3 flex-wrap">
-                <Link
-                  href={`/request-quote?product=${encodeURIComponent(product.name)}&sku=${product.sku}`}
-                  className="btn-primary px-6 py-3"
-                >
-                  Request a Quote
-                </Link>
+                {singleItem && (
+                  <>
+                    <AddToCartButton sku={singleItem.sku} />
+                    <AddToCartButton sku={singleItem.sku} buyNow className="btn-outline px-6 py-3" />
+                  </>
+                )}
+                {buyable && !singleItem && (
+                  <a href="#models-heading" className="btn-primary px-6 py-3">
+                    Choose a Model
+                  </a>
+                )}
+                {product.purchaseMode !== "buy" && (
+                  <Link
+                    href={`/request-quote?product=${encodeURIComponent(product.name)}&sku=${product.sku}`}
+                    className={buyable ? "btn-outline px-6 py-3" : "btn-primary px-6 py-3"}
+                  >
+                    Request a Quote
+                  </Link>
+                )}
                 <Link href="/contact" className="btn-outline px-6 py-3">
                   Ask a Question
                 </Link>
               </div>
+              {buyable && (
+                <div className="mt-4 space-y-1 text-xs text-slate-500">
+                  {product.shippingClass === "freight" && <p>{FREIGHT_NOTICE}</p>}
+                  {product.leadTimeDays !== undefined && <p>Typical lead time: {product.leadTimeDays} days.</p>}
+                  <p>
+                    <Link href="/request-quote" className="underline underline-offset-2 hover:text-brand-navy">
+                      {TAX_EXEMPT_NOTICE}
+                    </Link>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
 
@@ -165,7 +206,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
                 {product.models && product.models.length > 0 && (
                   <section aria-labelledby="models-heading">
-                    <h2 id="models-heading" className="text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
+                    <h2 id="models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
                     <div className="rounded-xl border border-slate-100 overflow-x-auto">
                       <table className="w-full text-sm min-w-[640px]" aria-label={`${product.name} models and pricing`}>
                         <thead>
@@ -176,6 +217,7 @@ export default async function ProductDetailPage({ params }: Props) {
                             <th className="px-4 py-3 font-medium text-right">115V Price</th>
                             <th className="px-4 py-3 font-medium">230V SKU</th>
                             <th className="px-4 py-3 font-medium text-right">230V Price</th>
+                            {buyable && <th className="px-4 py-3 font-medium text-center">Buy</th>}
                             <th className="px-4 py-3 font-medium text-center">Quote</th>
                           </tr>
                         </thead>
@@ -188,6 +230,26 @@ export default async function ProductDetailPage({ params }: Props) {
                               <td className="px-4 py-3 text-slate-700 text-right">${m.price_115v_usd.toLocaleString()}</td>
                               <td className="px-4 py-3 font-mono text-xs text-slate-500">{m.sku_230v}</td>
                               <td className="px-4 py-3 text-slate-700 text-right">${m.price_230v_usd.toLocaleString()}</td>
+                              {buyable && (
+                                <td className="px-4 py-3">
+                                  <div className="flex items-center justify-center gap-2">
+                                    {[
+                                      { sku: m.sku_115v, volts: "115V" },
+                                      { sku: m.sku_230v, volts: "230V" },
+                                    ].map(({ sku, volts }) =>
+                                      getPurchasable(sku) ? (
+                                        <AddToCartButton
+                                          key={sku}
+                                          sku={sku}
+                                          label={`Add ${volts}`}
+                                          ariaLabel={`Add ${sku} (${volts}) to cart`}
+                                          className="inline-flex items-center whitespace-nowrap rounded-md border border-navy-900/20 bg-white px-3 py-2 text-xs font-semibold text-brand-navy hover:border-cyan-500 hover:text-cyan-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                                        />
+                                      ) : null,
+                                    )}
+                                  </div>
+                                </td>
+                              )}
                               <td className="px-4 py-3 text-center">
                                 <Link
                                   href={`/request-quote?product=${encodeURIComponent(product.name + " — " + m.sku_115v)}&sku=${m.sku_115v}`}

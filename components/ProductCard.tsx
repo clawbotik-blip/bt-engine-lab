@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Product } from "@/lib/products";
+import { displayPrice, isBuyable } from "@/lib/purchasable";
 
 interface Props {
   product: Product;
@@ -12,6 +13,7 @@ interface Props {
 
 export default function ProductCard({ product, index = 0 }: Props) {
   const firstSpec = Object.entries(product.specifications)[0];
+  const buyable = isBuyable(product);
 
   return (
     <motion.article
@@ -50,6 +52,10 @@ export default function ProductCard({ product, index = 0 }: Props) {
             {firstSpec[1]}
           </p>
         )}
+
+        <p className={`mt-3 text-sm font-semibold ${buyable ? "text-brand-navy" : "text-slate-400"}`}>
+          {displayPrice(product)}
+        </p>
 
         <div className="mt-auto pt-4 flex items-center justify-between">
           <Link
