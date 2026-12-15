@@ -64,7 +64,7 @@ export default function ValuePropGrid() {
             Built for Serious Research
           </h2>
           <p className="mt-4 text-slate-500 max-w-xl mx-auto">
-            We're a specialist supplier — not a general catalog. Everything we carry is chosen to support rigorous life science work.
+            We&apos;re a specialist supplier — not a general catalog. Everything we carry is chosen to support rigorous life science work.
           </p>
         </motion.div>
 

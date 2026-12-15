@@ -63,9 +63,9 @@ export default function ResourcesPage() {
           />
           {/* Category filters */}
           <div className="mt-8 flex flex-wrap gap-2">
-            <a href="/resources" className="px-4 py-1.5 rounded-full bg-navy-900 text-white text-xs font-semibold">
+            <Link href="/resources" className="px-4 py-1.5 rounded-full bg-navy-900 text-white text-xs font-semibold">
               All
-            </a>
+            </Link>
             {categories.map((cat) => (
               <a
                 key={cat.value}

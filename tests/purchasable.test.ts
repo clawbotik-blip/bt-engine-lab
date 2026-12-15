@@ -1,0 +1,135 @@
+import { describe, expect, it } from "vitest";
+import { getProductBySlug, variantsFromModels, type Product } from "@/lib/products";
+import {
+  displayPrice,
+  formatCents,
+  getPurchasable,
+  isBuyable,
+  listPurchasable,
+  purchasablesFor,
+} from "@/lib/purchasable";
+
+function productBySlug(slug: string): Product {
+  const product = getProductBySlug(slug);
+  if (!product) throw new Error(`missing product ${slug}`);
+  return product;
+}
+
+describe("getPurchasable", () => {
+  it("prices an incubator model in cents with freight shipping", () => {
+    expect(getPurchasable("SCO2W")).toMatchObject({
+      productId: "inc-001",
+      productSlug: "sco-co2-incubators",
+      sku: "SCO2W",
+      price: 418800,
+      currency: "usd",
+      shippingClass: "freight",
+    });
+  });
+
+  it("prices the 230V variant separately", () => {
+    expect(getPurchasable("SCO2W-2")?.price).toBe(460800);
+    expect(getPurchasable("SCO58-2")?.price).toBe(1797600);
+  });
+
+  it("names a variant by series, model, type, capacity and voltage", () => {
+    expect(getPurchasable("SCO2W")?.name).toBe(
+      "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
+    );
+  });
+
+  it("returns undefined for an unpriced, quote-only product", () => {
+    expect(getPurchasable("BP-TPEX-100")).toBeUndefined();
+  });
+
+  it("returns undefined for unknown and empty SKUs", () => {
+    expect(getPurchasable("nope")).toBeUndefined();
+    expect(getPurchasable("")).toBeUndefined();
+  });
+});
+
+describe("listPurchasable", () => {
+  it("lists every incubator model in both voltages", () => {
+    expect(listPurchasable()).toHaveLength(52);
+  });
+
+  it("has only positive integer cent prices", () => {
+    expect(listPurchasable().every((p) => Number.isInteger(p.price) && p.price > 0)).toBe(true);
+  });
+
+  it("has unique SKUs", () => {
+    const skus = listPurchasable().map((p) => p.sku);
+    expect(new Set(skus).size).toBe(skus.length);
+  });
+});
+
+describe("purchasablesFor", () => {
+  const priced: Product = {
+    ...productBySlug("protein-extraction-kit-total"),
+    purchaseMode: "buy",
+    price: 24900,
+    inStock: true,
+  };
+
+  it("makes a single-price product purchasable under its own SKU and name", () => {
+    expect(purchasablesFor(priced)).toEqual([
+      {
+        productId: priced.id,
+        productSlug: priced.slug,
+        sku: "BP-TPEX-100",
+        name: "TotalExtract Protein Extraction Kit",
+        price: 24900,
+        currency: "usd",
+        shippingClass: "parcel",
+      },
+    ]);
+    expect(isBuyable(priced)).toBe(true);
+  });
+
+  it("refuses a priced product that is quote-only", () => {
+    expect(purchasablesFor({ ...priced, purchaseMode: "quote" })).toEqual([]);
+    expect(isBuyable({ ...priced, purchaseMode: "quote" })).toBe(false);
+  });
+
+  it("refuses a priced product that is out of stock", () => {
+    expect(purchasablesFor({ ...priced, inStock: false })).toEqual([]);
+  });
+
+  it("refuses non-integer and non-positive prices", () => {
+    expect(purchasablesFor({ ...priced, price: 0 })).toEqual([]);
+    expect(purchasablesFor({ ...priced, price: 249.5 })).toEqual([]);
+  });
+});
+
+describe("variantsFromModels", () => {
+  it("yields a 115V and a 230V variant per model", () => {
+    expect(
+      variantsFromModels([
+        { type: "Air Jacket", capacity_cuft: 5, sku_115v: "A", price_115v_usd: 5000, sku_230v: "A-2", price_230v_usd: 5695 },
+      ]),
+    ).toEqual([
+      { sku: "A", label: "A (Air Jacket, 5 cu.ft, 115V)", price: 500000 },
+      { sku: "A-2", label: "A-2 (Air Jacket, 5 cu.ft, 230V)", price: 569500 },
+    ]);
+  });
+});
+
+describe("price display", () => {
+  it("formats cents as dollars", () => {
+    expect(formatCents(418800)).toBe("$4,188.00");
+    expect(formatCents(0)).toBe("$0.00");
+  });
+
+  it("shows the lowest variant price with From", () => {
+    expect(displayPrice(productBySlug("sco-co2-incubators"))).toBe("From $4,188.00");
+  });
+
+  it("shows Quote only for an unpriced product", () => {
+    expect(displayPrice(productBySlug("protein-extraction-kit-total"))).toBe("Quote only");
+  });
+
+  it("marks the catalog's buyable products", () => {
+    expect(isBuyable(productBySlug("sco-co2-incubators"))).toBe(true);
+    expect(isBuyable(productBySlug("nexera-uhplc-system"))).toBe(false);
+  });
+});

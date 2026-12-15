@@ -16,16 +16,17 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false);
-  const [menuOpen, setMenuOpen]   = useState(false);
   const pathname = usePathname();
+  // The menu is open only for the page it was opened on, so navigating closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const menuOpen = menuOpenOn === pathname;
+  const setMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   const isHome = pathname === "/";
 
@@ -81,7 +82,7 @@ export default function Navbar() {
 
             {/* Hamburger */}
             <button
-              onClick={() => setMenuOpen((o) => !o)}
+              onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className={`lg:hidden p-2 rounded-md transition-colors ${

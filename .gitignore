@@ -1,5 +1,6 @@
 # Next.js
 .next/
+tsconfig.tsbuildinfo
 out/
 
 # Dependencies

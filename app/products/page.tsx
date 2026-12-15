@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar from "@/components/FilterSidebar";
 import { products, getCategoryBySlug } from "@/lib/products";
@@ -84,7 +85,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             ) : (
               <div className="rounded-xl border border-slate-100 bg-brand-light p-16 text-center">
                 <p className="text-slate-500 mb-4">No products match your filters.</p>
-                <a href="/products" className="btn-outline text-sm">Clear filters</a>
+                <Link href="/products" className="btn-outline text-sm">Clear filters</Link>
               </div>
             )}
           </div>

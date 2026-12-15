@@ -23,6 +23,62 @@ export interface Product {
   featured: boolean;
   datasheetUrl?: string;
   models?: IncubatorModel[];
+  /** "buy" = cart only, "quote" = quote only, "both" = cart and quote. */
+  purchaseMode: PurchaseMode;
+  goodsType: GoodsType;
+  shippingClass: ShippingClass;
+  inStock: boolean;
+  leadTimeDays?: number;
+  currency: "usd";
+  /** Price in cents, for products sold as a single item. */
+  price?: number;
+  /** Individually purchasable models, each with its own SKU and price in cents. */
+  variants?: ProductVariant[];
+}
+
+export type PurchaseMode = "buy" | "quote" | "both";
+export type GoodsType = "equipment" | "consumables";
+export type ShippingClass = "parcel" | "freight";
+
+export interface ProductVariant {
+  sku: string;
+  label: string;
+  /** Price in cents. */
+  price: number;
+}
+
+/**
+ * What a catalog entry has to spell out. The purchase fields are optional here
+ * and filled in by `withPurchaseDefaults`, so adding a `price` to an entry is
+ * all it takes to make it buyable.
+ */
+type ProductSource = Omit<Product, "purchaseMode" | "goodsType" | "shippingClass" | "inStock" | "currency"> &
+  Partial<Pick<Product, "purchaseMode" | "goodsType" | "shippingClass" | "inStock">>;
+
+const CONSUMABLE_CATEGORY_SLUGS = new Set(["consumables-reagents", "sample-prep", "mass-spectrometry"]);
+
+export function variantsFromModels(models: IncubatorModel[]): ProductVariant[] {
+  return models.flatMap((m) => [
+    { sku: m.sku_115v, label: `${m.sku_115v} (${m.type}, ${m.capacity_cuft} cu.ft, 115V)`, price: m.price_115v_usd * 100 },
+    { sku: m.sku_230v, label: `${m.sku_230v} (${m.type}, ${m.capacity_cuft} cu.ft, 230V)`, price: m.price_230v_usd * 100 },
+  ]);
+}
+
+function withPurchaseDefaults(source: ProductSource): Product {
+  const goodsType: GoodsType =
+    source.goodsType ?? (CONSUMABLE_CATEGORY_SLUGS.has(source.categorySlug) ? "consumables" : "equipment");
+  const variants = source.variants ?? (source.models ? variantsFromModels(source.models) : undefined);
+  const hasPrice = source.price !== undefined || (variants !== undefined && variants.length > 0);
+  const defaultMode: PurchaseMode = !hasPrice ? "quote" : goodsType === "consumables" ? "buy" : "both";
+  return {
+    ...source,
+    variants,
+    goodsType,
+    purchaseMode: source.purchaseMode ?? defaultMode,
+    shippingClass: source.shippingClass ?? (goodsType === "consumables" ? "parcel" : "freight"),
+    inStock: source.inStock ?? true,
+    currency: "usd",
+  };
 }
 
 export interface Category {
@@ -85,7 +141,7 @@ export const categories: Category[] = [
   },
 ];
 
-export const products: Product[] = [
+const catalog: ProductSource[] = [
   {
     id: "pro-001",
     slug: "ultra-proteome-analyzer-x500",
@@ -399,6 +455,8 @@ export const products: Product[] = [
     ],
   },
 ];
+
+export const products: Product[] = catalog.map(withPurchaseDefaults);
 
 export function getFeaturedProducts(): Product[] {
   return products.filter((p) => p.featured);

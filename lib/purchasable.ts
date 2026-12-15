@@ -1,0 +1,79 @@
+import { products, type Product, type ShippingClass } from "@/lib/products";
+
+/**
+ * One thing a buyer can put in the cart. This is the only source of truth for
+ * what may be bought and at what price: the cart UI and the checkout API both
+ * read it, and neither accepts a price from anywhere else.
+ */
+export interface Purchasable {
+  productId: string;
+  productSlug: string;
+  sku: string;
+  name: string;
+  /** Price in cents. */
+  price: number;
+  currency: "usd";
+  shippingClass: ShippingClass;
+}
+
+function isValidPrice(price: number | undefined): price is number {
+  return typeof price === "number" && Number.isInteger(price) && price > 0;
+}
+
+/** The purchasable items a product yields; empty when it cannot be bought online. */
+export function purchasablesFor(product: Product): Purchasable[] {
+  if (product.purchaseMode === "quote" || !product.inStock) return [];
+
+  const base = {
+    productId: product.id,
+    productSlug: product.slug,
+    currency: product.currency,
+    shippingClass: product.shippingClass,
+  };
+
+  if (product.variants && product.variants.length > 0) {
+    return product.variants
+      .filter((v) => isValidPrice(v.price))
+      .map((v) => ({ ...base, sku: v.sku, name: `${product.name} — ${v.label}`, price: v.price }));
+  }
+
+  if (isValidPrice(product.price)) {
+    return [{ ...base, sku: product.sku, name: product.name, price: product.price }];
+  }
+
+  return [];
+}
+
+const bySku = new Map<string, Purchasable>();
+for (const product of products) {
+  for (const item of purchasablesFor(product)) {
+    // First definition wins; a duplicate SKU would make the price ambiguous.
+    if (!bySku.has(item.sku)) bySku.set(item.sku, item);
+  }
+}
+
+export function getPurchasable(sku: string): Purchasable | undefined {
+  return bySku.get(sku);
+}
+
+export function listPurchasable(): Purchasable[] {
+  return [...bySku.values()];
+}
+
+export function isBuyable(product: Product): boolean {
+  return purchasablesFor(product).length > 0;
+}
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+export function formatCents(cents: number): string {
+  return usd.format(cents / 100);
+}
+
+/** Price label for listings: a price, "From <lowest>" for models, or "Quote only". */
+export function displayPrice(product: Product): string {
+  const items = purchasablesFor(product);
+  if (items.length === 0) return "Quote only";
+  const lowest = Math.min(...items.map((i) => i.price));
+  return items.length > 1 ? `From ${formatCents(lowest)}` : formatCents(lowest);
+}
