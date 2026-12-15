@@ -31,11 +31,18 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Los_Angeles",
 });
 
-async function loadOrders(): Promise<OrderRecord[] | null> {
+type OrdersResult = { state: "ok"; orders: OrderRecord[] } | { state: "unconfigured" } | { state: "unreachable" };
+
+async function loadOrders(): Promise<OrdersResult> {
   const db = getDb();
-  if (!db) return null;
-  const rows = await db.order.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
-  return rows.map(orderRecordFromRow);
+  if (!db) return { state: "unconfigured" };
+  try {
+    const rows = await db.order.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
+    return { state: "ok", orders: rows.map(orderRecordFromRow) };
+  } catch (err) {
+    console.error("Could not load orders:", err);
+    return { state: "unreachable" };
+  }
 }
 
 export default async function AdminOrdersPage() {
@@ -44,7 +51,8 @@ export default async function AdminOrdersPage() {
   const authorization = (await headers()).get("authorization");
   if (checkAdminRequest(authorization) !== "ok") notFound();
 
-  const orders = await loadOrders();
+  const result = await loadOrders();
+  const orders = result.state === "ok" ? result.orders : [];
 
   return (
     <div className="pt-28 pb-20">
@@ -56,9 +64,15 @@ export default async function AdminOrdersPage() {
           Stripe dashboard.
         </p>
 
-        {orders === null ? (
+        {result.state === "unconfigured" ? (
           <p className="rounded-xl border border-slate-100 bg-brand-light p-8 text-slate-600">
             Database not configured. Set <code className="font-mono text-sm">DATABASE_URL</code> to see orders.
+          </p>
+        ) : result.state === "unreachable" ? (
+          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-8 text-red-800">
+            Couldn&apos;t reach the orders database. Check <code className="font-mono text-sm">DATABASE_URL</code> and that{" "}
+            <code className="font-mono text-sm">npm run db:push</code> has been run, then reload. Orders are also listed
+            in the Stripe dashboard.
           </p>
         ) : orders.length === 0 ? (
           <p className="rounded-xl border border-slate-100 bg-brand-light p-8 text-slate-600">No orders yet.</p>
