@@ -73,7 +73,7 @@ export const categories: Category[] = [
     description: "High-purity buffers, gels, antibodies, and lab plasticware — everything needed to keep your workflows running without interruption.",
     icon: "vial",
     blurb: "Buffers, antibodies, gels, and lab plasticware.",
-    imageUrl: "https://images.unsplash.com/photo-1563991655280-cb95c4bc47b2?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
   },
   {
     slug: "sample-prep",
@@ -210,7 +210,7 @@ export const products: Product[] = [
       "Sample Input": "Cells, fresh/frozen tissue, serum, plasma",
       "Reactions": "100 extractions",
     },
-    imageUrl: "https://images.unsplash.com/photo-1563991655280-cb95c4bc47b2?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
     featured: true,
   },
   {
