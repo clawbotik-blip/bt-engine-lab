@@ -130,7 +130,13 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     // dashboard, so ACH must also be switched on there to be offered.
     allowed_payment_method_types: ["card", "us_bank_account"],
     consent_collection: { terms_of_service: "required" },
-    ...(hasFreight ? { custom_text: { submit: { message: FREIGHT_NOTICE } } } : {}),
+    custom_text: {
+      // Shown beside the required terms checkbox, with links to the policies.
+      terms_of_service_acceptance: {
+        message: `I agree to the [Terms of Sale](${opts.siteUrl}/legal/terms-of-sale) and the [Returns & Refunds policy](${opts.siteUrl}/legal/returns).`,
+      },
+      ...(hasFreight ? { submit: { message: FREIGHT_NOTICE } } : {}),
+    },
     metadata: { cart: cartMetadata(lines), hasFreight: String(hasFreight) },
     success_url: `${opts.siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${opts.siteUrl}/checkout/cancel`,

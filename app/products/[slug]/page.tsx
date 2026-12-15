@@ -9,7 +9,7 @@ import AddToCartButton from "@/components/cart/AddToCartButton";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
-import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
+import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -120,7 +120,9 @@ export default async function ProductDetailPage({ params }: Props) {
 
               {/* Quote CTA */}
               {buyable && (
-                <p className="text-2xl font-bold text-brand-navy mb-4">{displayPrice(product)}</p>
+                <p className="text-2xl font-bold text-brand-navy mb-4">
+                  {displayPrice(product)} <span className="text-sm font-medium text-slate-500">USD</span>
+                </p>
               )}
               {referencePrice && (
                 <p className="text-lg font-semibold text-slate-600 mb-4">
@@ -157,17 +159,28 @@ export default async function ProductDetailPage({ params }: Props) {
                   Ask a Question
                 </Link>
               </div>
-              {buyable && (
-                <div className="mt-4 space-y-1 text-xs text-slate-500">
-                  {product.shippingClass === "freight" && <p>{FREIGHT_NOTICE}</p>}
-                  {product.leadTimeDays !== undefined && <p>Typical lead time: {product.leadTimeDays} days.</p>}
+              <div className="mt-4 space-y-1 text-xs text-slate-500">
+                {buyable && product.shippingClass === "freight" && <p>{FREIGHT_NOTICE}</p>}
+                {buyable && product.leadTimeDays !== undefined && <p>Typical lead time: {product.leadTimeDays} days.</p>}
+                {buyable && (
                   <p>
                     <Link href="/request-quote" className="underline underline-offset-2 hover:text-brand-navy">
                       {TAX_EXEMPT_NOTICE}
                     </Link>
                   </p>
-                </div>
-              )}
+                )}
+                {!buyable && <p>This item is sold by quote. Shipping is quoted with your price.</p>}
+                <p>
+                  <Link href="/legal/shipping" className="underline underline-offset-2 hover:text-brand-navy">
+                    Shipping
+                  </Link>
+                  {" · "}
+                  <Link href="/legal/returns" className="underline underline-offset-2 hover:text-brand-navy">
+                    Returns &amp; Refunds
+                  </Link>
+                  {buyable && <> · {PAYMENT_METHODS_NOTICE}</>}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -305,27 +318,6 @@ export default async function ProductDetailPage({ params }: Props) {
                   </section>
                 )}
 
-                <section aria-labelledby="docs-heading">
-                  <h2 id="docs-heading" className="text-xl font-bold text-brand-navy mb-4">Documents</h2>
-                  <div className="flex flex-wrap gap-3">
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:border-cyan-400 hover:text-cyan-600 transition-colors"
-                      aria-label="Download product datasheet (PDF)"
-                    >
-                      <PdfIcon />
-                      Product Datasheet
-                    </a>
-                    <a
-                      href="#"
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:border-cyan-400 hover:text-cyan-600 transition-colors"
-                      aria-label="Download user manual (PDF)"
-                    >
-                      <PdfIcon />
-                      User Manual
-                    </a>
-                  </div>
-                </section>
               </div>
 
               {/* Inline quote form */}
@@ -353,13 +345,5 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
       </div>
     </>
-  );
-}
-
-function PdfIcon() {
-  return (
-    <svg className="w-4 h-4 text-red-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-      <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clipRule="evenodd" />
-    </svg>
   );
 }

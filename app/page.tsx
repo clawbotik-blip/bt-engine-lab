@@ -9,18 +9,10 @@ import ValuePropGrid from "@/components/ValuePropGrid";
 import { browsableCategories, getFeaturedProducts, products, subcategories } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "BT Engine Lab — Life Science & Proteomics Equipment Supplier",
+  title: "BT Engine Lab — Laboratory Equipment Supplier",
   description:
     "Microscopes, centrifuges, incubators, pipettors, and bench equipment for research, clinical, and teaching labs. Based in Woodland Hills, CA. Request a quote today.",
 };
-
-const trustLogos = [
-  "University Research Lab",
-  "Biotech R&D",
-  "Pharma Core Facility",
-  "Clinical Research Institute",
-  "Proteomics Core",
-];
 
 export default function HomePage() {
   const featured = getFeaturedProducts();
@@ -29,22 +21,6 @@ export default function HomePage() {
     <>
       {/* 1. Hero */}
       <HeroMolecular />
-
-      {/* 2. Trust strip */}
-      <section className="bg-brand-light border-b border-slate-100 py-8" aria-label="Trusted by">
-        <div className="container-wide">
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6">
-            Trusted by researchers at leading institutions
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {trustLogos.map((name) => (
-              <div key={name} className="px-4 py-2 rounded-lg bg-white border border-slate-100 shadow-card">
-                <span className="text-sm font-medium text-slate-400">{name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 3. Product categories */}
       <section className="section-padding" aria-labelledby="categories-heading">

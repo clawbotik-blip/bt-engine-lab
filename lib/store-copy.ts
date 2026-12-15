@@ -15,3 +15,12 @@ export const TAX_NOTICE = "Sales tax calculated at checkout";
 export const NO_STRIPE_MESSAGE = "Online checkout is not available yet — request a quote";
 
 export const OUT_OF_STOCK_NOTICE = "Out of stock online";
+
+/** Shown in the footer, the cart and the Terms of Sale. Must match what Stripe Checkout offers. */
+export const PAYMENT_METHODS_NOTICE =
+  "We accept Visa, Mastercard, American Express, Discover and US bank transfer (ACH).";
+
+/** The lead-in to the policy links beside the cart's checkout button. */
+export const CHECKOUT_AGREEMENT = "By placing this order you agree to our";
+
+export const PRICES_IN_USD = "Prices in USD";

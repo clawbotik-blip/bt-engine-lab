@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCart } from "@/components/cart/CartProvider";
 import { MAX_QTY } from "@/lib/cart";
 import { formatCents, getPurchasable } from "@/lib/purchasable";
-import { FREIGHT_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
+import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
 
 export default function CartDrawer() {
   const { lines, subtotal, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
@@ -147,7 +147,7 @@ export default function CartDrawer() {
 
                 <div className="shrink-0 border-t border-slate-100 px-6 py-5 space-y-3">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-medium text-slate-600">Subtotal</span>
+                    <span className="text-sm font-medium text-slate-600">Subtotal (USD)</span>
                     <span className="text-lg font-bold text-brand-navy tabular-nums">{formatCents(subtotal)}</span>
                   </div>
                   <p className="text-xs text-slate-500">{TAX_NOTICE}</p>
@@ -168,6 +168,21 @@ export default function CartDrawer() {
                   >
                     {pending ? "Starting checkout…" : "Checkout"}
                   </button>
+                  <p className="text-xs text-slate-500">
+                    {CHECKOUT_AGREEMENT}{" "}
+                    <Link href="/legal/terms-of-sale" onClick={close} className="underline underline-offset-2 hover:text-brand-navy">
+                      Terms of Sale
+                    </Link>
+                    ,{" "}
+                    <Link href="/legal/returns" onClick={close} className="underline underline-offset-2 hover:text-brand-navy">
+                      Returns &amp; Refunds policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/legal/shipping" onClick={close} className="underline underline-offset-2 hover:text-brand-navy">
+                      Shipping policy
+                    </Link>
+                    . {PAYMENT_METHODS_NOTICE}
+                  </p>
                   <p className="text-xs text-slate-500 text-center">
                     <Link href="/request-quote" onClick={close} className="underline underline-offset-2 hover:text-brand-navy">
                       {TAX_EXEMPT_NOTICE}

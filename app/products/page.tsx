@@ -9,7 +9,7 @@ import { isBuyable } from "@/lib/purchasable";
 export const metadata: Metadata = {
   title: "Lab Equipment & Supplies Catalog",
   description:
-    "Browse BT Engine Lab's full catalog of lab equipment, proteomics instruments, chromatography systems, mass spectrometry accessories, consumables, and sample prep kits.",
+    "Browse BT Engine Lab's catalog of microscopes, centrifuges, incubators, pipettors, and bench instruments.",
 };
 
 interface Props {

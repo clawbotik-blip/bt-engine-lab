@@ -158,7 +158,7 @@ describe("buildSessionParams", () => {
         },
       },
     ]);
-    expect(params.custom_text).toEqual({ submit: { message: FREIGHT_NOTICE } });
+    expect(params.custom_text?.submit).toEqual({ message: FREIGHT_NOTICE });
   });
 
   it("charges the flat parcel rate when nothing ships by freight", () => {
@@ -173,7 +173,7 @@ describe("buildSessionParams", () => {
         },
       },
     ]);
-    expect(parcel.custom_text).toBeUndefined();
+    expect(parcel.custom_text?.submit).toBeUndefined();
     expect(parcel.metadata).toMatchObject({ hasFreight: "false" });
   });
 
