@@ -129,6 +129,15 @@ npm run lint
 npm run build
 ```
 
+## LW Scientific catalog
+
+120 LW Scientific products live in `lib/products-lw-scientific.ts` (source data and import notes in `data/lw-scientific/`). Photos are in `public/images/products/lw-scientific/`.
+
+- They are **quote-only**. The cart and the checkout server refuse them.
+- `referencePriceUsd` is another retailer's public price, kept for reference. It is not our price. Set `SHOW_LW_REFERENCE_PRICES = true` in that file to show it on the site as "From $X (reference price)".
+- To sell one online, give it a real `price` in cents and `purchaseMode: "both"` (or `"buy"`), then run `npm run stripe:sync`.
+- Before going live, confirm with LW Scientific that their photos and model names may be used.
+
 ## Adding Products
 
 Edit `lib/products.ts` — add entries to the `catalog` array. Images use Unsplash URLs by default; replace with real product imagery hosted via Next.js Image (add domains to `next.config.ts`).

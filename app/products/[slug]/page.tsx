@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
+import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
-import { displayPrice, getPurchasable, isBuyable } from "@/lib/purchasable";
+import { displayPrice, getPurchasable, isBuyable, referencePriceLabel } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
@@ -45,6 +45,10 @@ export default async function ProductDetailPage({ params }: Props) {
   const singleItem = !hasVariants && ownItem?.productId === product.id ? ownItem : undefined;
   const hasAnyPrice = product.price !== undefined || hasVariants;
   const outOfStock = hasAnyPrice && product.purchaseMode !== "quote" && !product.inStock;
+  const referencePrice = referencePriceLabel(product);
+  // Photos kept in this repo are product shots on a plain background: show them whole.
+  const isLocalPhoto = product.imageUrl.startsWith("/");
+  const quoteHref = `/request-quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -53,7 +57,7 @@ export default async function ProductDetailPage({ params }: Props) {
     description: product.description,
     brand: { "@type": "Brand", name: product.brand },
     sku: product.sku,
-    image: product.imageUrl,
+    image: product.images && product.images.length > 0 ? product.images : product.imageUrl,
     offers: {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
@@ -75,6 +79,9 @@ export default async function ProductDetailPage({ params }: Props) {
             crumbs={[
               { label: "Products", href: "/products" },
               { label: product.category, href: `/products?category=${product.categorySlug}` },
+              ...(product.subcategory && product.subcategorySlug
+                ? [{ label: product.subcategory, href: `/products?category=${product.categorySlug}&sub=${product.subcategorySlug}` }]
+                : []),
               { label: product.name },
             ]}
           />
@@ -82,35 +89,11 @@ export default async function ProductDetailPage({ params }: Props) {
           {/* Main content */}
           <div className="grid lg:grid-cols-2 gap-12 mt-4">
             {/* Image gallery */}
-            <div className="space-y-4">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-50 border border-slate-100">
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              {/* Thumbnail row placeholder */}
-              <div className="flex gap-3">
-                {[1, 2, 3].map((n) => (
-                  <button
-                    key={n}
-                    className="relative w-20 h-16 rounded-lg overflow-hidden border-2 border-cyan-500 bg-slate-100"
-                    aria-label={`View image ${n}`}
-                  >
-                    <Image
-                      src={product.imageUrl}
-                      alt={`${product.name} view ${n}`}
-                      fill
-                      className="object-cover opacity-70 hover:opacity-100 transition-opacity"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
+            <ProductGallery
+              images={product.images && product.images.length > 0 ? product.images : [product.imageUrl]}
+              name={product.name}
+              contain={isLocalPhoto}
+            />
 
             {/* Product info */}
             <div>
@@ -122,6 +105,7 @@ export default async function ProductDetailPage({ params }: Props) {
               <p className="text-slate-600 leading-relaxed mb-8">{product.shortDescription}</p>
 
               {/* Applications */}
+              {product.applications.length > 0 && (
               <div className="mb-8">
                 <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-3">Applications</p>
                 <div className="flex flex-wrap gap-2">
@@ -132,10 +116,19 @@ export default async function ProductDetailPage({ params }: Props) {
                   ))}
                 </div>
               </div>
+              )}
 
               {/* Quote CTA */}
               {buyable && (
                 <p className="text-2xl font-bold text-brand-navy mb-4">{displayPrice(product)}</p>
+              )}
+              {referencePrice && (
+                <p className="text-lg font-semibold text-slate-600 mb-4">
+                  {referencePrice}
+                  <span className="block text-xs font-normal text-slate-400">
+                    Shown for guidance only. Request a quote for our price.
+                  </span>
+                </p>
               )}
               {outOfStock && (
                 <p className="text-sm font-semibold text-slate-500 mb-4">{OUT_OF_STOCK_NOTICE}</p>
@@ -154,7 +147,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 )}
                 {product.purchaseMode !== "buy" && (
                   <Link
-                    href={`/request-quote?product=${encodeURIComponent(product.name)}&sku=${product.sku}`}
+                    href={quoteHref}
                     className={buyable ? "btn-outline px-6 py-3" : "btn-primary px-6 py-3"}
                   >
                     Request a Quote
@@ -188,6 +181,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   <p className="text-slate-600 leading-relaxed">{product.description}</p>
                 </section>
 
+                {Object.keys(product.specifications).length > 0 && (
                 <section aria-labelledby="specs-heading">
                   <h2 id="specs-heading" className="text-xl font-bold text-brand-navy mb-4">Specifications</h2>
                   <div className="rounded-xl border border-slate-100 overflow-hidden">
@@ -203,6 +197,7 @@ export default async function ProductDetailPage({ params }: Props) {
                     </table>
                   </div>
                 </section>
+                )}
 
                 {product.models && product.models.length > 0 && (
                   <section aria-labelledby="models-heading">

@@ -1,3 +1,4 @@
+import { lwScientificProducts } from "@/lib/products-lw-scientific";
 export interface IncubatorModel {
   type: string;
   capacity_cuft: number | string;
@@ -34,6 +35,16 @@ export interface Product {
   price?: number;
   /** Individually purchasable models, each with its own SKU and price in cents. */
   variants?: ProductVariant[];
+  /** Product type within a category, e.g. "Centrifuges". Filtered with `?sub=<subcategorySlug>`. */
+  subcategory?: string;
+  subcategorySlug?: string;
+  /** All photos, first one first. `imageUrl` is always `images[0]` when this is set. */
+  images?: string[];
+  /**
+   * Another seller's public price in dollars, for internal reference only.
+   * Never charged and never used by the cart or checkout; see `price` for that.
+   */
+  referencePriceUsd?: number | null;
 }
 
 export type PurchaseMode = "buy" | "quote" | "both";
@@ -456,7 +467,30 @@ const catalog: ProductSource[] = [
   },
 ];
 
-export const products: Product[] = catalog.map(withPurchaseDefaults);
+export const products: Product[] = [...catalog.map(withPurchaseDefaults), ...lwScientificProducts];
+
+export interface Subcategory {
+  slug: string;
+  name: string;
+  categorySlug: string;
+  count: number;
+}
+
+/** Product types that have at least one product, largest first. */
+export const subcategories: Subcategory[] = (() => {
+  const bySlug = new Map<string, Subcategory>();
+  for (const p of products) {
+    if (!p.subcategorySlug || !p.subcategory) continue;
+    const entry = bySlug.get(p.subcategorySlug);
+    if (entry) entry.count += 1;
+    else bySlug.set(p.subcategorySlug, { slug: p.subcategorySlug, name: p.subcategory, categorySlug: p.categorySlug, count: 1 });
+  }
+  return [...bySlug.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+})();
+
+export function getSubcategoryBySlug(slug: string): Subcategory | undefined {
+  return subcategories.find((s) => s.slug === slug);
+}
 
 export function getFeaturedProducts(): Product[] {
   return products.filter((p) => p.featured);
@@ -475,7 +509,10 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 }
 
 export function getRelatedProducts(product: Product, limit = 4): Product[] {
-  return products
-    .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
-    .slice(0, limit);
+  const sameCategory = products.filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id);
+  if (!product.subcategorySlug) return sameCategory.slice(0, limit);
+  // Same product type first, then the rest of the category.
+  const sameType = sameCategory.filter((p) => p.subcategorySlug === product.subcategorySlug);
+  const others = sameCategory.filter((p) => p.subcategorySlug !== product.subcategorySlug);
+  return [...sameType, ...others].slice(0, limit);
 }

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar from "@/components/FilterSidebar";
-import { products, getCategoryBySlug } from "@/lib/products";
+import { products, getCategoryBySlug, getSubcategoryBySlug } from "@/lib/products";
 import { isBuyable } from "@/lib/purchasable";
 
 export const metadata: Metadata = {
@@ -13,20 +13,23 @@ export const metadata: Metadata = {
 };
 
 interface Props {
-  searchParams: Promise<{ category?: string; application?: string; price?: string; q?: string; buyable?: string }>;
+  searchParams: Promise<{ category?: string; application?: string; price?: string; q?: string; buyable?: string; sub?: string }>;
 }
 
 export default async function ProductsPage({ searchParams }: Props) {
-  const { category, q, buyable } = await searchParams;
+  const { category, q, buyable, sub } = await searchParams;
 
   const filtered = products.filter((p) => {
     if (category && p.categorySlug !== category) return false;
+    if (sub && p.subcategorySlug !== sub) return false;
     if (buyable === "1" && !isBuyable(p)) return false;
     if (q) {
       const query = q.toLowerCase();
       return (
         p.name.toLowerCase().includes(query) ||
         p.brand.toLowerCase().includes(query) ||
+        p.sku.toLowerCase().includes(query) ||
+        (p.subcategory?.toLowerCase().includes(query) ?? false) ||
         p.shortDescription.toLowerCase().includes(query)
       );
     }
@@ -34,6 +37,8 @@ export default async function ProductsPage({ searchParams }: Props) {
   });
 
   const currentCategory = category ? getCategoryBySlug(category) : null;
+  const currentSub = sub ? getSubcategoryBySlug(sub) : null;
+  const heading = currentSub ? currentSub.name : currentCategory ? currentCategory.name : "All Products";
 
   return (
     <div className="pt-24 pb-20">
@@ -42,9 +47,9 @@ export default async function ProductsPage({ searchParams }: Props) {
         <div className="container-wide">
           <p className="eyebrow mb-2">Catalog</p>
           <h1 className="text-3xl sm:text-4xl font-bold text-brand-navy tracking-tight">
-            {currentCategory ? currentCategory.name : "All Products"}
+            {heading}
           </h1>
-          {currentCategory && (
+          {currentCategory && !currentSub && (
             <p className="mt-3 text-slate-500 max-w-2xl">{currentCategory.description}</p>
           )}
         </div>
@@ -53,6 +58,9 @@ export default async function ProductsPage({ searchParams }: Props) {
       <div className="container-wide mt-10">
         {/* Search bar */}
         <form method="get" className="mb-8 flex gap-3 max-w-lg">
+          {category && <input type="hidden" name="category" value={category} />}
+          {sub && <input type="hidden" name="sub" value={sub} />}
+          {buyable === "1" && <input type="hidden" name="buyable" value="1" />}
           <label htmlFor="q" className="sr-only">Search products</label>
           <input
             id="q"
@@ -64,6 +72,18 @@ export default async function ProductsPage({ searchParams }: Props) {
           />
           <button type="submit" className="btn-primary px-5">Search</button>
         </form>
+
+        {/* Filters on small screens, where the sidebar is hidden */}
+        <details className="lg:hidden mb-8 rounded-xl border border-slate-100 bg-white">
+          <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-brand-navy">
+            Filters
+          </summary>
+          <div className="border-t border-slate-100 p-4">
+            <Suspense>
+              <FilterSidebar />
+            </Suspense>
+          </div>
+        </details>
 
         <div className="flex gap-10">
           {/* Sidebar */}

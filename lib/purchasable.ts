@@ -1,4 +1,5 @@
 import { products, type Product, type ShippingClass } from "@/lib/products";
+import { SHOW_LW_REFERENCE_PRICES } from "@/lib/products-lw-scientific";
 
 /**
  * One thing a buyer can put in the cart. This is the only source of truth for
@@ -76,4 +77,16 @@ export function displayPrice(product: Product): string {
   if (items.length === 0) return "Quote only";
   const lowest = Math.min(...items.map((i) => i.price));
   return items.length > 1 ? `From ${formatCents(lowest)}` : formatCents(lowest);
+}
+
+/**
+ * "From $X (reference price)" for a quote-only product that carries another
+ * seller's price, or null. Shown only while SHOW_LW_REFERENCE_PRICES is on.
+ * It is a label and nothing else: the cart and checkout never read it.
+ */
+export function referencePriceLabel(product: Product, show: boolean = SHOW_LW_REFERENCE_PRICES): string | null {
+  if (!show || isBuyable(product)) return null;
+  const dollars = product.referencePriceUsd;
+  if (typeof dollars !== "number" || !Number.isFinite(dollars) || dollars <= 0) return null;
+  return `From ${usd.format(dollars)} (reference price)`;
 }
