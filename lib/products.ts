@@ -108,7 +108,7 @@ export const categories: Category[] = [
     description: "Precision instruments for every bench — centrifuges, thermal cyclers, spectrophotometers, imaging systems, and general lab apparatus sourced from leading manufacturers.",
     icon: "flask",
     blurb: "Centrifuges, thermal cyclers, imaging systems, and general bench instruments.",
-    imageUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80",
+    imageUrl: "/images/categories/lab-equipment.webp",
   },
   {
     slug: "proteomics-instruments",
@@ -116,7 +116,7 @@ export const categories: Category[] = [
     description: "End-to-end instrumentation for protein characterization, quantification, and structural analysis — from 2D gel systems to advanced LC-MS platforms.",
     icon: "dna",
     blurb: "2D gel systems, protein analyzers, and quantification platforms.",
-    imageUrl: "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=800&q=80",
+    imageUrl: "/images/categories/proteomics-instruments.webp",
   },
   {
     slug: "chromatography",
@@ -124,7 +124,7 @@ export const categories: Category[] = [
     description: "HPLC, UHPLC, and FPLC systems, columns, and accessories for protein purification, metabolite profiling, and small-molecule analysis.",
     icon: "columns",
     blurb: "HPLC, FPLC, columns, and purification accessories.",
-    imageUrl: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80",
+    imageUrl: "/images/categories/chromatography.webp",
   },
   {
     slug: "mass-spectrometry",
@@ -132,7 +132,7 @@ export const categories: Category[] = [
     description: "Consumables and accessories for LC-MS/MS workflows — spray tips, sample plates, calibration standards, and system maintenance kits.",
     icon: "atom",
     blurb: "Spray tips, sample plates, calibration standards, and MS maintenance kits.",
-    imageUrl: "https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=800&q=80",
+    imageUrl: "/images/categories/mass-spectrometry.webp",
   },
   {
     slug: "consumables-reagents",
@@ -140,7 +140,7 @@ export const categories: Category[] = [
     description: "High-purity buffers, gels, antibodies, and lab plasticware — everything needed to keep your workflows running without interruption.",
     icon: "vial",
     blurb: "Buffers, antibodies, gels, and lab plasticware.",
-    imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
+    imageUrl: "/images/categories/consumables-reagents.webp",
   },
   {
     slug: "sample-prep",
@@ -148,7 +148,7 @@ export const categories: Category[] = [
     description: "Protein extraction kits, digestion reagents, desalting columns, and cleanup solutions to ensure the highest-quality input for downstream analysis.",
     icon: "tube",
     blurb: "Extraction kits, digestion reagents, and cleanup solutions.",
-    imageUrl: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&q=80",
+    imageUrl: "/images/categories/sample-prep.webp",
   },
 ];
 
@@ -172,7 +172,7 @@ const catalog: ProductSource[] = [
       "Scan Speed": "Up to 40 Hz",
       "Sample Throughput": "Up to 192 samples / 24 hr",
     },
-    imageUrl: "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=800&q=80",
+    imageUrl: "/images/products/proteotech/ultraproteome-analyzer-x500.webp",
     featured: true,
   },
   {
@@ -193,7 +193,7 @@ const catalog: ProductSource[] = [
       "SDS-PAGE Format": "1D vertical, up to 20×20 cm",
       "Imaging Resolution": "100 µm pixel",
     },
-    imageUrl: "https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=800&q=80",
+    imageUrl: "/images/products/septech/2d-gel-electrophoresis-system-pg2000.webp",
     featured: false,
   },
   {
@@ -214,7 +214,7 @@ const catalog: ProductSource[] = [
       "Rotor Capacity": "36 × 1.5/2.0 mL",
       "Noise Level": "< 52 dB",
     },
-    imageUrl: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80",
+    imageUrl: "/images/products/spintech/centrifuge-ultra-24k.webp",
     featured: true,
   },
   {
@@ -235,7 +235,7 @@ const catalog: ProductSource[] = [
       "Uniformity": "±0.1°C across block",
       "Dynamic Range": "10 decades",
     },
-    imageUrl: "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80",
+    imageUrl: "/images/products/bioamp/thermal-cycler-quantplex96.webp",
     featured: false,
   },
   {
@@ -256,7 +256,7 @@ const catalog: ProductSource[] = [
       "Pump Accuracy": "± 0.1%",
       "Detector": "Dual-wavelength UV, optional fluorescence",
     },
-    imageUrl: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&q=80",
+    imageUrl: "/images/products/chrompure/nexera-uhplc-system.webp",
     featured: true,
   },
   {
@@ -277,7 +277,7 @@ const catalog: ProductSource[] = [
       "Sample Input": "Cells, fresh/frozen tissue, serum, plasma",
       "Reactions": "100 extractions",
     },
-    imageUrl: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
+    imageUrl: "/images/products/bioprep/protein-extraction-kit-total.webp",
     featured: true,
   },
   {
@@ -299,7 +299,7 @@ const catalog: ProductSource[] = [
       "Pack Size": "100 tips",
       "Flow Rate": "Optimized for 50–500 nL/min",
     },
-    imageUrl: "https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=800&q=80",
+    imageUrl: "/images/products/msaccess/ms-spray-tip-nano-emitter-pack.webp",
     featured: false,
   },
   {
@@ -320,7 +320,7 @@ const catalog: ProductSource[] = [
       "Storage": "−20°C, stable 24 months",
       "Volume": "1 mL (makes 100 mL working solution)",
     },
-    imageUrl: "https://images.unsplash.com/photo-1576086213369-97a306d36557?w=800&q=80",
+    imageUrl: "/images/products/bioprep/protease-inhibitor-cocktail-100x.webp",
     featured: false,
   },
 
@@ -348,7 +348,8 @@ const catalog: ProductSource[] = [
       "Jacket Types": "Water-jacketed, Air-jacketed",
       "Models Available": "9 models (115V & 230V)",
     },
-    imageUrl: "/images/products/co2_incubator_catalog.jpg",
+    imageUrl: "/images/products/shel-lab/sco-co2-incubators-1.webp",
+    images: [1, 2, 3, 4, 5].map((n) => `/images/products/shel-lab/sco-co2-incubators-${n}.webp`),
     featured: false,
     models: [
       { type: "Water Jacket", capacity_cuft: 1.8, sku_115v: "SCO2W",  price_115v_usd: 4188,  sku_230v: "SCO2W-2",  price_230v_usd: 4608 },
@@ -386,7 +387,8 @@ const catalog: ProductSource[] = [
       "Interior": "Stainless steel",
       "Models Available": "7 models (115V & 230V)",
     },
-    imageUrl: "/images/products/microbiological_incubator_catalog.jpg",
+    imageUrl: "/images/products/shel-lab/smi-microbiological-incubators-1.webp",
+    images: [1, 2, 3, 4].map((n) => `/images/products/shel-lab/smi-microbiological-incubators-${n}.webp`),
     featured: false,
     models: [
       { type: "Benchtop Single", capacity_cuft: 2,     sku_115v: "SMI2",  price_115v_usd: 1805, sku_230v: "SMI2-2",  price_230v_usd: 1998 },
@@ -421,7 +423,8 @@ const catalog: ProductSource[] = [
       "Models": "Standard, Peltier, Drosophila, Diurnal",
       "Models Available": "7 models (115V & 230V)",
     },
-    imageUrl: "/images/products/refrigerated_incubator_catalog.jpg",
+    imageUrl: "/images/products/shel-lab/sri-refrigerated-incubators-1.webp",
+    images: [1, 2, 3, 4].map((n) => `/images/products/shel-lab/sri-refrigerated-incubators-${n}.webp`),
     featured: false,
     models: [
       { type: "Standard (0 °C to +45 °C)",     capacity_cuft: 2.4,  sku_115v: "SRI3",    price_115v_usd: 2325, sku_230v: "SRI3-2",    price_230v_usd: 2556 },

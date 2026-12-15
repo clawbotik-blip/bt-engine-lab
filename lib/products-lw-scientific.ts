@@ -79,7 +79,7 @@ const entries: LwEntry[] = [
       "This combo pairs the BioVID 1080+ camera with a 13.3-inch monitor. It mounts to any trinocular microscope with a C-mount and shows the live image on its own screen. It is a simple way to let several people see the same slide.",
     applications: ["Live display of the microscope image", "Photo and video capture for records", "Teaching and group review", "Images for reports and consultations"],
     specifications: {"Camera": "BioVID 1080+", "Monitor": "13.3-inch", "Mount": "Trinocular C-mount"},
-    images: ["/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-1.jpg", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-1.webp", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-2.webp"],
     referencePriceUsd: 1700.0,
   },
   {
@@ -93,7 +93,7 @@ const entries: LwEntry[] = [
       "This combo pairs the BioVID 4K camera with a 13.3-inch monitor. It mounts to any trinocular microscope with a C-mount and shows the live image on its own screen. Choose it for group viewing with 4K detail.",
     applications: ["Live display of the microscope image", "Photo and video capture for records", "Teaching and group review", "Images for reports and consultations"],
     specifications: {"Camera": "BioVID 4K", "Monitor": "13.3-inch", "Mount": "Trinocular C-mount"},
-    images: ["/images/products/lw-scientific/lw-scientific-biovid-4k-monitor-1.jpg", "/images/products/lw-scientific/lw-scientific-biovid-4k-monitor-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-biovid-4k-monitor-1.webp"],
     referencePriceUsd: 2085.33,
   },
   {
@@ -107,7 +107,7 @@ const entries: LwEntry[] = [
       "BioVID kits bundle LW Scientific's BioVID cameras and monitors into ready-to-use packages. They save you from matching parts one by one. Tell us which microscope you have and we'll quote a kit that fits it.",
     applications: ["Live display of the microscope image", "Photo and video capture for records", "Teaching and group review", "Images for reports and consultations"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-biovidkit-1.jpg", "/images/products/lw-scientific/lw-scientific-biovidkit-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-2.webp"],
     referencePriceUsd: 3838.26,
   },
   {
@@ -135,7 +135,7 @@ const entries: LwEntry[] = [
       "This 13-inch 1080p monitor takes an HDMI input and mounts directly onto BioVID cameras. It puts the live image right at the microscope, so no separate screen or computer is needed. Order it to add a display to a BioVID camera you already have.",
     applications: ["Viewing the microscope image without a computer", "Teaching and group review", "Client or patient consultation"],
     specifications: {"Screen": "13-inch, 1080p", "Input": "HDMI", "Mounting": "On BioVID cameras"},
-    images: ["/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-1.jpg", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-2.jpg", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-3.jpg", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-1.webp", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-1.webp", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-3.jpg", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-4.jpg"],
     referencePriceUsd: 521.33,
   },
   {
@@ -149,7 +149,7 @@ const entries: LwEntry[] = [
       "This hand-held strobe tachometer measures rotation speed without touching the moving part. It is a handy tool for confirming that centrifuges and other rotating equipment run at the speed they should.",
     applications: ["Checking centrifuge and rotor speed", "Equipment maintenance and calibration checks", "Quality control of rotating equipment"],
     specifications: {"Type": "Hand-held strobe tachometer"},
-    images: ["/images/products/lw-scientific/lw-scientific-cna-tach-dhh7-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-cna-tach-dhh7-1.webp", "/images/products/lw-scientific/lw-scientific-cna-tach-dhh7-2.webp"],
     referencePriceUsd: 272.0,
   },
   {
@@ -177,7 +177,7 @@ const entries: LwEntry[] = [
       "The CytoPrep5 is a fix-and-dry cytology prep station for 5 slides. It runs from a 100–240 V AC adapter. Choose it for lower slide volumes or tight benches.",
     applications: ["Fixing and drying cytology slides", "Preparing smears for staining", "Veterinary and clinical cytology", "Faster slide turnaround at the bench"],
     specifications: {"Capacity": "5 slides", "Function": "Fix and dry", "Power": "100–240 V AC adapter"},
-    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-2.png", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.webp", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg"],
     referencePriceUsd: 398.93,
   },
   {
@@ -191,7 +191,7 @@ const entries: LwEntry[] = [
       "The CytoPrep10 is a fix-and-dry cytology prep station for 10 slides. It runs from a 100–240 V AC adapter. Choose it when you prepare slides in larger batches.",
     applications: ["Fixing and drying cytology slides", "Preparing smears for staining", "Veterinary and clinical cytology", "Faster slide turnaround at the bench"],
     specifications: {"Capacity": "10 slides", "Function": "Fix and dry", "Power": "100–240 V AC adapter"},
-    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-2.png", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-10s3-1.webp", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg"],
     referencePriceUsd: 462.4,
   },
   {
@@ -205,7 +205,7 @@ const entries: LwEntry[] = [
       "This digital differential counter has eight keys for tallying cell types during a manual differential. It runs from a 90–240 V AC adapter or two AA batteries, so it works at the bench or away from an outlet.",
     applications: ["Manual white blood cell differentials", "Hematology bench counts", "Clinical and veterinary labs", "Teaching hematology technique"],
     specifications: {"Type": "Digital", "Keys": "8", "Power": "90–240 V AC adapter or 2 AA batteries"},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-3.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-3.jpg"],
     referencePriceUsd: 258.4,
   },
   {
@@ -219,7 +219,7 @@ const entries: LwEntry[] = [
       "This differential counter has five keys for tallying cell types during a manual differential. It is a simple counter that keeps your eyes on the microscope and your count on the keys.",
     applications: ["Manual white blood cell differentials", "Hematology bench counts", "Clinical and veterinary labs", "Teaching hematology technique"],
     specifications: {"Keys": "5"},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg"],
     referencePriceUsd: 176.8,
   },
   {
@@ -233,7 +233,7 @@ const entries: LwEntry[] = [
       "This differential counter has eight keys for tallying cell types during a manual differential. The extra keys let you track more cell types in one pass than the five-key model.",
     applications: ["Manual white blood cell differentials", "Hematology bench counts", "Clinical and veterinary labs", "Teaching hematology technique"],
     specifications: {"Keys": "8"},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg"],
     referencePriceUsd: 199.47,
   },
   {
@@ -261,7 +261,7 @@ const entries: LwEntry[] = [
       "This refractometer reads sugar content on a Brix scale from 0 to 32%. Use it for quick checks of liquids such as juices and other sugar solutions.",
     applications: ["Measuring sugar content (Brix)", "Food and beverage quality checks", "Juice, fruit and crop testing", "Teaching labs"],
     specifications: {"Scale": "Brix 0–32%", "Measures": "Sugar content"},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-br32-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-3.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-br32-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-3.jpg"],
     referencePriceUsd: 235.73,
   },
   {
@@ -275,7 +275,7 @@ const entries: LwEntry[] = [
       "This refractometer reads specific gravity in urine and total protein in serum. It is a quick screening tool for clinical and veterinary work.",
     applications: ["Urine specific gravity", "Total protein in serum", "Veterinary and clinical screening", "Quick checks at the point of care"],
     specifications: {"Measures": "Urine specific gravity; serum total protein"},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-2.jpg"],
     referencePriceUsd: 235.73,
   },
   {
@@ -289,7 +289,7 @@ const entries: LwEntry[] = [
       "The CytoPrep is a combination device that fixes and dries slides in one station. Five-slide and ten-slide models are listed here under their own part numbers. Tell us how many slides you prepare at a time and we'll quote the right size.",
     applications: ["Fixing and drying cytology slides", "Preparing smears for staining", "Veterinary and clinical cytology", "Faster slide turnaround at the bench"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-2.png", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg"],
     referencePriceUsd: 320.61,
   },
   {
@@ -303,7 +303,7 @@ const entries: LwEntry[] = [
       "This digital dry bath incubator comes with two heat blocks, each holding four 50 ml tubes. It heats samples in the block without a water bath to fill or clean. It runs from a 90–240 V AC adapter.",
     applications: ["Incubating samples in tubes", "Warming and thawing reagents", "Timed heating steps in sample prep", "Clinical and research bench work"],
     specifications: {"Heat blocks": "Two, 4-place, 50 ml", "Control": "Digital", "Power": "90–240 V AC adapter"},
-    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-4.webp"],
     referencePriceUsd: 902.13,
   },
   {
@@ -317,7 +317,7 @@ const entries: LwEntry[] = [
       "This digital dry bath incubator comes with two heat blocks, each holding twelve 15 ml tubes. It heats samples in the block without a water bath to fill or clean. It runs from a 90–240 V AC adapter.",
     applications: ["Incubating samples in tubes", "Warming and thawing reagents", "Timed heating steps in sample prep", "Clinical and research bench work"],
     specifications: {"Heat blocks": "Two, 12-place, 15 ml", "Control": "Digital", "Power": "90–240 V AC adapter"},
-    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-4.webp"],
     referencePriceUsd: 902.13,
   },
   {
@@ -331,7 +331,7 @@ const entries: LwEntry[] = [
       "This rotator has variable speed with a digital timer and tachometer, so you can set and see both how fast and how long it runs. It accepts 100–240 V power.",
     applications: ["Continuous gentle mixing of tubes", "Keeping samples in suspension", "Timed mixing runs", "Clinical and research labs"],
     specifications: {"Speed": "Variable", "Display": "Digital timer and tachometer", "Power": "100–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-digital-rotator-1.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-2.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-3.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-digital-rotator-1.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-2.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-3.jpg"],
     referencePriceUsd: 516.8,
   },
   {
@@ -345,7 +345,7 @@ const entries: LwEntry[] = [
       "The DM Dual Mag is a stereo microscope with two fixed magnifications. Versions on a pole stand, a dual LED light stand and a flexible arm are listed here under their own part numbers. Tell us what you'll be looking at and we'll quote the right stand.",
     applications: ["Dissection and specimen sorting", "Inspection of small parts and samples", "Sample preparation under magnification", "Teaching labs"],
     specifications: {"Type": "Stereo, dual magnification"},
-    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg", "/images/products/lw-scientific/lw-scientific-dm-dual-mag-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg"],
     referencePriceUsd: 440.04,
   },
   {
@@ -359,7 +359,7 @@ const entries: LwEntry[] = [
       "This DM Dual Mag stereo microscope gives 10x and 20x magnification and is fitted with a 0.5x lens. It is mounted on a C-clamp flexible arm, so it can swing over a bench or a large specimen. No light is included.",
     applications: ["Working on large or awkward specimens", "Inspection over a bench or work surface", "Dissection and sample preparation", "Assembly and repair under magnification"],
     specifications: {"Magnification": "10x / 20x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
-    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg", "/images/products/lw-scientific/lw-scientific-dm-dual-mag-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dmm-s12n-pa77-1.webp"],
     referencePriceUsd: 1405.33,
   },
   {
@@ -373,7 +373,7 @@ const entries: LwEntry[] = [
       "This DM Dual Mag stereo microscope gives 10x and 30x magnification on a dual LED light stand. Because lighting is built into the stand, it is ready for dissection and inspection out of the box.",
     applications: ["Dissection and specimen sorting", "Inspection of small parts and samples", "Sample preparation under magnification", "Teaching labs"],
     specifications: {"Magnification": "10x / 30x", "Stand": "Dual LED light stand", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg", "/images/products/lw-scientific/lw-scientific-dm-dual-mag-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg"],
     referencePriceUsd: 566.67,
   },
   {
@@ -387,7 +387,7 @@ const entries: LwEntry[] = [
       "This DM Dual Mag stereo microscope gives 10x and 30x magnification on a plain pole stand. No light is included, so it suits benches that already have good lighting or a separate ring light.",
     applications: ["Dissection and specimen sorting", "Inspection of small parts and samples", "Sample preparation under magnification", "Teaching labs"],
     specifications: {"Magnification": "10x / 30x", "Stand": "Pole stand", "Illumination": "None included"},
-    images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg", "/images/products/lw-scientific/lw-scientific-dm-dual-mag-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dmm-s13n-pl77-1.webp"],
     referencePriceUsd: 498.67,
   },
   {
@@ -401,7 +401,7 @@ const entries: LwEntry[] = [
       "LW Scientific's dry block incubator heats tubes in metal blocks instead of water. Versions with blocks for 15 ml and 50 ml tubes are listed here under their own part numbers. Tell us your tube size and we'll quote the matching unit.",
     applications: ["Incubating samples in tubes", "Warming and thawing reagents", "Timed heating steps in sample prep", "Clinical and research bench work"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-4.webp"],
     referencePriceUsd: 738.61,
   },
   {
@@ -415,7 +415,7 @@ const entries: LwEntry[] = [
       "The E8 is LW Scientific's 8-place angled centrifuge for everyday tube spins. The family includes fixed-speed, variable-speed, touch-control and portable versions, each listed here under its own part number. Tell us how you plan to use it and we'll quote the version that fits.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "8-place, angled"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-2.png", "/images/products/lw-scientific/lw-scientific-e8-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-1.webp", "/images/products/lw-scientific/lw-scientific-e8-2.webp", "/images/products/lw-scientific/lw-scientific-e8-3.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 368.33,
   },
   {
@@ -429,7 +429,7 @@ const entries: LwEntry[] = [
       "The E8 Combination centrifuge spins test tubes, microhematocrit tubes and micro tubes on one machine. It suits small labs and practices that need all three kinds of spin but have room for a single centrifuge. Ask us for a quote and we'll confirm the configuration with you.",
     applications: ["Blood and serum separation", "Microhematocrit (packed cell volume) testing", "Urine sediment preparation", "Veterinary and small clinical labs"],
     specifications: {"Tube types": "Test tubes, microhematocrit tubes, micro tubes"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-3.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 823.33,
   },
   {
@@ -443,7 +443,7 @@ const entries: LwEntry[] = [
       "The E8 Portafuge is the portable member of the E8 centrifuge family, meant for spinning samples away from the lab bench. Fixed-speed, variable-speed and touch-control portable versions are listed separately. Contact us and we'll help you choose.",
     applications: ["Sample processing in the field", "Mobile and ambulatory veterinary work", "Blood and serum separation on site", "Remote clinics and outreach programs"],
     specifications: {"Format": "Portable"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-portafuge-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 411.67,
   },
   {
@@ -457,7 +457,7 @@ const entries: LwEntry[] = [
       "This is the fixed-speed E8 (E8F): an 8-place angled centrifuge for 3–15 ml tubes that runs at 3,500 rpm with a timer. With one speed and one timer there is very little to set, which keeps routine spins consistent between users. It accepts 90–240 V power.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-2.png", "/images/products/lw-scientific/lw-scientific-e8-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8af-1503-1.webp", "/images/products/lw-scientific/lw-scientific-e8-3.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 453.33,
   },
   {
@@ -471,7 +471,7 @@ const entries: LwEntry[] = [
       "This fixed-speed E8 Porta-Fuge is set up for use in a vehicle. It is an 8-place centrifuge running at 3,500 rpm with a timer, supplied with a car seat accessory and a 12 V cigarette-lighter plug. It is a practical choice when samples have to be spun on the road.",
     applications: ["Sample processing in the field", "Mobile and ambulatory veterinary work", "Blood and serum separation on site", "Remote clinics and outreach programs"],
     specifications: {"Rotor": "8-place", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-portafuge-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8af-150p-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 503.2,
   },
   {
@@ -485,7 +485,7 @@ const entries: LwEntry[] = [
       "This fixed-speed E8 Combo comes with carriers for both test tubes and microhematocrit (crit) tubes. It runs at 3,500 rpm with a timer, so one compact centrifuge handles routine tube spins and packed cell volume work. It accepts 90–240 V power.",
     applications: ["Blood and serum separation", "Microhematocrit (packed cell volume) testing", "Urine sediment preparation", "Veterinary and small clinical labs"],
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-3.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 997.33,
   },
   {
@@ -499,7 +499,7 @@ const entries: LwEntry[] = [
       "The E8 Touch (E8D) is the touch-control version of the 8-place angled E8 centrifuge. It takes 3–15 ml tubes, runs at up to 3,500 rpm and accepts 90–240 V power. Choose it when you want digital control of routine tube spins.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "3,500 rpm", "Control": "Touch", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-2.png", "/images/products/lw-scientific/lw-scientific-e8-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8at-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-e8-1.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 806.93,
   },
   {
@@ -513,7 +513,7 @@ const entries: LwEntry[] = [
       "This is the touch-control E8 Porta-Fuge for use in a vehicle. The 8-place centrifuge runs at 3,500 rpm and is supplied with a car seat accessory and a 12 V cigarette-lighter plug. It brings digital control to sample processing in the field.",
     applications: ["Sample processing in the field", "Mobile and ambulatory veterinary work", "Blood and serum separation on site", "Remote clinics and outreach programs"],
     specifications: {"Rotor": "8-place", "Speed": "3,500 rpm", "Control": "Touch", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-portafuge-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8at-15tp-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 865.87,
   },
   {
@@ -527,7 +527,7 @@ const entries: LwEntry[] = [
       "The E8 Touch Combo pairs touch control with carriers for both test tubes and microhematocrit (crit) tubes. It runs at 3,500 rpm and accepts 90–240 V power. It is the most capable of the E8 combination models listed here.",
     applications: ["Blood and serum separation", "Microhematocrit (packed cell volume) testing", "Urine sediment preparation", "Veterinary and small clinical labs"],
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "3,500 rpm", "Control": "Touch", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 1450.67,
   },
   {
@@ -541,7 +541,7 @@ const entries: LwEntry[] = [
       "The variable-speed E8 (E8V) is an 8-place angled centrifuge for 3–15 ml tubes with a timer and adjustable speed up to 3,500 rpm. Adjustable speed lets you match the spin to the sample instead of using one setting for everything. It accepts 90–240 V power.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-2.png", "/images/products/lw-scientific/lw-scientific-e8-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8av-1503-1.webp", "/images/products/lw-scientific/lw-scientific-e8-2.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 553.07,
   },
   {
@@ -555,7 +555,7 @@ const entries: LwEntry[] = [
       "This variable-speed E8 Porta-Fuge is set up for use in a vehicle. The 8-place centrifuge has a timer and adjustable speed up to 3,500 rpm, and is supplied with a car seat accessory and a 12 V cigarette-lighter plug. It suits mobile work where different samples need different spins.",
     applications: ["Sample processing in the field", "Mobile and ambulatory veterinary work", "Blood and serum separation on site", "Remote clinics and outreach programs"],
     specifications: {"Rotor": "8-place", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-portafuge-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-portafuge-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8c-u8av-150p-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 612.0,
   },
   {
@@ -569,7 +569,7 @@ const entries: LwEntry[] = [
       "This variable-speed E8 Combo comes with carriers for both test tubes and microhematocrit (crit) tubes. It has a timer and adjustable speed up to 3,500 rpm, and accepts 90–240 V power. One centrifuge covers tube spins and packed cell volume work.",
     applications: ["Blood and serum separation", "Microhematocrit (packed cell volume) testing", "Urine sediment preparation", "Veterinary and small clinical labs"],
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg", "/images/products/lw-scientific/lw-scientific-e8-combination-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-e8-combination-2.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 1110.67,
   },
   {
@@ -583,7 +583,7 @@ const entries: LwEntry[] = [
       "This Student PRO is a monocular LED microscope with three objectives. It has an Abbe condenser with an iris diaphragm, coaxial focus controls and a built-in mechanical stage. That gives students the same controls they will meet on a clinical microscope.",
     applications: ["Classroom and teaching labs", "Introductory biology courses", "Routine brightfield microscopy", "Training new microscope users"],
     specifications: {"Head": "Monocular", "Objectives": "Three", "Illumination": "LED", "Condenser": "Abbe, with iris diaphragm", "Focus": "Coaxial", "Stage": "Built-in mechanical stage"},
-    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 489.6,
   },
   {
@@ -597,7 +597,7 @@ const entries: LwEntry[] = [
       "This Student PRO is a monocular LED microscope with four objectives. It has an Abbe condenser with an iris diaphragm, coaxial focus controls and a built-in mechanical stage. That gives students the same controls they will meet on a clinical microscope.",
     applications: ["Classroom and teaching labs", "Introductory biology courses", "Routine brightfield microscopy", "Training new microscope users"],
     specifications: {"Head": "Monocular", "Objectives": "Four", "Illumination": "LED", "Condenser": "Abbe, with iris diaphragm", "Focus": "Coaxial", "Stage": "Built-in mechanical stage"},
-    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 525.87,
   },
   {
@@ -611,7 +611,7 @@ const entries: LwEntry[] = [
       "This Student PRO is a monocular LED microscope with three objectives and a teaching head. The teaching head lets an instructor look at the same slide as the student, which makes it easier to point things out and check understanding.",
     applications: ["Instructor and student viewing the same slide", "Classroom and teaching labs", "Training and competency checks", "Routine brightfield microscopy"],
     specifications: {"Head": "Monocular with teaching head", "Objectives": "Three", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 562.13,
   },
   {
@@ -625,7 +625,7 @@ const entries: LwEntry[] = [
       "This Student PRO is a monocular LED microscope with four objectives and a teaching head. The teaching head lets an instructor look at the same slide as the student, which makes it easier to point things out and check understanding.",
     applications: ["Instructor and student viewing the same slide", "Classroom and teaching labs", "Training and competency checks", "Routine brightfield microscopy"],
     specifications: {"Head": "Monocular with teaching head", "Objectives": "Four", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 607.47,
   },
   {
@@ -639,7 +639,7 @@ const entries: LwEntry[] = [
       "The ReadyWARM Wall Incubator is a digitally controlled warming unit that mounts on the wall. It keeps bench space free while holding its contents at temperature. It runs from a 90–240 V AC adapter.",
     applications: ["Keeping supplies warm and ready for use", "Wall-mounted warming where bench space is tight", "Clinics, practices and prep areas"],
     specifications: {"Mounting": "Wall", "Control": "Digital", "Power": "90–240 V AC adapter"},
-    images: ["/images/products/lw-scientific/lw-scientific-fwl-015l-d053-1.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-2.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-3.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-fwl-015l-d053-1.webp", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-1.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-2.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-3.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-4.jpg"],
     referencePriceUsd: 1065.33,
   },
   {
@@ -653,7 +653,7 @@ const entries: LwEntry[] = [
       "The i4 Infinity is LW Scientific's four-objective laboratory microscope. Binocular and trinocular heads with Semi-Plan or PLAN infinity optics are listed here under their own part numbers. Tell us what you examine and we'll quote the right optics.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Objectives": "4"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-infinity-2.png", "/images/products/lw-scientific/lw-scientific-i4-infinity-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: 2082.61,
   },
   {
@@ -695,7 +695,7 @@ const entries: LwEntry[] = [
       "This i4 Infinity has a binocular head, four infinity-corrected PLAN objectives and LED illumination. PLAN optics keep the image in focus toward the edge of the view. It is a solid everyday microscope for a clinical or veterinary lab.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-infinity-2.png", "/images/products/lw-scientific/lw-scientific-i4-infinity-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: 1790.67,
   },
   {
@@ -709,7 +709,7 @@ const entries: LwEntry[] = [
       "This i4 Infinity has a binocular head, four infinity-corrected Semi-Plan objectives and LED illumination. It is the entry point to the i4 range for routine slide work.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "Infinity Semi-Plan", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-infinity-2.png", "/images/products/lw-scientific/lw-scientific-i4-infinity-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: null,
   },
   {
@@ -723,7 +723,7 @@ const entries: LwEntry[] = [
       "This i4 Infinity has a trinocular head, four infinity-corrected PLAN objectives and LED illumination. The camera port has a 0.5x focusable C-mount, so the camera image can be brought into focus to match the eyepieces.",
     applications: ["Routine brightfield microscopy", "Photo and video documentation through the trinocular port", "Hematology, urinalysis and cytology slides", "Teaching and group review"],
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED", "Camera port": "0.5x focusable C-mount"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-infinity-2.png", "/images/products/lw-scientific/lw-scientific-i4-infinity-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: 2130.67,
   },
   {
@@ -737,7 +737,7 @@ const entries: LwEntry[] = [
       "This i4 Infinity has a trinocular head, four infinity-corrected Semi-Plan objectives and LED illumination. The camera port has a 0.5x focusable C-mount for adding a camera.",
     applications: ["Routine brightfield microscopy", "Photo and video documentation through the trinocular port", "Hematology, urinalysis and cytology slides", "Teaching and group review"],
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "Infinity Semi-Plan", "Illumination": "LED", "Camera port": "0.5x focusable C-mount"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-infinity-2.png", "/images/products/lw-scientific/lw-scientific-i4-infinity-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: null,
   },
   {
@@ -751,7 +751,7 @@ const entries: LwEntry[] = [
       "This i4 microscope is fitted with the LUMIN epi-fluorescence attachment (490/510 nm) and has a binocular head, infinity PLAN optics and LED illumination. It lets one microscope handle both brightfield and fluorescence work.",
     applications: ["Epi-fluorescence examination of stained samples", "Brightfield and fluorescence on one microscope", "Clinical and research microscopy", "Screening fluorescent-labelled slides"],
     specifications: {"Head": "Binocular", "Optics": "Infinity PLAN", "Fluorescence": "LUMIN epi-fluorescence, 490/510 nm", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-i4-lumin-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-i4s-epb4-ipl3-1.webp"],
     referencePriceUsd: 4578.67,
   },
   {
@@ -807,7 +807,7 @@ const entries: LwEntry[] = [
       "This package combines an i4 Infinity trinocular microscope with S-Plan optics, a BioVID 4K camera and a 13.3-inch monitor. Everything arrives as a matched set, so the microscope image goes straight to the screen. It suits teaching, consultation and group review.",
     applications: ["Live display of the microscope image", "Photo and video capture for records", "Teaching and group review", "Images for reports and consultations"],
     specifications: {"Microscope": "i4 Infinity, trinocular, S-Plan optics", "Camera": "BioVID 4K", "Monitor": "13.3-inch"},
-    images: ["/images/products/lw-scientific/lw-scientific-biovidkit-1.jpg", "/images/products/lw-scientific/lw-scientific-biovidkit-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-biovidkit-1.jpg"],
     referencePriceUsd: null,
   },
   {
@@ -821,7 +821,7 @@ const entries: LwEntry[] = [
       "This digital incubator has a 10 litre (0.35 cu.ft) chamber and heats to 65 °C (150 °F). It is the smallest of the three sizes and fits easily on a crowded bench. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Incubating cultures at a steady temperature", "Warming media and reagents", "Clinical, veterinary and teaching labs", "General-purpose incubation up to 65 °C"],
     specifications: {"Capacity": "10 L (0.35 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.webp", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.webp"],
     referencePriceUsd: 929.33,
   },
   {
@@ -835,7 +835,7 @@ const entries: LwEntry[] = [
       "This digital incubator has a 20 litre (0.7 cu.ft) chamber and heats to 65 °C (150 °F). It is the middle of the three sizes. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Incubating cultures at a steady temperature", "Warming media and reagents", "Clinical, veterinary and teaching labs", "General-purpose incubation up to 65 °C"],
     specifications: {"Capacity": "20 L (0.7 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-icl-020l-d071-1.webp", "/images/products/lw-scientific/lw-scientific-icl-020l-d071-2.webp"],
     referencePriceUsd: 1110.67,
   },
   {
@@ -849,7 +849,7 @@ const entries: LwEntry[] = [
       "This digital incubator has a 30 litre (1.0 cu.ft) chamber and heats to 65 °C (150 °F). It is the largest of the three sizes, for labs that incubate more at once. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Incubating cultures at a steady temperature", "Warming media and reagents", "Clinical, veterinary and teaching labs", "General-purpose incubation up to 65 °C"],
     specifications: {"Capacity": "30 L (1.0 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-icl-030l-d101-1.webp", "/images/products/lw-scientific/lw-scientific-icl-030l-d101-2.webp"],
     referencePriceUsd: 1269.33,
   },
   {
@@ -863,7 +863,7 @@ const entries: LwEntry[] = [
       "This 10 W fluorescent ring light gives even, fixed-brightness illumination around a stereo microscope's objective. It is a simple add-on for scopes supplied without a light. Brightness is not adjustable.",
     applications: ["Lighting for stereo microscopes", "Dissection and inspection work", "Even illumination for photography", "Specimen sorting and assembly tasks"],
     specifications: {"Type": "Fluorescent ring light", "Power": "10 W", "Brightness": "Fixed (non-variable)"},
-    images: ["/images/products/lw-scientific/lw-scientific-ill-flr7-1071-1.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-2.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-3.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-ill-flr7-1071-3.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-1.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-2.jpg"],
     referencePriceUsd: 158.67,
   },
   {
@@ -961,7 +961,7 @@ const entries: LwEntry[] = [
       "This package combines an Innovation trinocular microscope with PLAN optics and four objectives, a BioVID 1080 camera and a 13.3-inch monitor. Everything arrives as a matched set, so the microscope image goes straight to the screen. It suits teaching, consultation and group review.",
     applications: ["Live display of the microscope image", "Photo and video capture for records", "Teaching and group review", "Images for reports and consultations"],
     specifications: {"Microscope": "Innovation, trinocular, PLAN optics", "Objectives": "4", "Camera": "BioVID 1080", "Monitor": "13.3-inch"},
-    images: ["/images/products/lw-scientific/lw-scientific-biovidkit-1.jpg", "/images/products/lw-scientific/lw-scientific-biovidkit-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-inm-t4bv-ipl3-1.webp", "/images/products/lw-scientific/lw-scientific-inm-t4bv-ipl3-2.webp"],
     referencePriceUsd: 4352.0,
   },
   {
@@ -1003,7 +1003,7 @@ const entries: LwEntry[] = [
       "This MX5 digital centrifuge is fitted with an 8-place swing-out rotor for 3–15 ml tubes and runs at up to 5,000 rpm. A swing-out rotor lets tubes spin horizontally, which many labs prefer for a flat, well-defined layer. It is listed for 110 V, with a 220 V version available.",
     applications: ["Batch processing of blood tubes", "Serum and plasma separation", "Pelleting cells and sediment", "Clinical and research labs with higher sample volumes"],
     specifications: {"Rotor": "8-place, swing-out", "Tube size": "3–15 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 2493.33,
   },
   {
@@ -1017,7 +1017,7 @@ const entries: LwEntry[] = [
       "This MX5 digital centrifuge carries a 24-place angled rotor for 3–15 ml tubes and runs at up to 5,000 rpm. Twenty-four positions make it a good fit for labs that process tubes in batches. It is listed for 110 V, with a 220 V version available.",
     applications: ["Batch processing of blood tubes", "Serum and plasma separation", "Pelleting cells and sediment", "Clinical and research labs with higher sample volumes"],
     specifications: {"Rotor": "24-place, angled", "Tube size": "3–15 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-m5c-24au-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 2493.33,
   },
   {
@@ -1031,7 +1031,7 @@ const entries: LwEntry[] = [
       "This MX5 digital centrifuge uses swing-out buckets that hold 24 tubes of 3–10 ml and runs at up to 5,000 rpm. It combines batch capacity with horizontal spinning. It is listed for 110 V, with a 220 V version available.",
     applications: ["Batch processing of blood tubes", "Serum and plasma separation", "Pelleting cells and sediment", "Clinical and research labs with higher sample volumes"],
     specifications: {"Rotor": "Swing-out buckets, 24-place", "Tube size": "3–10 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-m5c-bksu-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 3332.0,
   },
   {
@@ -1045,7 +1045,7 @@ const entries: LwEntry[] = [
       "This MX5 digital centrifuge uses swing-out buckets that hold four 50 ml tubes and runs at up to 5,000 rpm. Choose it when your work calls for larger tubes than a standard clinical centrifuge accepts. It is listed for 110 V, with a 220 V version available.",
     applications: ["Batch processing of blood tubes", "Serum and plasma separation", "Pelleting cells and sediment", "Clinical and research labs with higher sample volumes"],
     specifications: {"Rotor": "Swing-out buckets, 4-place", "Tube size": "50 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-m5c-bksu-50t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-bksu-50t1-2.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: null,
   },
   {
@@ -1059,7 +1059,7 @@ const entries: LwEntry[] = [
       "LW Scientific's manual differential counters are keyed tally counters for hand cell counts. Five-key, eight-key and digital models are listed here under their own part numbers. Ask us and we'll quote the one that suits your counts.",
     applications: ["Manual white blood cell differentials", "Hematology bench counts", "Clinical and veterinary labs", "Teaching hematology technique"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-2.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg"],
     referencePriceUsd: 164.44,
   },
   {
@@ -1073,7 +1073,7 @@ const entries: LwEntry[] = [
       "The MegaVID is a 12-megapixel, 4K microscope camera with several ways to connect: WiFi to mobile devices, USB to a PC, HDMI and LAN. It fits any microscope with a C-mount. It suits labs that want one camera for screens, computers and tablets.",
     applications: ["Sharing the live microscope image to phones and tablets", "Teaching and group review", "Photo and video capture for records", "Remote consultation"],
     specifications: {"Sensor": "12 MP", "Video": "4K", "Connections": "WiFi, USB, HDMI, LAN", "Mount": "C-mount"},
-    images: ["/images/products/lw-scientific/lw-scientific-megavid-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-megavid-1.webp", "/images/products/lw-scientific/lw-scientific-megavid-2.webp", "/images/products/lw-scientific/lw-scientific-megavid-3.webp", "/images/products/lw-scientific/lw-scientific-megavid-1.jpg"],
     referencePriceUsd: 1178.67,
   },
   {
@@ -1087,7 +1087,7 @@ const entries: LwEntry[] = [
       "The MX12 Micro-Combo is a digital centrifuge with two rotors: a 12-place rotor for 1–2 ml microtubes and a 24-place rotor for 75 mm microhematocrit tubes. It lets a small lab run microtube spins and packed cell volume tests on one machine. This model is for 110 V power.",
     applications: ["Microtube sample preparation", "Microhematocrit (packed cell volume) testing", "Small-volume clinical samples", "Veterinary and physician-office labs"],
     specifications: {"Rotors": "12-place microtube (1–2 ml); 24-place microhematocrit (75 mm)", "Control": "Digital", "Power": "110 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-2.png", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1360.0,
   },
   {
@@ -1101,7 +1101,7 @@ const entries: LwEntry[] = [
       "This MX12 is set up for packed cell volume (PCV) testing. The digital centrifuge spins 24 microhematocrit tubes (75 mm) at up to 12,000 rpm and comes with a reader disc for reading results. This model is for 110 V power.",
     applications: ["Microhematocrit (packed cell volume) testing", "Hematology screening", "Veterinary hematology", "Small clinical and point-of-care labs"],
     specifications: {"Rotor": "24-place microhematocrit (75 mm)", "Max speed": "12,000 rpm", "Control": "Digital", "Included": "Reader disc", "Power": "110 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-2.png", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1224.0,
   },
   {
@@ -1143,7 +1143,7 @@ const entries: LwEntry[] = [
       "This MX12 MicroTube centrifuge has a 12-place rotor for 1–2 ml tubes and runs at up to 12,000 rpm with digital control. It is a compact option for labs that spin microtubes every day. This model is for 110 V power.",
     applications: ["Microtube sample preparation", "Pelleting and quick spin-downs", "Small-volume clinical samples", "General bench work with micro tubes"],
     specifications: {"Rotor": "12-place microtube", "Tube size": "1–2 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "110 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-2.png", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1110.67,
   },
   {
@@ -1157,7 +1157,7 @@ const entries: LwEntry[] = [
       "This MX12 MicroTube centrifuge has a 24-place rotor with a lid for 1–2 ml tubes and runs at up to 12,000 rpm with digital control. The larger rotor doubles the number of microtubes per run compared with the 12-place model. This model is for 110 V power.",
     applications: ["Microtube sample preparation", "Pelleting and quick spin-downs", "Small-volume clinical samples", "General bench work with micro tubes"],
     specifications: {"Rotor": "24-place microtube, with lid", "Tube size": "1–2 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "110 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-2.png", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1722.67,
   },
   {
@@ -1171,7 +1171,7 @@ const entries: LwEntry[] = [
       "The MXU Touch Combo uses a hybrid swing-out rotor with microhematocrit (crit) carriers, so it can spin tubes and crit tubes. It has touch control, runs at up to 3,400 rpm and accepts 90–240 V power. It suits labs that want swing-out spinning and packed cell volume testing in one unit.",
     applications: ["Blood and serum separation", "Microhematocrit (packed cell volume) testing", "Urine sediment preparation", "Veterinary and small clinical labs"],
     specifications: {"Rotor": "Hybrid swing-out with microhematocrit (crit) carriers", "Max speed": "3,400 rpm", "Control": "Touch", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg"],
     referencePriceUsd: 1949.33,
   },
   {
@@ -1185,7 +1185,7 @@ const entries: LwEntry[] = [
       "This MXU Touch centrifuge has a 6-place swing-out rotor for 3–15 ml tubes. It has touch control, runs at up to 3,400 rpm, includes LW Scientific's 0-Lock feature and accepts 90–240 V power. Pick the swing-out rotor when you want tubes to spin horizontally.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "6-place, swing-out", "Tube size": "3–15 ml", "Max speed": "3,400 rpm", "Control": "Touch", "Feature": "0-Lock", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg"],
     referencePriceUsd: 1269.33,
   },
   {
@@ -1199,7 +1199,7 @@ const entries: LwEntry[] = [
       "This MXU Touch centrifuge has an 8-place angled rotor for 3–15 ml tubes. It has touch control, runs at up to 3,400 rpm, includes LW Scientific's 0-Lock feature and accepts 90–240 V power. It is the angled-rotor option in the MXU range.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Max speed": "3,400 rpm", "Control": "Touch", "Feature": "0-Lock", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
     referencePriceUsd: 992.8,
   },
   {
@@ -1241,7 +1241,7 @@ const entries: LwEntry[] = [
       "The MX12 is LW Scientific's micro-combo centrifuge family for microtubes and microhematocrit tubes. Microtube, packed cell volume and combination versions are listed here under their own part numbers. Tell us which tubes you run and we'll quote the right one.",
     applications: ["Microtube sample preparation", "Microhematocrit (packed cell volume) testing", "Small-volume clinical samples", "Veterinary and physician-office labs"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-2.png", "/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 917.75,
   },
   {
@@ -1255,7 +1255,7 @@ const entries: LwEntry[] = [
       "The MX5 is LW Scientific's large-volume centrifuge family. Versions with angled rotors, swing-out rotors and swing-out buckets are listed here under their own part numbers. Let us know your tube sizes and batch sizes and we'll recommend a configuration.",
     applications: ["Batch processing of blood tubes", "Serum and plasma separation", "Pelleting cells and sediment", "Clinical and research labs with higher sample volumes"],
     specifications: {},
-    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 1993.33,
   },
   {
@@ -1269,7 +1269,7 @@ const entries: LwEntry[] = [
       "This Turbo Mixer comes with both a platform head and a mixing cup, so it can take single tubes or flat-bottomed items. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Mixing samples and reagents in tubes", "Resuspending pellets", "Quick mixing at the bench", "General lab use"],
     specifications: {"Heads": "Platform head and mixing cup", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.jpg", "/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.webp"],
     referencePriceUsd: 335.47,
   },
   {
@@ -1283,7 +1283,7 @@ const entries: LwEntry[] = [
       "This Turbo Mixer comes with a rubber mixing cup for vortexing single tubes. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Mixing samples and reagents in tubes", "Resuspending pellets", "Quick mixing at the bench", "General lab use"],
     specifications: {"Head": "Rubber mixing cup", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.jpg", "/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7rc1-1.webp"],
     referencePriceUsd: 308.27,
   },
   {
@@ -1297,7 +1297,7 @@ const entries: LwEntry[] = [
       "The MXU Touch is LW Scientific's touch-control clinical centrifuge family. Angled, swing-out and combination versions are listed here under their own part numbers. Contact us and we'll help you choose the rotor for your work.",
     applications: ["Blood and serum separation", "Urine sediment preparation", "Routine clinical and veterinary sample prep", "Teaching and small practice labs"],
     specifications: {"Control": "Touch"},
-    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
     referencePriceUsd: 935.0,
   },
   {
@@ -1311,7 +1311,7 @@ const entries: LwEntry[] = [
       "This Revelation III has a binocular head, four DIN achromat objectives and LED illumination. Two eyepieces make longer sessions at the microscope more comfortable. It is a dependable everyday microscope for routine slides.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 952.0,
   },
   {
@@ -1325,7 +1325,7 @@ const entries: LwEntry[] = [
       "This portable Revelation III has a binocular head, achromat objectives and LED illumination. It runs from a 5 V DC base and comes with a USB cord and a battery, so it can be used where there is no mains outlet.",
     applications: ["Microscopy in the field", "Mobile clinics and farm calls", "Sites without reliable mains power", "Hematology, urinalysis and cytology slides"],
     specifications: {"Head": "Binocular", "Optics": "Achromat", "Illumination": "LED", "Power": "5 V DC base, USB cord and battery", "Format": "Portable"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dalp-1.webp", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dalp-2.webp", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg"],
     referencePriceUsd: 1156.0,
   },
   {
@@ -1339,7 +1339,7 @@ const entries: LwEntry[] = [
       "This Revelation III has a binocular head, four DIN PLAN objectives and LED illumination. PLAN objectives are corrected to keep the image in focus toward the edge of the view, which helps when scanning slides.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "DIN PLAN", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1269.33,
   },
   {
@@ -1353,7 +1353,7 @@ const entries: LwEntry[] = [
       "This Revelation III is a teaching microscope with two binocular heads, four DIN achromat objectives and LED illumination. Two people view the same slide at the same time, each with their own pair of eyepieces.",
     applications: ["Instructor and student viewing the same slide", "Classroom and teaching labs", "Training and competency checks", "Routine brightfield microscopy"],
     specifications: {"Head": "Dual binocular (teaching)", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 2244.0,
   },
   {
@@ -1367,7 +1367,7 @@ const entries: LwEntry[] = [
       "This Revelation III has a monocular head, four DIN achromat objectives and LED illumination. It is the simplest version of the range and a sensible pick for basic lab work and teaching.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Head": "Monocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-mn4a-dal3-1.webp"],
     referencePriceUsd: 748.0,
   },
   {
@@ -1381,7 +1381,7 @@ const entries: LwEntry[] = [
       "This Revelation III has a trinocular head, four DIN achromat objectives and LED illumination. The third port takes a camera, so you can view and record without giving up an eyepiece.",
     applications: ["Routine brightfield microscopy", "Photo and video documentation through the trinocular port", "Hematology, urinalysis and cytology slides", "Teaching and group review"],
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1201.33,
   },
   {
@@ -1395,7 +1395,7 @@ const entries: LwEntry[] = [
       "This portable Revelation III has a trinocular head, achromat objectives and LED illumination. It runs from a 5 V DC base and comes with a USB cord and a battery, and the third port takes a camera for recording in the field.",
     applications: ["Microscopy in the field", "Mobile clinics and farm calls", "Sites without reliable mains power", "Hematology, urinalysis and cytology slides"],
     specifications: {"Head": "Trinocular", "Optics": "Achromat", "Illumination": "LED", "Power": "5 V DC base, USB cord and battery", "Format": "Portable"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dalp-2.webp", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dalp-1.webp", "/images/products/lw-scientific/lw-scientific-r3m-tn4a-dalp-3.webp"],
     referencePriceUsd: 1405.33,
   },
   {
@@ -1409,7 +1409,7 @@ const entries: LwEntry[] = [
       "This Revelation III has a trinocular head, four DIN PLAN objectives and LED illumination. It combines flat-field PLAN optics with a camera port, a good pairing for documentation and teaching.",
     applications: ["Routine brightfield microscopy", "Photo and video documentation through the trinocular port", "Hematology, urinalysis and cytology slides", "Teaching and group review"],
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "DIN PLAN", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1541.33,
   },
   {
@@ -1437,7 +1437,7 @@ const entries: LwEntry[] = [
       "The Revelation III is LW Scientific's four-objective DIN microscope. Monocular, binocular, trinocular, dual-view teaching and battery-powered portable versions are listed here under their own part numbers. Let us know how it will be used and we'll quote the right one.",
     applications: ["Routine brightfield microscopy", "Hematology, urinalysis and cytology slides", "Clinical and veterinary labs", "Teaching and training"],
     specifications: {"Objectives": "4", "Optics": "DIN"},
-    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-4.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 991.24,
   },
   {
@@ -1479,7 +1479,7 @@ const entries: LwEntry[] = [
       "The Student PRO is LW Scientific's LED microscope for students and teaching labs. Versions with three or four objectives, with or without a teaching head, are listed here under their own part numbers. Tell us about your class and we'll quote the right mix.",
     applications: ["Classroom and teaching labs", "Introductory biology courses", "Routine brightfield microscopy", "Training new microscope users"],
     specifications: {"Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 413.4,
   },
   {
@@ -1493,7 +1493,7 @@ const entries: LwEntry[] = [
       "The Turbo Mixer is LW Scientific's vortex mixer with variable speed control. Versions with a rubber mixing cup or with a platform head are listed here under their own part numbers.",
     applications: ["Mixing samples and reagents in tubes", "Resuspending pellets", "Quick mixing at the bench", "General lab use"],
     specifications: {"Speed": "Variable"},
-    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.jpg", "/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.jpg"],
     referencePriceUsd: 274.68,
   },
   {
@@ -1507,7 +1507,7 @@ const entries: LwEntry[] = [
       "These are LW Scientific's digitally controlled bench incubators. The range is offered in 10, 20 and 30 litre sizes, each listed here under its own part number. Let us know the chamber size you need and we'll send a quote.",
     applications: ["Incubating cultures at a steady temperature", "Warming media and reagents", "Clinical, veterinary and teaching labs"],
     specifications: {"Control": "Digital"},
-    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.jpg", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-3.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.webp", "/images/products/lw-scientific/lw-scientific-icl-020l-d071-1.webp", "/images/products/lw-scientific/lw-scientific-icl-030l-d101-1.webp"],
     referencePriceUsd: 758.33,
   },
   {
@@ -1521,7 +1521,7 @@ const entries: LwEntry[] = [
       "LW Scientific's stainless steel water baths are offered in 10 and 20 litre circulating models, each listed here under its own part number. Let us know the volume you need and we'll send a quote.",
     applications: ["Warming media and reagents", "Thawing samples", "Incubating samples at a set temperature", "Clinical and research labs"],
     specifications: {"Material": "Stainless steel"},
-    images: ["/images/products/lw-scientific/lw-scientific-water-bath-1.jpg", "/images/products/lw-scientific/lw-scientific-water-bath-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-water-bath-1.webp", "/images/products/lw-scientific/lw-scientific-water-bath-2.webp"],
     referencePriceUsd: 954.49,
   },
   {
@@ -1535,7 +1535,7 @@ const entries: LwEntry[] = [
       "This circulating water bath holds 10 litres and has variable temperature control. Circulation helps keep the temperature even through the bath. It suits benches where space is limited. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Warming media and reagents", "Thawing samples", "Incubating samples at a set temperature", "Clinical and research labs"],
     specifications: {"Capacity": "10 L", "Type": "Circulating", "Temperature": "Variable", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-water-bath-1.jpg", "/images/products/lw-scientific/lw-scientific-water-bath-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-wbl-10lc-ssd1-1.webp", "/images/products/lw-scientific/lw-scientific-water-bath-1.webp"],
     referencePriceUsd: 1065.33,
   },
   {
@@ -1549,7 +1549,7 @@ const entries: LwEntry[] = [
       "This circulating water bath holds 20 litres and has variable temperature control. Circulation helps keep the temperature even through the bath. The larger tank takes more or bigger vessels at once. It is listed for 110 V AC, with a 220 V version available.",
     applications: ["Warming media and reagents", "Thawing samples", "Incubating samples at a set temperature", "Clinical and research labs"],
     specifications: {"Capacity": "20 L", "Type": "Circulating", "Temperature": "Variable", "Power": "110 V AC (220 V available)"},
-    images: ["/images/products/lw-scientific/lw-scientific-water-bath-1.jpg", "/images/products/lw-scientific/lw-scientific-water-bath-2.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-wbl-20lc-ssd1-1.webp", "/images/products/lw-scientific/lw-scientific-water-bath-1.webp"],
     referencePriceUsd: 1156.0,
   },
   {
@@ -1577,7 +1577,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a binocular head and zooms from 7x to 45x. It sits on a dual LED light stand, so lighting is built in.",
     applications: ["Dissection and specimen sorting", "Inspection of small parts and samples", "Sample preparation under magnification", "Teaching labs"],
     specifications: {"Head": "Binocular", "Zoom range": "7x–45x", "Stand": "Dual LED light stand", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-7ll3-1.webp"],
     referencePriceUsd: 1405.33,
   },
   {
@@ -1591,7 +1591,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a binocular head and zooms from 7x to 45x. It is mounted on the Embryo-GLO LED stand, which has a tilt mirror, and it includes a reticle.",
     applications: ["Embryo handling and evaluation", "Work with transmitted and reflected light", "Measuring with the eyepiece reticle", "Reproduction and developmental biology labs"],
     specifications: {"Head": "Binocular", "Zoom range": "7x–45x", "Stand": "Embryo-GLO LED stand with tilt mirror", "Illumination": "LED", "Included": "Reticle"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-1.webp", "/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-2.webp"],
     referencePriceUsd: 2334.67,
   },
   {
@@ -1605,7 +1605,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a binocular head and, with its 0.5x lens, zooms from 3.5x to 45x. It is mounted on a C-clamp flexible arm for work over a bench or a large specimen. No light is included.",
     applications: ["Working on large or awkward specimens", "Inspection over a bench or work surface", "Dissection and sample preparation", "Assembly and repair under magnification"],
     specifications: {"Head": "Binocular", "Zoom range": "3.5x–45x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-pa77-1.webp"],
     referencePriceUsd: 1994.67,
   },
   {
@@ -1619,7 +1619,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a trinocular head and zooms from 7x to 45x. It sits on a dual LED light stand, so lighting is built in. The trinocular head adds a port for a camera.",
     applications: ["Dissection and specimen sorting", "Inspection of small parts and samples", "Sample preparation under magnification", "Teaching labs"],
     specifications: {"Head": "Trinocular", "Zoom range": "7x–45x", "Stand": "Dual LED light stand", "Illumination": "LED"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-tzm7-7ll3-1.webp"],
     referencePriceUsd: 1722.67,
   },
   {
@@ -1633,7 +1633,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a trinocular head and zooms from 7x to 45x. It is mounted on the Embryo-GLO LED stand, which has a tilt mirror, and it includes a reticle. The trinocular head adds a port for a camera.",
     applications: ["Embryo handling and evaluation", "Work with transmitted and reflected light", "Measuring with the eyepiece reticle", "Reproduction and developmental biology labs"],
     specifications: {"Head": "Trinocular", "Zoom range": "7x–45x", "Stand": "Embryo-GLO LED stand with tilt mirror", "Illumination": "LED", "Included": "Reticle"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-1.webp", "/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-2.webp"],
     referencePriceUsd: 2652.0,
   },
   {
@@ -1647,7 +1647,7 @@ const entries: LwEntry[] = [
       "This Z4 Zoom stereo microscope has a trinocular head and, with its 0.5x lens, zooms from 3.5x to 45x. It is mounted on a C-clamp flexible arm for work over a bench or a large specimen. No light is included. The trinocular head adds a port for a camera.",
     applications: ["Working on large or awkward specimens", "Inspection over a bench or work surface", "Dissection and sample preparation", "Assembly and repair under magnification"],
     specifications: {"Head": "Trinocular", "Zoom range": "3.5x–45x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
-    images: ["/images/products/lw-scientific/lw-scientific-z4-zoom-1.jpg"],
+    images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-pa77-1.webp"],
     referencePriceUsd: 2312.0,
   },
   {
@@ -1661,7 +1661,7 @@ const entries: LwEntry[] = [
       "This ZipCombo is configured for microtubes: a digital centrifuge with a 6-place rotor for 0.5–2.0 ml tubes, running at up to 12,000 rpm. Its small footprint suits quick spins close to where samples are collected. It accepts 90–240 V power.",
     applications: ["Microtube sample preparation", "Pelleting and quick spin-downs", "Small-volume clinical samples", "General bench work with micro tubes"],
     specifications: {"Rotor": "6-place microtube", "Tube size": "0.5–2.0 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 657.33,
   },
   {
@@ -1675,7 +1675,7 @@ const entries: LwEntry[] = [
       "This digital ZipCombo comes with two rotors: a 6-place rotor for 1–2 ml microtubes and a 12-place rotor for 40 mm microhematocrit tubes. It covers microtube spins and packed cell volume testing in one compact unit. It accepts 90–240 V power.",
     applications: ["Microtube sample preparation", "Microhematocrit (packed cell volume) testing", "Small-volume clinical samples", "Veterinary and physician-office labs"],
     specifications: {"Rotors": "6-place microtube (1–2 ml); 12-place microhematocrit (40 mm)", "Control": "Digital", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-zcc-1206-77t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 770.67,
   },
   {
@@ -1689,7 +1689,7 @@ const entries: LwEntry[] = [
       "This ZipCombo is set up for packed cell volume (PCV) testing. The digital centrifuge spins 12 microhematocrit tubes (40 mm) at up to 12,000 rpm and comes with an EZ Reader for reading results. It accepts 90–240 V power.",
     applications: ["Microhematocrit (packed cell volume) testing", "Hematology screening", "Veterinary hematology", "Small clinical and point-of-care labs"],
     specifications: {"Rotor": "12-place microhematocrit (40 mm)", "Max speed": "12,000 rpm", "Control": "Digital", "Included": "EZ Reader", "Power": "90–240 V"},
-    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-zcc-12hd-40t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 657.33,
   },
   {
@@ -1703,7 +1703,7 @@ const entries: LwEntry[] = [
       "The ZipCombo is LW Scientific's digital STAT centrifuge family, built for fast spins on small samples. Microtube, packed cell volume and combination versions are listed here under their own part numbers. Ask us which one matches your tests.",
     applications: ["Microtube sample preparation", "Microhematocrit (packed cell volume) testing", "Small-volume clinical samples", "Veterinary and physician-office labs"],
     specifications: {"Control": "Digital"},
-    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-4.png"],
+    images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 512.61,
   },
   {

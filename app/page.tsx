@@ -110,8 +110,8 @@ export default function HomePage() {
 
             <div className="relative rounded-2xl overflow-hidden shadow-card-hover">
               <Image
-                src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=900&q=80"
-                alt="Proteomics LC-MS instrumentation setup in a research laboratory"
+                src="/images/site/home-proteomics.webp"
+                alt="Laboratory workbench with a microscope and bench equipment"
                 width={800}
                 height={560}
                 className="w-full h-auto object-cover"

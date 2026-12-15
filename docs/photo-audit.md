@@ -226,3 +226,71 @@ Source: a retailer's copy of LW Scientific's photos, downloaded 2026-12-15. No w
 ## 6. Before screenshots
 
 `docs/photo-audit/before-products-1.jpg` and `before-products-2.jpg` show `/products` before any change.
+
+## 7. What was changed (after)
+
+Done on 2026-12-15 on branch `fix/product-photos`. Sources for every file are in `public/images/IMAGE-SOURCES.md`.
+
+| Group | Before | After |
+|---|---|---|
+| Stock photos | 6 Unsplash photos hot-linked at 800–900 px, used 16 times | 16 different Unsplash photos, one per use, stored locally at 2000 px on the long side |
+| Incubator series | 4 catalog crops, 310–360 px | SCO and SRI: Shel Lab official photos, 1200 px. SMI: Shel Lab official photos, 1000 px. SSI: unchanged |
+| LW Scientific | 135 files, 5 at 1200 px or more, 26 diagrams or screenshots | 161 files, 48 at 1200 px or more, no diagrams or screenshots |
+| LW lead photos at 1200 px or more | 4 of 120 products | 35 of 120 products |
+| LW products sharing a lead photo | 96 products in 23 groups | 52 products in 15 groups |
+
+### Replaced
+
+- **8 placeholder products, 6 categories, 2 page banners**: each now has its own freely licensed Unsplash photo of the right kind of equipment. None is a photo of the listed product.
+- **SCO, SMI, SRI incubator series**: official photos from shellab.com, with a gallery of 4–5 models from the series.
+- **LW Scientific**: 66 official photos from lwscientific.com added, 40 files removed (26 diagrams, charts and screenshots; the rest superseded). 93 of 120 product galleries changed. Where LW Scientific assigns a photo to a specific version (for example E8 fixed, variable and touch; MX5 rotors; Z4 stands; 10, 20 and 30 litre incubators), that version now leads with its own photo.
+- `next.config.ts`: `images.unsplash.com` and `placehold.co` removed from the allowed image hosts. Nothing uses them any more.
+
+### Kept, and why
+
+- **SSI shaking incubators** (`shaking_incubator_catalog.jpg`, 360×340): Shel Lab's site has no SSI pages, and no official photo at 1200 px was found. A distributor listing describes the SSI5 as discontinued.
+- **113 LW Scientific files under 1200 px**: LW Scientific's own site serves most product photos at 759×677, the same size as the copies already here. Larger versions exist only on its "no charge replacement" pages, with a caption printed into the image, so they were not used.
+- **Zip-IQ TT**: the only large official photos show the pink edition, so the current photo stays.
+- **5 logo SVGs**: fine as they are.
+
+### Deviations from the instructions
+
+- **SMI series uses 1000 px photos**, below the 1200 px minimum for replacements. The alternative was keeping a 310 px catalog crop.
+- **Some LW versions now lead with an official 759 px photo of the correct version** (for example MX5 rotor versions, Z4 stands, ZipCombo rotors, water bath sizes). These are below 1200 px but replace a photo of a different version.
+- **Diagrams and charts were removed from galleries, not replaced.** They are still in git history if wanted back.
+
+### Lead photos still shared
+
+Each group below shows one photo for several products, because LW Scientific publishes one photo for them.
+
+| Lead photo | Products |
+|---|---|
+| `r3m-bn4a-dal3-1.jpg` | 6: R3M-BN4A-DAL3, R3M-BN4A-DPL3, R3M-DN4A-DAL3, R3M-TN4A-DAL3, R3M-TN4A-DPL3, Revelation III |
+| `edm-mm3a-dal3-1.jpg` | 5: EDM-MM3A-DAL3, EDM-MM4A-DAL3, EDM-TM3A-DAL3, EDM-TM4A-DAL3, Student Pro |
+| `i4-infinity-1.jpg` | 5: i4 Infinity, i4M-BN4A-iPL3, i4M-BN4A-iSL3, i4M-TN4A-iPL3, i4M-TN4A-iSL3 |
+| `inm-b04a-ipl3-1.jpg` | 5: iNM-B04A-iPL3, iNM-B05A-iPL3, iNM-T04A-iPL3, iNM-T05A-iPL3, Innovation |
+| `mhc-2412-77t1-1.jpg` | 5: MHC-2412-77T1, MHC-24HD-75T1, MMC-12MD-02T1, MMC-24MD-02T1, MX12 |
+| `muc-06ht-15t3-1.webp` | 4: MUC-06HT-15T3, MUC-06ST-15T3, MUC-08AT-15T3, MXUTouch |
+| `ctl-difm-05ky-1.jpg` | 3: CTL-DIFM-05KY, CTL-DIFM-08KY, Manual Counter |
+| `dbl-08pl-50dp-1.jpg` | 3: DBL-08PL-50DP, DBL-24PL-15DP, Dry Bath |
+| `i4-semen-1.jpg` | 3: i4 Semen, i4S-SEB4-iPL3, i4S-SET4-iPL3 |
+| `minivid-usb-1.jpg` | 3: MiniVid USB, MVC-U5MP-EMTN, MVC-U6MP-USB3 |
+| `dm-dual-mag-1.jpg` | 2: DM Dual Mag, DMM-S13N-7LL3 |
+| `e8-combination-1.webp` | 2: E8 Combination, E8C-U8AT-CRT3 |
+| `i4-lumin-1.jpg` | 2: i4 Lumin, i4S-EPT4-iPL3 |
+| `z4m-bzm7-eml3-1.webp` | 2: Z4M-BZM7-EML3, Z4M-TZM7-EML3 |
+| `z4m-bzm7-pa77-1.webp` | 2: Z4M-BZM7-PA77, Z4M-TZM7-PA77 |
+
+### Needs owner decision
+
+1. **Placeholder products** to replace with real catalog items or remove before launch: ProteoTech UltraProteome Analyzer X500, SepTech PG2000, SpinTech UltraSpin 24K, BioAmp QuantPlex 96, ChromPure Nexera UHPLC, BioPrep TotalExtract kit, BioPrep ProteaseBlock cocktail, MSAccess NanoSpray tips. Their photos are stock stand-ins.
+2. **"Nexera" is Shimadzu's UHPLC product name.** The placeholder "ChromPure Nexera UHPLC System" should be renamed or removed.
+3. **Brand label**: SCO, SMI and SSI are listed as "Cleatech" but are Shel Lab model families (SRI is already "ShelLab"). Cleatech's own site lists no incubators.
+4. **SSI shaking incubators**: confirm the series is still available, and get a photo from Sheldon Manufacturing.
+5. **Image rights**: confirm dealer use of LW Scientific and Shel Lab photos with each brand, and ask LW Scientific for a media kit. That would also replace the 95 files copied from another retailer and the ones under 1200 px.
+6. **`public/images/IMAGE-SOURCES.md` is publicly reachable** at `/images/IMAGE-SOURCES.md` once deployed, because everything in `public/` is served. It names the retailer the older LW files came from. Move it to `docs/` if that should stay private.
+7. **E8 family**: LW Scientific now shows a white housing. The older black-housing photos were replaced.
+
+### After screenshots
+
+`docs/photo-audit/after-products-1.jpg` and `after-products-2.jpg`.

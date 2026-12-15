@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { isStudioPhoto } from "@/lib/photos";
 import type { Product } from "@/lib/products";
 import { displayPrice, isBuyable, referencePriceLabel } from "@/lib/purchasable";
 
@@ -15,8 +16,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
   const firstSpec = Object.entries(product.specifications)[0];
   const buyable = isBuyable(product);
   const referencePrice = referencePriceLabel(product);
-  // Photos kept in this repo are product shots on a plain background: show them whole.
-  const isLocalPhoto = product.imageUrl.startsWith("/");
+  const isLocalPhoto = isStudioPhoto(product.imageUrl);
 
   return (
     <motion.article

@@ -38,7 +38,7 @@ describe("LW Scientific catalog", () => {
       expect(p.images!.length, p.sku).toBeGreaterThanOrEqual(1);
       expect(p.imageUrl).toBe(p.images![0]);
       for (const src of p.images!) {
-        expect(src).toMatch(/^\/images\/products\/lw-scientific\/[a-z0-9-]+\.(jpg|png)$/);
+        expect(src).toMatch(/^\/images\/products\/lw-scientific\/[a-z0-9-]+\.(jpg|png|webp)$/);
         expect(existsSync(join(process.cwd(), "public", src)), src).toBe(true);
       }
     }

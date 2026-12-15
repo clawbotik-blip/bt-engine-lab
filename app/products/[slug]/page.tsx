@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, getPurchasable, isBuyable, referencePriceLabel } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
@@ -46,8 +47,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const hasAnyPrice = product.price !== undefined || hasVariants;
   const outOfStock = hasAnyPrice && product.purchaseMode !== "quote" && !product.inStock;
   const referencePrice = referencePriceLabel(product);
-  // Photos kept in this repo are product shots on a plain background: show them whole.
-  const isLocalPhoto = product.imageUrl.startsWith("/");
+  const isLocalPhoto = isStudioPhoto(product.imageUrl);
   const quoteHref = `/request-quote?product=${encodeURIComponent(product.name)}&sku=${encodeURIComponent(product.sku)}`;
 
   const jsonLd = {
