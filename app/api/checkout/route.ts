@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import priceMap from "@/lib/stripe-prices.json";
-import { buildSessionParams, checkCart, checkoutRequestSchema, type SessionOptions } from "@/lib/server/checkout";
-import { getStripe } from "@/lib/server/stripe";
+import stripePrices from "@/lib/stripe-prices.json";
+import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/server/checkout";
+import { getStripe, isLiveStripeKey } from "@/lib/server/stripe";
+import { pricesForMode } from "@/lib/stripe-sync";
 import { NO_STRIPE_MESSAGE } from "@/lib/store-copy";
 
 export const runtime = "nodejs";
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     const session = await stripe.checkout.sessions.create(
       buildSessionParams(cart.lines, {
         siteUrl: siteUrl(request),
-        priceMap: priceMap as SessionOptions["priceMap"],
+        priceMap: pricesForMode(stripePrices, isLiveStripeKey()),
         parcelShippingCents: parcelShippingCents(),
       }),
     );

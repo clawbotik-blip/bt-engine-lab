@@ -9,6 +9,7 @@ const stripeMock = vi.hoisted(() => ({
 
 vi.mock("@/lib/server/stripe", () => ({
   getStripe: () => stripeMock.client,
+  isLiveStripeKey: () => false,
 }));
 
 import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/server/checkout";
