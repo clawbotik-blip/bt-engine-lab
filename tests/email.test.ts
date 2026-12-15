@@ -1,0 +1,71 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { OrderRecord } from "@/lib/server/orders";
+
+const send = vi.hoisted(() => vi.fn());
+vi.mock("resend", () => ({
+  Resend: class {
+    emails = { send };
+  },
+}));
+
+import { getMailer } from "@/lib/server/email";
+
+const ORDER: OrderRecord = {
+  id: "order_1",
+  createdAt: new Date(0),
+  notifiedStatus: null,
+  stripeSessionId: "cs_test_1",
+  stripeCustomerId: "cus_1",
+  email: "buyer@lab.test",
+  customerName: "Dr. Buyer",
+  phone: null,
+  items: [{ sku: "SCO2W", name: "Incubator", quantity: 1, unitAmount: 418800 }],
+  subtotal: 418800,
+  tax: 0,
+  shipping: 0,
+  total: 418800,
+  currency: "usd",
+  shippingAddress: null,
+  hasFreight: true,
+  status: "paid",
+};
+
+describe("getMailer", () => {
+  beforeEach(() => {
+    send.mockReset().mockResolvedValue({ data: { id: "email_1" }, error: null });
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+    vi.stubEnv("ORDER_FROM_EMAIL", "orders@store.test");
+    vi.stubEnv("SALES_EMAIL", "sales@store.test");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("sends a paid order to the buyer and to sales, with the freight notice for the buyer", async () => {
+    await getMailer().orderPaid(ORDER);
+    const recipients = send.mock.calls.map(([message]) => message.to);
+    expect(recipients).toEqual(["buyer@lab.test", "sales@store.test"]);
+    expect(send.mock.calls[0][0].text).toContain("Freight is quoted and billed separately");
+  });
+
+  it("uses a stable idempotency key per order, status and recipient so a retry cannot send twice", async () => {
+    await getMailer().orderPaid(ORDER);
+    await getMailer().orderPaid(ORDER);
+    const keys = send.mock.calls.map(([, options]) => options?.idempotencyKey);
+    expect(keys[0]).toBe(keys[2]);
+    expect(keys[1]).toBe(keys[3]);
+    expect(keys[0]).not.toBe(keys[1]);
+  });
+
+  it("skips quietly when email is not configured", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    await expect(getMailer().orderPaid(ORDER)).resolves.toBeUndefined();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("reports a failed send so the caller can retry, and still tries the other recipient", async () => {
+    send.mockResolvedValueOnce({ data: null, error: { message: "invalid recipient" } });
+    await expect(getMailer().orderPaid(ORDER)).rejects.toThrow(/order email/i);
+    expect(send).toHaveBeenCalledTimes(2);
+  });
+});

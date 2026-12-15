@@ -34,16 +34,22 @@ export interface OrderInput {
 export interface OrderRecord extends OrderInput {
   id: string;
   createdAt: Date;
+  /** The status the order emails were last sent for; null until the first send succeeds. */
+  notifiedStatus: OrderStatus | null;
 }
 
 /** Storage seam, so event handling can be tested without a database. */
 export interface OrderStore {
-  /** Records the event id; false when it was already recorded (a redelivery). */
-  markEventProcessed(eventId: string): Promise<boolean>;
-  /** Forgets the event id so Stripe's retry is handled again. */
-  unmarkEvent(eventId: string): Promise<void>;
-  /** Creates or updates the order for a session, resolving its status with `nextStatus`. */
-  upsertOrder(data: OrderInput): Promise<{ order: OrderRecord; previousStatus: OrderStatus | null }>;
+  /** Whether this event was already recorded, and the order saved for the session (if any). */
+  lookup(eventId: string, sessionId: string): Promise<{ processed: boolean; order: OrderRecord | null }>;
+  /**
+   * Saves the event id and creates or updates the session's order as one unit:
+   * both are stored or neither is. The status is resolved with `nextStatus`.
+   * `duplicate` is true, and nothing is written, when the event was already recorded.
+   */
+  recordEvent(eventId: string, data: OrderInput): Promise<{ order: OrderRecord; duplicate: boolean }>;
+  /** Notes that the emails for this status went out. */
+  markNotified(orderId: string, status: OrderStatus): Promise<void>;
 }
 
 /**
@@ -107,22 +113,23 @@ async function orderFromSession(stripe: Stripe, session: Stripe.Checkout.Session
   };
 }
 
-/** Sends the email for a status change. Email trouble never fails the webhook. */
-async function notify(mailer: Mailer, order: OrderRecord, previousStatus: OrderStatus | null): Promise<void> {
-  if (order.status === previousStatus) return;
-  try {
-    if (order.status === "paid") await mailer.orderPaid(order);
-    else if (order.status === "pending") await mailer.orderPending(order);
-    else await mailer.orderFailed(order);
-  } catch (err) {
-    console.error(`Order email failed for ${order.id}:`, err);
-  }
+/**
+ * Sends the emails for the order's current status unless they already went out.
+ * A failed send throws, so the webhook answers 500 and Stripe redelivers; the
+ * redelivery finds the order saved but not yet notified and tries again.
+ */
+async function notify(deps: { store: OrderStore; mailer: Mailer }, order: OrderRecord): Promise<void> {
+  if (order.notifiedStatus === order.status) return;
+  if (order.status === "paid") await deps.mailer.orderPaid(order);
+  else if (order.status === "pending") await deps.mailer.orderPending(order);
+  else await deps.mailer.orderFailed(order);
+  await deps.store.markNotified(order.id, order.status);
 }
 
 /**
  * Applies one Stripe event. Safe to call more than once with the same event,
- * and with events in any order. Throws when the order cannot be saved, after
- * un-recording the event, so that Stripe's retry is processed.
+ * and with events in any order. Throws when the order cannot be saved or its
+ * emails cannot be sent, so that Stripe's retry finishes the job.
  */
 export async function handleStripeEvent(
   event: Stripe.Event,
@@ -131,27 +138,20 @@ export async function handleStripeEvent(
   const statusFor = STATUS_BY_EVENT[event.type];
   if (!statusFor) return { handled: false };
 
-  const isNew = await deps.store.markEventProcessed(event.id);
-  if (!isNew) return { handled: true };
-
   const session = event.data.object as Stripe.Checkout.Session;
-  let result: { order: OrderRecord; previousStatus: OrderStatus | null };
-  try {
+  // Only sessions created by this store's /api/checkout carry the cart. Payment
+  // links or another site on the same Stripe account are not our orders.
+  if (!session.metadata?.cart) return { handled: false };
+
+  const seen = await deps.store.lookup(event.id, session.id);
+  let order = seen.order;
+  if (!seen.processed || !order) {
     const input = await orderFromSession(deps.stripe, session, statusFor(session));
-    result = await deps.store.upsertOrder(input);
-  } catch (err) {
-    await deps.store.unmarkEvent(event.id);
-    throw err;
+    order = (await deps.store.recordEvent(event.id, input)).order;
   }
 
-  await notify(deps.mailer, result.order, result.previousStatus);
+  await notify(deps, order);
   return { handled: true };
-}
-
-const UNIQUE_VIOLATION = "P2002";
-
-function isUniqueViolation(err: unknown): boolean {
-  return typeof err === "object" && err !== null && (err as { code?: unknown }).code === UNIQUE_VIOLATION;
 }
 
 function toRecord(row: Prisma.OrderGetPayload<object>): OrderRecord {
@@ -172,6 +172,7 @@ function toRecord(row: Prisma.OrderGetPayload<object>): OrderRecord {
     shippingAddress: row.shippingAddress,
     hasFreight: row.hasFreight,
     status: row.status as OrderStatus,
+    notifiedStatus: (row.notifiedStatus as OrderStatus | null) ?? null,
   };
 }
 
@@ -179,39 +180,45 @@ export { toRecord as orderRecordFromRow };
 
 export function prismaOrderStore(db: PrismaClient): OrderStore {
   return {
-    async markEventProcessed(eventId) {
-      try {
-        await db.processedEvent.create({ data: { id: eventId } });
-        return true;
-      } catch (err) {
-        if (isUniqueViolation(err)) return false;
-        throw err;
-      }
+    async lookup(eventId, sessionId) {
+      const [event, row] = await Promise.all([
+        db.processedEvent.findUnique({ where: { id: eventId } }),
+        db.order.findUnique({ where: { stripeSessionId: sessionId } }),
+      ]);
+      return { processed: event !== null, order: row ? toRecord(row) : null };
     },
 
-    async unmarkEvent(eventId) {
-      await db.processedEvent.deleteMany({ where: { id: eventId } });
-    },
-
-    async upsertOrder(data) {
+    async recordEvent(eventId, data) {
       const fields = {
         ...data,
         items: data.items as unknown as Prisma.InputJsonValue,
         shippingAddress: (data.shippingAddress ?? undefined) as Prisma.InputJsonValue | undefined,
       };
-      // Read and write in one transaction so two events for the same session
-      // cannot both decide the status from the same stale row.
       return db.$transaction(async (tx) => {
-        const existing = await tx.order.findUnique({ where: { stripeSessionId: data.stripeSessionId } });
-        const previousStatus = (existing?.status as OrderStatus | undefined) ?? null;
-        const status = nextStatus(previousStatus, data.status);
+        // One writer per order at a time: without this lock two events for the
+        // same session could both read the old status and the slower one would
+        // overwrite "paid". The lock is released when the transaction ends.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${data.stripeSessionId}, 0))`;
+
+        const [seen, existing] = [
+          await tx.processedEvent.findUnique({ where: { id: eventId } }),
+          await tx.order.findUnique({ where: { stripeSessionId: data.stripeSessionId } }),
+        ];
+        if (seen && existing) return { order: toRecord(existing), duplicate: true };
+
+        const status = nextStatus((existing?.status as OrderStatus | undefined) ?? null, data.status);
+        if (!seen) await tx.processedEvent.create({ data: { id: eventId } });
         const row = await tx.order.upsert({
           where: { stripeSessionId: data.stripeSessionId },
           create: { ...fields, status },
           update: { ...fields, status },
         });
-        return { order: toRecord(row), previousStatus };
+        return { order: toRecord(row), duplicate: false };
       });
+    },
+
+    async markNotified(orderId, status) {
+      await db.order.update({ where: { id: orderId }, data: { notifiedStatus: status } });
     },
   };
 }

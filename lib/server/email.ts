@@ -76,9 +76,24 @@ function salesEmail(order: OrderRecord, headline: string): { subject: string; li
   };
 }
 
+interface Message {
+  subject: string;
+  lines: string[];
+}
+
+interface Delivery {
+  to: string | undefined;
+  message: Message;
+  replyTo?: string;
+  /** Stable per order, status and recipient, so a retried webhook cannot send it twice. */
+  key: string;
+}
+
 /**
  * The order mailer. Without RESEND_API_KEY, ORDER_FROM_EMAIL or a recipient it
- * logs and skips, so a missing email setup never blocks an order.
+ * logs and skips, so a missing email setup never blocks an order. When email is
+ * set up and a send fails, the method throws after trying every recipient, so
+ * the caller can retry.
  */
 export function getMailer(): Mailer {
   const apiKey = process.env.RESEND_API_KEY?.trim();
@@ -86,32 +101,56 @@ export function getMailer(): Mailer {
   const sales = process.env.SALES_EMAIL?.trim();
   const resend = apiKey ? new Resend(apiKey) : null;
 
-  async function send(to: string | undefined, message: { subject: string; lines: string[] }, replyTo?: string) {
+  async function send({ to, message, replyTo, key }: Delivery): Promise<boolean> {
     if (!resend || !from || !to) {
       console.warn(`Order email skipped (email is not configured): ${message.subject}`);
-      return;
+      return true;
     }
-    const { error } = await resend.emails.send({
-      from,
-      to,
-      subject: message.subject,
-      text: message.lines.join("\n"),
-      html: toHtml(message.lines),
-      ...(replyTo ? { replyTo } : {}),
-    });
-    if (error) console.error(`Order email failed: ${message.subject}`, error);
+    try {
+      const { error } = await resend.emails.send(
+        {
+          from,
+          to,
+          subject: message.subject,
+          text: message.lines.join("\n"),
+          html: toHtml(message.lines),
+          ...(replyTo ? { replyTo } : {}),
+        },
+        { idempotencyKey: key },
+      );
+      if (!error) return true;
+      console.error(`Order email failed: ${message.subject}`, error);
+    } catch (err) {
+      console.error(`Order email failed: ${message.subject}`, err);
+    }
+    return false;
   }
 
+  async function sendAll(order: OrderRecord, deliveries: Delivery[]): Promise<void> {
+    const results = await Promise.all(deliveries.map(send));
+    if (results.includes(false)) throw new Error(`An order email for ${order.id} could not be sent`);
+  }
+
+  const key = (order: OrderRecord, recipient: string) => `order-${order.id}-${order.status}-${recipient}`;
+  const toSales = (order: OrderRecord, headline: string): Delivery => ({
+    to: sales,
+    message: salesEmail(order, headline),
+    replyTo: order.email || undefined,
+    key: key(order, "sales"),
+  });
+
   return {
-    async orderPaid(order) {
-      await send(order.email || undefined, buyerEmail(order), sales);
-      await send(sales, salesEmail(order, "New paid order"), order.email || undefined);
+    orderPaid(order) {
+      return sendAll(order, [
+        { to: order.email || undefined, message: buyerEmail(order), replyTo: sales, key: key(order, "buyer") },
+        toSales(order, "New paid order"),
+      ]);
     },
-    async orderPending(order) {
-      await send(sales, salesEmail(order, "Order awaiting bank payment"), order.email || undefined);
+    orderPending(order) {
+      return sendAll(order, [toSales(order, "Order awaiting bank payment")]);
     },
-    async orderFailed(order) {
-      await send(sales, salesEmail(order, "Bank payment failed"), order.email || undefined);
+    orderFailed(order) {
+      return sendAll(order, [toSales(order, "Bank payment failed")]);
     },
   };
 }

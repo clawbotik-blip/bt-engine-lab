@@ -27,6 +27,8 @@ model Order {
   hasFreight       Boolean  @default(false)
   /// "pending" | "paid" | "failed"
   status           String
+  /// The status the order emails were last sent for. Null until the first send succeeds.
+  notifiedStatus   String?
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 

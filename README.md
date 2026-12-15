@@ -94,6 +94,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
    ```bash
    npm run db:push
    ```
+   This reads `DATABASE_URL` from `.env.local`. Run it once for every database you use, including the production one (with the production URL in `.env.local` for that run), and again after pulling a change to `prisma/schema.prisma`.
 4. **Products in Stripe** — create Stripe products and prices from the catalog:
    ```bash
    npm run stripe:sync -- --dry-run   # shows what would change
@@ -104,6 +105,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
    ```bash
    stripe listen --forward-to localhost:3000/api/webhooks/stripe
    ```
+   Use the port your dev server prints. It is 3000 by default; if this site runs on another port (for example 3001 because something else has 3000), change it here, or the events go to the wrong site.
    Put the `whsec_…` value it prints in `.env.local` as `STRIPE_WEBHOOK_SECRET` and restart `npm run dev`.
 6. **Webhook, production** — in Stripe → Developers → Webhooks, add `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`. Copy its signing secret into the host's `STRIPE_WEBHOOK_SECRET`.
 7. **Emails** — verify your sending domain in Resend, then set `RESEND_API_KEY`, `ORDER_FROM_EMAIL` and `SALES_EMAIL`.
@@ -117,7 +119,7 @@ Repeat steps 1, 2, 4 and 6 in Stripe's live mode with live keys (`npm run stripe
 
 ### Product fields
 
-Each product in `lib/products.ts` can set `price` (in dollars; omit for quote-only), `purchaseMode` (`"buy"`, `"quote"` or `"both"`), `goodsType`, `shippingClass` (`"parcel"` or `"freight"`), `inStock` and `leadTimeDays`. Sensible defaults are filled in from the category when they are left out.
+Each product in `lib/products.ts` can set `price` (**in cents**: `price: 4900` is $49.00; omit for quote-only), `purchaseMode` (`"buy"`, `"quote"` or `"both"`), `goodsType`, `shippingClass` (`"parcel"` or `"freight"`), `inStock` and `leadTimeDays`. Sensible defaults are filled in from the category when they are left out.
 
 ### Checks
 
@@ -129,7 +131,7 @@ npm run build
 
 ## Adding Products
 
-Edit `lib/products.ts` — add entries to the `products` array. Images use Unsplash URLs by default; replace with real product imagery hosted via Next.js Image (add domains to `next.config.ts`).
+Edit `lib/products.ts` — add entries to the `catalog` array. Images use Unsplash URLs by default; replace with real product imagery hosted via Next.js Image (add domains to `next.config.ts`).
 
 ## Brand Tokens
 

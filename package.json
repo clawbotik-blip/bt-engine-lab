@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "postinstall": "prisma generate",
-    "db:push": "prisma db push",
+    "db:push": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js db push",
     "stripe:sync": "tsx scripts/sync-stripe-products.ts"
   },
   "dependencies": {
