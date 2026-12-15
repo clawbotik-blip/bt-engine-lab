@@ -17,6 +17,8 @@
     "next": "^16.2.4",
     "react": "^18",
     "react-dom": "^18",
+    "server-only": "^0.0.1",
+    "stripe": "^23.3.0",
     "zod": "^3.22.0"
   },
   "devDependencies": {
