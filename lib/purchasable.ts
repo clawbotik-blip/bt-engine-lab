@@ -1,4 +1,4 @@
-import { products, type Product, type ShippingClass } from "@/lib/products";
+import { products, type Product, type QuoteVariant, type ShippingClass } from "@/lib/products";
 import { SHOW_LW_REFERENCE_PRICES } from "@/lib/products-lw-scientific";
 
 /**
@@ -89,4 +89,13 @@ export function referencePriceLabel(product: Product, show: boolean = SHOW_LW_RE
   const dollars = product.referencePriceUsd;
   if (typeof dollars !== "number" || !Number.isFinite(dollars) || dollars <= 0) return null;
   return `From ${usd.format(dollars)} (reference price)`;
+}
+
+/**
+ * A quote-only model's list price as text, or null while reference prices are
+ * hidden. Same switch as `referencePriceLabel`; never read by the cart.
+ */
+export function listPriceLabel(variant: QuoteVariant, show: boolean = SHOW_LW_REFERENCE_PRICES): string | null {
+  if (!show || !Number.isFinite(variant.listPriceUsd) || variant.listPriceUsd <= 0) return null;
+  return usd.format(variant.listPriceUsd);
 }

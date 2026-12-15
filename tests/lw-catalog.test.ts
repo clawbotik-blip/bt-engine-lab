@@ -91,10 +91,11 @@ describe("LW Scientific products are quote-only", () => {
 });
 
 describe("subcategories", () => {
-  it("lists the 15 LW product types with their counts", () => {
-    expect(subcategories).toHaveLength(15);
-    expect(subcategories.reduce((sum, s) => sum + s.count, 0)).toBe(120);
-    expect(subcategories.find((s) => s.slug === "centrifuges")).toMatchObject({ name: "Centrifuges", count: 32 });
+  it("lists the 18 product types with their counts", () => {
+    // 15 from LW Scientific; Labnet adds 3 more and 3 centrifuges.
+    expect(subcategories).toHaveLength(18);
+    expect(subcategories.reduce((sum, s) => sum + s.count, 0)).toBe(130);
+    expect(subcategories.find((s) => s.slug === "centrifuges")).toMatchObject({ name: "Centrifuges", count: 35 });
     expect(subcategories.find((s) => s.slug === "microscopes")).toMatchObject({ name: "Microscopes", count: 42 });
   });
 

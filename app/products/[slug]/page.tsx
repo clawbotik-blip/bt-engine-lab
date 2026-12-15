@@ -8,7 +8,7 @@ import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
-import { displayPrice, getPurchasable, isBuyable, referencePriceLabel } from "@/lib/purchasable";
+import { displayPrice, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
@@ -197,6 +197,49 @@ export default async function ProductDetailPage({ params }: Props) {
                     </table>
                   </div>
                 </section>
+                )}
+
+                {product.quoteVariants && product.quoteVariants.length > 0 && (
+                  <section aria-labelledby="quote-models-heading">
+                    <h2 id="quote-models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
+                    <div className="rounded-xl border border-slate-100 overflow-x-auto">
+                      <table className="w-full text-sm min-w-[520px]" aria-label={`${product.name} models and pricing`}>
+                        <thead>
+                          <tr className="bg-brand-navy text-white text-left">
+                            <th className="px-4 py-3 font-medium">SKU</th>
+                            <th className="px-4 py-3 font-medium">Description</th>
+                            {referencePrice && <th className="px-4 py-3 font-medium text-right">List Price</th>}
+                            <th className="px-4 py-3 font-medium text-center">Quote</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {product.quoteVariants.map((v, i) => (
+                            <tr key={v.sku} className={i % 2 === 0 ? "bg-brand-light" : "bg-white"}>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{v.sku}</td>
+                              <td className="px-4 py-3 text-slate-700">{v.description}</td>
+                              {referencePrice && (
+                                <td className="px-4 py-3 text-slate-700 text-right">{listPriceLabel(v) ?? "—"}</td>
+                              )}
+                              <td className="px-4 py-3 text-center">
+                                <Link
+                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + v.sku)}&sku=${encodeURIComponent(v.sku)}`}
+                                  aria-label={`Request a quote for ${v.sku}`}
+                                  className="inline-flex items-center whitespace-nowrap rounded-md bg-cyan-500 px-3 py-1 text-xs font-semibold text-brand-navy hover:bg-cyan-400 transition-colors"
+                                >
+                                  Request a Quote
+                                </Link>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-2">
+                      {referencePrice
+                        ? "Manufacturer list prices in USD, for reference. Request a quote for our price."
+                        : "Priced by quote. Tell us the model and quantity and we'll send our price."}
+                    </p>
+                  </section>
                 )}
 
                 {product.models && product.models.length > 0 && (

@@ -1,3 +1,4 @@
+import { labnetProducts } from "@/lib/products-labnet";
 import { lwScientificProducts } from "@/lib/products-lw-scientific";
 export interface IncubatorModel {
   type: string;
@@ -45,6 +46,20 @@ export interface Product {
    * Never charged and never used by the cart or checkout; see `price` for that.
    */
   referencePriceUsd?: number | null;
+  /**
+   * Models of a quote-only product, one per SKU. Unlike `variants`, these can
+   * never be put in the cart: the cart and checkout do not read this field.
+   */
+  quoteVariants?: QuoteVariant[];
+}
+
+export interface QuoteVariant {
+  sku: string;
+  description: string;
+  /** The manufacturer's list price in dollars, for reference only. Never charged. */
+  listPriceUsd: number;
+  /** The photo in the product's `images` that shows this model. */
+  image?: string;
 }
 
 export type PurchaseMode = "buy" | "quote" | "both";
@@ -470,7 +485,7 @@ const catalog: ProductSource[] = [
   },
 ];
 
-export const products: Product[] = [...catalog.map(withPurchaseDefaults), ...lwScientificProducts];
+export const products: Product[] = [...catalog.map(withPurchaseDefaults), ...lwScientificProducts, ...labnetProducts];
 
 export interface Subcategory {
   slug: string;

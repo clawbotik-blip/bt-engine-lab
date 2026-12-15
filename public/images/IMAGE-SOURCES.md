@@ -2,7 +2,7 @@
 
 Where every file under `public/images/` came from. All files were downloaded on **2026-12-15** unless noted. Update this file whenever a photo is added or replaced.
 
-Totals: 191 files. 16 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 1 other.
+Totals: 202 files. 16 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 11 Labnet, 1 other.
 
 ## Licence notes
 
@@ -225,3 +225,21 @@ Totals: 191 files. 16 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 9
 | File | Used for | Source | Licence | Size |
 |---|---|---|---|---|
 | `/images/products/shaking_incubator_catalog.jpg` | SSI Series shaking incubators | Catalog page crop that was already in the repository before this audit; source page not recorded | Unknown, to confirm | 360×340 |
+
+## Labnet (Corning) price-list photos
+
+Added 2026-12-15 with the Labnet catalog import.
+
+| File | Used for | Source | Owner | Licence | Size |
+|---|---|---|---|---|---|
+| `/images/products/labnet/labnet-spectrafuge-16m.jpg` | Labnet Spectrafuge 16M Microcentrifuge | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 726×726 |
+| `/images/products/labnet/labnet-spectrafuge-6c.jpg` | Labnet Spectrafuge 6C Centrifuge | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 605×605 |
+| `/images/products/labnet/labnet-mini-microcentrifuge.jpg` | Labnet Mini Microcentrifuge | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 700×700 |
+| `/images/products/labnet/labnet-multigene-optimax.jpg` | Labnet MultiGene OptiMax Thermal Cycler | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 661×661 |
+| `/images/products/labnet/labnet-accuseal-plate-sealer.jpg` | Labnet AccuSeal Semi-Automated Plate Sealer | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 632×632 |
+| `/images/products/labnet/labnet-excel-electronic-pipettors.jpg` | Labnet Excel Electronic Pipettors | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 676×676 |
+| `/images/products/labnet/labnet-excel-electronic-pipettors-2.jpg` | Labnet Excel Electronic Pipettors | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 608×608 |
+| `/images/products/labnet/labnet-fastpette-pro.jpg` | Labnet FastPette Pro Pipet Controller | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 972×972 |
+| `/images/products/labnet/labnet-fastpette-v2.jpg` | Labnet FastPette V2 Pipet Controller | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 756×756 |
+| `/images/products/labnet/labnet-biopette-a-pipettors.jpg` | Labnet BioPette A Pipettors | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 941×941 |
+| `/images/products/labnet/labnet-labpette-fx-fixed-volume.jpg` | Labnet Labpette FX Fixed-Volume Pipettors | Labnet 2026 price-list PDF (supplied by the owner in `data/labnet/images/`) | Labnet International (Corning) | Manufacturer image, dealer use to confirm | 851×851 |
