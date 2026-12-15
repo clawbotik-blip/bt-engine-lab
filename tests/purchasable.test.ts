@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getProductBySlug, variantsFromModels, type Product } from "@/lib/products";
+import { getProductBySlug, products, variantsFromModels, type Product } from "@/lib/products";
+import { SKU_FORMAT } from "@/lib/sku";
 import {
   displayPrice,
   formatCents,
@@ -17,10 +18,10 @@ function productBySlug(slug: string): Product {
 
 describe("getPurchasable", () => {
   it("prices an incubator model in cents with freight shipping", () => {
-    expect(getPurchasable("SCO2W")).toMatchObject({
+    expect(getPurchasable("BTE-CLT-INC-0002")).toMatchObject({
       productId: "inc-001",
       productSlug: "sco-co2-incubators",
-      sku: "SCO2W",
+      sku: "BTE-CLT-INC-0002",
       price: 418800,
       currency: "usd",
       shippingClass: "freight",
@@ -28,12 +29,12 @@ describe("getPurchasable", () => {
   });
 
   it("prices the 230V variant separately", () => {
-    expect(getPurchasable("SCO2W-2")?.price).toBe(460800);
-    expect(getPurchasable("SCO58-2")?.price).toBe(1797600);
+    expect(getPurchasable("BTE-CLT-INC-0003")?.price).toBe(460800);
+    expect(getPurchasable("BTE-CLT-INC-0019")?.price).toBe(1797600);
   });
 
   it("names a variant by series, model, type, capacity and voltage", () => {
-    expect(getPurchasable("SCO2W")?.name).toBe(
+    expect(getPurchasable("BTE-CLT-INC-0002")?.name).toBe(
       "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
     );
   });
@@ -78,7 +79,8 @@ describe("purchasablesFor", () => {
       {
         productId: priced.id,
         productSlug: priced.slug,
-        sku: "P2004",
+        sku: priced.sku,
+        mpn: undefined,
         name: "Labnet FastPette Pro Pipet Controller",
         price: 24900,
         currency: "usd",
@@ -133,5 +135,25 @@ describe("price display", () => {
   it("marks the catalog's buyable products", () => {
     expect(isBuyable(productBySlug("sco-co2-incubators"))).toBe(true);
     expect(isBuyable(productBySlug("labnet-fastpette-pro"))).toBe(false);
+  });
+});
+
+describe("every buyable item", () => {
+  it("has a BT Engine Lab SKU and a whole-cent price above zero", () => {
+    for (const item of listPurchasable()) {
+      expect(item.sku, item.name).toMatch(SKU_FORMAT);
+      expect(Number.isInteger(item.price) && item.price > 0, item.sku).toBe(true);
+    }
+  });
+
+  it("belongs to a product that is not quote-only", () => {
+    const bySlug = new Map(products.map((p) => [p.slug, p]));
+    for (const item of listPurchasable()) {
+      expect(bySlug.get(item.productSlug)?.purchaseMode, item.sku).not.toBe("quote");
+    }
+    for (const p of products.filter((p) => p.purchaseMode === "quote")) {
+      expect(isBuyable(p), p.slug).toBe(false);
+      for (const v of p.quoteVariants ?? []) expect(getPurchasable(v.sku), v.sku).toBeUndefined();
+    }
   });
 });

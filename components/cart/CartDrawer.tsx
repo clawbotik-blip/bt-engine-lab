@@ -100,7 +100,14 @@ export default function CartDrawer() {
                               {item.name}
                             </Link>
                             <p className="mt-1 text-xs text-slate-400">
-                              SKU: <span className="font-mono">{item.sku}</span> · {formatCents(item.price)} each
+                              SKU: <span className="font-mono">{item.sku}</span>
+                              {item.mpn && (
+                                <>
+                                  {" · "}Mfr. part #: <span className="font-mono">{item.mpn}</span>
+                                </>
+                              )}
+                              {" · "}
+                              {formatCents(item.price)} each
                             </p>
                           </div>
                           <p className="shrink-0 text-sm font-semibold text-brand-navy tabular-nums">
@@ -112,7 +119,7 @@ export default function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => setQuantity(line.sku, line.quantity - 1)}
-                              aria-label={`Decrease quantity of ${item.sku}`}
+                              aria-label={`Decrease quantity of ${item.mpn ?? item.sku}`}
                               className="h-10 w-10 text-slate-600 hover:bg-slate-50 rounded-l-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                               −
@@ -125,7 +132,7 @@ export default function CartDrawer() {
                               type="button"
                               onClick={() => setQuantity(line.sku, line.quantity + 1)}
                               disabled={line.quantity >= MAX_QTY}
-                              aria-label={`Increase quantity of ${item.sku}`}
+                              aria-label={`Increase quantity of ${item.mpn ?? item.sku}`}
                               className="h-10 w-10 text-slate-600 hover:bg-slate-50 rounded-r-md disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                               +
@@ -134,7 +141,7 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => remove(line.sku)}
-                            aria-label={`Remove ${item.sku} from cart`}
+                            aria-label={`Remove ${item.mpn ?? item.sku} from cart`}
                             className="text-xs font-medium text-slate-500 hover:text-brand-navy underline underline-offset-2 py-2"
                           >
                             Remove

@@ -71,7 +71,7 @@ const LINE_ITEMS = [
     description: "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
     quantity: 2,
     amount_total: 837600,
-    price: { unit_amount: 418800, product: { id: "prod_1", metadata: { sku: "SCO2W" } } },
+    price: { unit_amount: 418800, product: { id: "prod_1", metadata: { sku: "BTE-CLT-INC-0002" } } },
   },
 ];
 
@@ -95,7 +95,7 @@ function session(overrides: Record<string, unknown> = {}) {
     collected_information: {
       shipping_details: { name: "Receiving Dock", address: { line1: "1 Lab Way", city: "LA", state: "CA", postal_code: "90001", country: "US" } },
     },
-    metadata: { cart: "SCO2W:2", hasFreight: "true" },
+    metadata: { cart: "BTE-CLT-INC-0002:2", hasFreight: "true" },
     ...overrides,
   };
 }
@@ -159,7 +159,7 @@ describe("handleStripeEvent", () => {
       status: "paid",
       items: [
         {
-          sku: "SCO2W",
+          sku: "BTE-CLT-INC-0002",
           name: "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
           quantity: 2,
           unitAmount: 418800,
@@ -227,7 +227,7 @@ describe("handleStripeEvent", () => {
       { description: "Item", quantity: 2, amount_total: 837600, price: { unit_amount: 418800, product: "prod_1" } },
     ]).stripe;
     await run(event("checkout.session.completed", "evt_1"));
-    expect(mem.orders.get("cs_test_1")!.items[0]).toMatchObject({ sku: "SCO2W", quantity: 2, unitAmount: 418800 });
+    expect(mem.orders.get("cs_test_1")!.items[0]).toMatchObject({ sku: "BTE-CLT-INC-0002", quantity: 2, unitAmount: 418800 });
   });
 
   it("records an order even when optional customer details are missing", async () => {
@@ -242,7 +242,7 @@ describe("handleStripeEvent", () => {
           collected_information: null,
           total_details: null,
           amount_subtotal: null,
-          metadata: { cart: "SCO2W:2" },
+          metadata: { cart: "BTE-CLT-INC-0002:2" },
         }),
       ),
     );
@@ -361,7 +361,7 @@ const INPUT: OrderInput = {
   email: "buyer@lab.test",
   customerName: null,
   phone: null,
-  items: [{ sku: "SCO2W", name: "Incubator", quantity: 1, unitAmount: 418800 }],
+  items: [{ sku: "BTE-CLT-INC-0002", name: "Incubator", quantity: 1, unitAmount: 418800 }],
   subtotal: 418800,
   tax: 0,
   shipping: 0,

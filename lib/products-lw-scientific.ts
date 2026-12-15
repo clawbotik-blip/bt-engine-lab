@@ -37,13 +37,14 @@ type LwEntry = Required<
     | "images"
     | "referencePriceUsd"
   >
->;
+> &
+  Pick<Product, "mpn">;
 
 const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovid-4k",
     name: "LW Scientific BioVID 4K",
-    sku: "BioVID 4K",
+    sku: "BTE-LWS-CAM-0001",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID-4K Video Cam, 8mp, 4K, HDMI, USB, Software, SD card, C-mount",
@@ -57,7 +58,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovid-hd-1080-plus",
     name: "LW Scientific BioVID HD 1080+",
-    sku: "BioVID HD 1080+",
+    sku: "BTE-LWS-CAM-0003",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID 1080 Video Cam, 2mp, 1080p, HDMI, USB, Software, SD card, C-mount",
@@ -71,7 +72,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovid-hd-1080-plus-monitor",
     name: "LW Scientific BioVID HD 1080+ Monitor",
-    sku: "BioVID HD 1080+ Monitor",
+    sku: "BTE-LWS-CAM-0004",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID 1080+ Camera with 13.3 inch Monitor - Combo - mounts to any trinoc C-mount",
@@ -85,7 +86,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovid-4k-monitor",
     name: "LW Scientific BioVID-4K Monitor",
-    sku: "BioVID-4K Monitor",
+    sku: "BTE-LWS-CAM-0002",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID-4K Camera with 13.3 inch Monitor - Combo - mounts to any trinoc C-mount",
@@ -99,7 +100,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovidkit",
     name: "LW Scientific BioVIDKit",
-    sku: "BioVIDKit",
+    sku: "BTE-LWS-CAM-0005",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID Cameras and Monitor Kits and Packages",
@@ -113,7 +114,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-blood-rocker",
     name: "LW Scientific Blood Rocker",
-    sku: "Blood Rocker",
+    sku: "BTE-LWS-SHK-0001",
     subcategory: "Shakers and Rockers",
     subcategorySlug: "shakers-and-rockers",
     shortDescription: "Rocker - Mixer, Blood tube rocker, 16 tubes, 110vAC (220v avail)",
@@ -127,7 +128,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-bvp-scrn-1163",
     name: "LW Scientific BVP-SCRN-1163",
-    sku: "BVP-SCRN-1163",
+    sku: "BTE-LWS-CAM-0006",
+    mpn: "BVP-SCRN-1163",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "Monitor; 1080P, 13-inch, HDMI input, mounts onto BioVID cameras",
@@ -141,7 +143,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-cna-tach-dhh7",
     name: "LW Scientific CNA-TACH-DHH7",
-    sku: "CNA-TACH-DHH7",
+    sku: "BTE-LWS-TAC-0001",
+    mpn: "CNA-TACH-DHH7",
     subcategory: "Tachometers",
     subcategorySlug: "tachometers",
     shortDescription: "Hand-Held Strobe Tachometer",
@@ -155,7 +158,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-combo-v24t",
     name: "LW Scientific Combo V24T",
-    sku: "Combo V24T",
+    sku: "BTE-LWS-CEN-0001",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Combo V24T, digital, brushless, 12pl TT rotor and 24pl Crit rotor, 110/220v auto",
@@ -169,7 +172,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-cpl-fxdr-05s3",
     name: "LW Scientific CPL-FXDR-05S3",
-    sku: "CPL-FXDR-05S3",
+    sku: "BTE-LWS-SLD-0001",
+    mpn: "CPL-FXDR-05S3",
     subcategory: "Slide Preparation",
     subcategorySlug: "slide-preparation",
     shortDescription: "USA CytoPrep5 Fix and Dry, 5-slide cytology prep station, 100-240vAC Adapter",
@@ -183,7 +187,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-cpl-fxdr-10s3",
     name: "LW Scientific CPL-FXDR-10S3",
-    sku: "CPL-FXDR-10S3",
+    sku: "BTE-LWS-SLD-0002",
+    mpn: "CPL-FXDR-10S3",
     subcategory: "Slide Preparation",
     subcategorySlug: "slide-preparation",
     shortDescription: "USA CytoPrep10 Fix and Dry, 10-slide cytology prep station, 100-240vAC Adapter",
@@ -197,7 +202,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-difd-08kp",
     name: "LW Scientific CTL-DIFD-08KP",
-    sku: "CTL-DIFD-08KP",
+    sku: "BTE-LWS-CNT-0001",
+    mpn: "CTL-DIFD-08KP",
     subcategory: "Cell Counters",
     subcategorySlug: "cell-counters",
     shortDescription: "DIGITAL Differential Counter - 8 key - 90-240vAC Adapt or 2 AA Batteries",
@@ -211,7 +217,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-difm-05ky",
     name: "LW Scientific CTL-DIFM-05KY",
-    sku: "CTL-DIFM-05KY",
+    sku: "BTE-LWS-CNT-0002",
+    mpn: "CTL-DIFM-05KY",
     subcategory: "Cell Counters",
     subcategorySlug: "cell-counters",
     shortDescription: "Differential Counter - 5 key",
@@ -225,7 +232,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-difm-08ky",
     name: "LW Scientific CTL-DIFM-08KY",
-    sku: "CTL-DIFM-08KY",
+    sku: "BTE-LWS-CNT-0003",
+    mpn: "CTL-DIFM-08KY",
     subcategory: "Cell Counters",
     subcategorySlug: "cell-counters",
     shortDescription: "Differential Counter - 8 key",
@@ -239,7 +247,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-hemm-gldr",
     name: "LW Scientific CTL-HEMM-GLDR",
-    sku: "CTL-HEMM-GLDR",
+    sku: "BTE-LWS-CNT-0004",
+    mpn: "CTL-HEMM-GLDR",
     subcategory: "Cell Counters",
     subcategorySlug: "cell-counters",
     shortDescription: "Hemacytometer - Neubauer Counting Chamber",
@@ -253,7 +262,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-refm-br32",
     name: "LW Scientific CTL-REFM-BR32",
-    sku: "CTL-REFM-BR32",
+    sku: "BTE-LWS-REF-0001",
+    mpn: "CTL-REFM-BR32",
     subcategory: "Refractometers",
     subcategorySlug: "refractometers",
     shortDescription: "Refractometer - BRIX 0-32% scale (sugar content)",
@@ -267,7 +277,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ctl-refm-prsg",
     name: "LW Scientific CTL-REFM-PRSG",
-    sku: "CTL-REFM-PRSG",
+    sku: "BTE-LWS-REF-0002",
+    mpn: "CTL-REFM-PRSG",
     subcategory: "Refractometers",
     subcategorySlug: "refractometers",
     shortDescription: "Refractometer - Specific Gravity in Urine / Total Protein in Serum",
@@ -281,7 +292,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-cytoprep",
     name: "LW Scientific CytoPrep",
-    sku: "CytoPrep",
+    sku: "BTE-LWS-SLD-0003",
     subcategory: "Slide Preparation",
     subcategorySlug: "slide-preparation",
     shortDescription: "Fix and Dry Combination Device",
@@ -295,7 +306,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dbl-08pl-50dp",
     name: "LW Scientific DBL-08PL-50DP",
-    sku: "DBL-08PL-50DP",
+    sku: "BTE-LWS-DRY-0001",
+    mpn: "DBL-08PL-50DP",
     subcategory: "Dry Baths",
     subcategorySlug: "dry-baths",
     shortDescription: "USA Dry Bath Incubator, Digital, Two 4-place 50ml heat blocks, 90-240vAC Adpt",
@@ -309,7 +321,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dbl-24pl-15dp",
     name: "LW Scientific DBL-24PL-15DP",
-    sku: "DBL-24PL-15DP",
+    sku: "BTE-LWS-DRY-0002",
+    mpn: "DBL-24PL-15DP",
     subcategory: "Dry Baths",
     subcategorySlug: "dry-baths",
     shortDescription: "USA Dry Bath Incubator, Digital, Two 12-place 15ml heat blocks, 90-240vAC Adpt",
@@ -323,7 +336,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-digital-rotator",
     name: "LW Scientific Digital Rotator",
-    sku: "Digital Rotator",
+    sku: "BTE-LWS-ROT-0001",
     subcategory: "Tube Rotators",
     subcategorySlug: "tube-rotators",
     shortDescription: "Rotator - variable speed, digital timer and tachometer, 100v-240v",
@@ -337,7 +350,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dm-dual-mag",
     name: "LW Scientific DM Dual Mag",
-    sku: "DM Dual Mag",
+    sku: "BTE-LWS-MIC-0001",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Dual Magnification Stereoscope",
@@ -351,7 +364,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dmm-s12n-pa77",
     name: "LW Scientific DMM-S12N-PA77",
-    sku: "DMM-S12N-PA77",
+    sku: "BTE-LWS-MIC-0002",
+    mpn: "DMM-S12N-PA77",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "DM-Dual Mag 10x/20x with 0.5x lens on C-clamp FLEX-Arm (no light)",
@@ -365,7 +379,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dmm-s13n-7ll3",
     name: "LW Scientific DMM-S13N-7LL3",
-    sku: "DMM-S13N-7LL3",
+    sku: "BTE-LWS-MIC-0003",
+    mpn: "DMM-S13N-7LL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "DM-Dual Mag Stereoscope 10X/30X on dual LED light stand",
@@ -379,7 +394,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dmm-s13n-pl77",
     name: "LW Scientific DMM-S13N-PL77",
-    sku: "DMM-S13N-PL77",
+    sku: "BTE-LWS-MIC-0004",
+    mpn: "DMM-S13N-PL77",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "DM-Dual Mag Stereoscope 10x/30x on pole stand (no light)",
@@ -393,7 +409,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-dry-bath",
     name: "LW Scientific Dry Bath",
-    sku: "Dry Bath",
+    sku: "BTE-LWS-DRY-0003",
     subcategory: "Dry Baths",
     subcategorySlug: "dry-baths",
     shortDescription: "Dry Block Incubator",
@@ -407,7 +423,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8",
     name: "LW Scientific E8",
-    sku: "E8",
+    sku: "BTE-LWS-CEN-0002",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "8-Place Angled Centrifuge",
@@ -421,7 +437,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8-combination",
     name: "LW Scientific E8 Combination",
-    sku: "E8 Combination",
+    sku: "BTE-LWS-CEN-0003",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Combination Centrifuge (Spins Test Tubes, Microhematocrit Tubes, and Micro Tubes)",
@@ -435,7 +451,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8-portafuge",
     name: "LW Scientific E8 Portafuge",
-    sku: "E8 Portafuge",
+    sku: "BTE-LWS-CEN-0004",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Portable Centrifuge",
@@ -449,7 +465,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8af-1503",
     name: "LW Scientific E8C-U8AF-1503",
-    sku: "E8C-U8AF-1503",
+    sku: "BTE-LWS-CEN-0005",
+    mpn: "E8C-U8AF-1503",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8F FIXED Speed, 8-place angled, 3-15ml, 3500, timer, 90-240v",
@@ -463,7 +480,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8af-150p",
     name: "LW Scientific E8C-U8AF-150P",
-    sku: "E8C-U8AF-150P",
+    sku: "BTE-LWS-CEN-0006",
+    mpn: "E8C-U8AF-150P",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 Porta-Fuge FIXED 8-pl, 3500, timer, car seat, cig plug (12v CAR)",
@@ -477,7 +495,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8af-cr03",
     name: "LW Scientific E8C-U8AF-CR03",
-    sku: "E8C-U8AF-CR03",
+    sku: "BTE-LWS-CEN-0007",
+    mpn: "E8C-U8AF-CR03",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 Fixed-Speed Combo, Test-Tubes and Crits Carriers, 3500, timer, 90-240v",
@@ -491,7 +510,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8at-15t3",
     name: "LW Scientific E8C-U8AT-15T3",
-    sku: "E8C-U8AT-15T3",
+    sku: "BTE-LWS-CEN-0008",
+    mpn: "E8C-U8AT-15T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8D TOUCH 8-place angled, 3-15ml, 3500 rpms, 90-240v",
@@ -505,7 +525,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8at-15tp",
     name: "LW Scientific E8C-U8AT-15TP",
-    sku: "E8C-U8AT-15TP",
+    sku: "BTE-LWS-CEN-0009",
+    mpn: "E8C-U8AT-15TP",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 Porta-Fuge TOUCH 8-place, 3500, car seat, cig plug (12v CAR)",
@@ -519,7 +540,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8at-crt3",
     name: "LW Scientific E8C-U8AT-CRT3",
-    sku: "E8C-U8AT-CRT3",
+    sku: "BTE-LWS-CEN-0010",
+    mpn: "E8C-U8AT-CRT3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 TOUCH Combo, Test-Tubes and Crits Carriers, 3500, 90-240v",
@@ -533,7 +555,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8av-1503",
     name: "LW Scientific E8C-U8AV-1503",
-    sku: "E8C-U8AV-1503",
+    sku: "BTE-LWS-CEN-0011",
+    mpn: "E8C-U8AV-1503",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8V Variable-Speed, 8-place angled, 3-15ml, 3500, timer, 90-240v",
@@ -547,7 +570,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8av-150p",
     name: "LW Scientific E8C-U8AV-150P",
-    sku: "E8C-U8AV-150P",
+    sku: "BTE-LWS-CEN-0012",
+    mpn: "E8C-U8AV-150P",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 Porta-Fuge VARIABLE 8-pl, 3500, timer, car seat, cig plug (12v CAR)",
@@ -561,7 +585,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-e8c-u8av-cr03",
     name: "LW Scientific E8C-U8AV-CR03",
-    sku: "E8C-U8AV-CR03",
+    sku: "BTE-LWS-CEN-0013",
+    mpn: "E8C-U8AV-CR03",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA E8 Variable Combo, Test-Tubes and Crits Carriers, 3500, timer, 90-240v",
@@ -575,7 +600,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-edm-mm3a-dal3",
     name: "LW Scientific EDM-MM3A-DAL3",
-    sku: "EDM-MM3A-DAL3",
+    sku: "BTE-LWS-MIC-0005",
+    mpn: "EDM-MM3A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Student PRO - Monoc, LED, 3 obj, Abbe, Iris, Coaxial, Built-in Mech Stg.",
@@ -589,7 +615,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-edm-mm4a-dal3",
     name: "LW Scientific EDM-MM4A-DAL3",
-    sku: "EDM-MM4A-DAL3",
+    sku: "BTE-LWS-MIC-0006",
+    mpn: "EDM-MM4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Student PRO - Monoc, LED, 4 obj, Abbe, Iris, Coaxial, Built-in Mech Stg.",
@@ -603,7 +630,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-edm-tm3a-dal3",
     name: "LW Scientific EDM-TM3A-DAL3",
-    sku: "EDM-TM3A-DAL3",
+    sku: "BTE-LWS-MIC-0007",
+    mpn: "EDM-TM3A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Student PRO - Monoc, LED, 3 obj, with TEACHING HEAD",
@@ -617,7 +645,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-edm-tm4a-dal3",
     name: "LW Scientific EDM-TM4A-DAL3",
-    sku: "EDM-TM4A-DAL3",
+    sku: "BTE-LWS-MIC-0008",
+    mpn: "EDM-TM4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Student PRO - Monoc, LED, 4 obj, with TEACHING HEAD",
@@ -631,7 +660,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-fwl-015l-d053",
     name: "LW Scientific FWL-015L-D053",
-    sku: "FWL-015L-D053",
+    sku: "BTE-LWS-INC-0001",
+    mpn: "FWL-015L-D053",
     subcategory: "Incubators",
     subcategorySlug: "incubators",
     shortDescription: "USA ReadyWARM Wall Incubator, Digital, 90-240vAC Adpt",
@@ -645,7 +675,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4-infinity",
     name: "LW Scientific i4 Infinity",
-    sku: "i4 Infinity",
+    sku: "BTE-LWS-MIC-0009",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "4 Objective Microscope",
@@ -659,7 +689,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4-lumin",
     name: "LW Scientific i4 Lumin",
-    sku: "i4 Lumin",
+    sku: "BTE-LWS-MIC-0010",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Epi-Fluorescence Microscope",
@@ -673,7 +703,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4-semen",
     name: "LW Scientific i4 Semen",
-    sku: "i4 Semen",
+    sku: "BTE-LWS-MIC-0011",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i4 Semen Evaluation Microscope - Heated Stg, Phase PLAN 10-20-40-100, LED",
@@ -687,7 +717,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4m-bn4a-ipl3",
     name: "LW Scientific i4M-BN4A-iPL3",
-    sku: "i4M-BN4A-iPL3",
+    sku: "BTE-LWS-MIC-0012",
+    mpn: "i4M-BN4A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Infinity PLAN Binocular 4 Obj, LED",
@@ -701,7 +732,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4m-bn4a-isl3",
     name: "LW Scientific i4M-BN4A-iSL3",
-    sku: "i4M-BN4A-iSL3",
+    sku: "BTE-LWS-MIC-0013",
+    mpn: "i4M-BN4A-iSL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Infinity Semi-Plan Binocular 4 Obj, LED",
@@ -715,7 +747,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4m-tn4a-ipl3",
     name: "LW Scientific i4M-TN4A-iPL3",
-    sku: "i4M-TN4A-iPL3",
+    sku: "BTE-LWS-MIC-0014",
+    mpn: "i4M-TN4A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Infinity PLAN Trinocular (0.5x focusable C-mount) 4 Obj, LED",
@@ -729,7 +762,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4m-tn4a-isl3",
     name: "LW Scientific i4M-TN4A-iSL3",
-    sku: "i4M-TN4A-iSL3",
+    sku: "BTE-LWS-MIC-0015",
+    mpn: "i4M-TN4A-iSL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Infinity Semi-Plan Trinocular (0.5x focusable C-mount) 4 Obj, LED",
@@ -743,7 +777,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4s-epb4-ipl3",
     name: "LW Scientific i4S-EPB4-iPL3",
-    sku: "i4S-EPB4-iPL3",
+    sku: "BTE-LWS-MIC-0016",
+    mpn: "i4S-EPB4-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Microscope with LUMIN Epi-Fluor (490/510nm) Infinity PLAN Binoc, LED",
@@ -757,7 +792,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4s-ept4-ipl3",
     name: "LW Scientific i4S-EPT4-iPL3",
-    sku: "i4S-EPT4-iPL3",
+    sku: "BTE-LWS-MIC-0017",
+    mpn: "i4S-EPT4-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i-4 Microscope with LUMIN Epi-Fluor (490/510nm) Infinity PLAN Trinoc, LED",
@@ -771,7 +807,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4s-seb4-ipl3",
     name: "LW Scientific i4S-SEB4-iPL3",
-    sku: "i4S-SEB4-iPL3",
+    sku: "BTE-LWS-MIC-0018",
+    mpn: "i4S-SEB4-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i4 Semen Evaluation - Binoc, Heated Stg, Phase PLAN 10-20-40-100, LED",
@@ -785,7 +822,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4s-set4-ipl3",
     name: "LW Scientific i4S-SET4-iPL3",
-    sku: "i4S-SET4-iPL3",
+    sku: "BTE-LWS-MIC-0019",
+    mpn: "i4S-SET4-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "i4 Semen Evaluation - Trinoc, Heated Stg, Phase PLAN 10-20-40-100, LED",
@@ -799,7 +837,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-i4s-t4bv-isl3",
     name: "LW Scientific i4S-T4BV-iSL3",
-    sku: "i4S-T4BV-iSL3",
+    sku: "BTE-LWS-CAM-0007",
+    mpn: "i4S-T4BV-iSL3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "i4 Infinity S-Plan Trinoc with BioVID 4K camera and 13.3 inch monitor COMBO",
@@ -813,7 +852,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-icl-010l-d031",
     name: "LW Scientific iCL-010L-D031",
-    sku: "iCL-010L-D031",
+    sku: "BTE-LWS-INC-0002",
+    mpn: "iCL-010L-D031",
     subcategory: "Incubators",
     subcategorySlug: "incubators",
     shortDescription: "USA Incubator - 10L (.35 cu.ft) - 65C(150F) - Digital, 110vAC (220v avail)",
@@ -827,7 +867,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-icl-020l-d071",
     name: "LW Scientific iCL-020L-D071",
-    sku: "iCL-020L-D071",
+    sku: "BTE-LWS-INC-0003",
+    mpn: "iCL-020L-D071",
     subcategory: "Incubators",
     subcategorySlug: "incubators",
     shortDescription: "USA Incubator - 20L (0.7 cu.ft) - 65C(150F) - Digital, 110vAC (220v avail)",
@@ -841,7 +882,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-icl-030l-d101",
     name: "LW Scientific iCL-030L-D101",
-    sku: "iCL-030L-D101",
+    sku: "BTE-LWS-INC-0004",
+    mpn: "iCL-030L-D101",
     subcategory: "Incubators",
     subcategorySlug: "incubators",
     shortDescription: "USA Incubator - 30L (1.0 cu.ft) - 65C(150F) - Digital, 110vAC (220v avail)",
@@ -855,7 +897,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ill-flr7-1071",
     name: "LW Scientific iLL-FLR7-1071",
-    sku: "iLL-FLR7-1071",
+    sku: "BTE-LWS-ILL-0001",
+    mpn: "iLL-FLR7-1071",
     subcategory: "Microscope Illumination",
     subcategorySlug: "microscope-illumination",
     shortDescription: "Fluorescent Ring Light 10w (non-variable)",
@@ -869,7 +912,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ill-leds-r603",
     name: "LW Scientific iLL-LEDS-R603",
-    sku: "iLL-LEDS-R603",
+    sku: "BTE-LWS-ILL-0002",
+    mpn: "iLL-LEDS-R603",
     subcategory: "Microscope Illumination",
     subcategorySlug: "microscope-illumination",
     shortDescription: "Segmented Variable LED Ring Light - 60 bulb",
@@ -883,7 +927,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-ill-ledv-r483",
     name: "LW Scientific iLL-LEDV-R483",
-    sku: "iLL-LEDV-R483",
+    sku: "BTE-LWS-ILL-0003",
+    mpn: "iLL-LEDV-R483",
     subcategory: "Microscope Illumination",
     subcategorySlug: "microscope-illumination",
     shortDescription: "Variable LED Ring Light - 48 bulb",
@@ -897,7 +942,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-inm-b04a-ipl3",
     name: "LW Scientific iNM-B04A-iPL3",
-    sku: "iNM-B04A-iPL3",
+    sku: "BTE-LWS-MIC-0020",
+    mpn: "iNM-B04A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Innovation Infinity PLAN Binocular, 4 Obj, LED",
@@ -911,7 +957,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-inm-b05a-ipl3",
     name: "LW Scientific iNM-B05A-iPL3",
-    sku: "iNM-B05A-iPL3",
+    sku: "BTE-LWS-MIC-0021",
+    mpn: "iNM-B05A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Innovation Infinity PLAN Binocular, 5 Obj, LED",
@@ -925,7 +972,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-inm-t04a-ipl3",
     name: "LW Scientific iNM-T04A-iPL3",
-    sku: "iNM-T04A-iPL3",
+    sku: "BTE-LWS-MIC-0022",
+    mpn: "iNM-T04A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Innovation Infinity PLAN Trinocular (c-mount and eyetube), 4 Obj, LED",
@@ -939,7 +987,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-inm-t05a-ipl3",
     name: "LW Scientific iNM-T05A-iPL3",
-    sku: "iNM-T05A-iPL3",
+    sku: "BTE-LWS-MIC-0023",
+    mpn: "iNM-T05A-iPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Innovation Infinity PLAN Trinocular (c-mount and eyetube), 5 Obj, LED",
@@ -953,7 +1002,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-inm-t4bv-ipl3",
     name: "LW Scientific iNM-T4BV-iPL3",
-    sku: "iNM-T4BV-iPL3",
+    sku: "BTE-LWS-CAM-0008",
+    mpn: "iNM-T4BV-iPL3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "Innovation PLAN Trinoc 4 with BioVID 1080 camera and 13.3 inch monitor COMBO",
@@ -967,7 +1017,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-innovation",
     name: "LW Scientific Innovation",
-    sku: "Innovation",
+    sku: "BTE-LWS-MIC-0024",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Innovation Biological Microscope, LED",
@@ -981,7 +1031,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-l1m-t04a-dph3",
     name: "LW Scientific L1M-T04A-DPH3",
-    sku: "L1M-T04A-DPH3",
+    sku: "BTE-LWS-MIC-0025",
+    mpn: "L1M-T04A-DPH3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Inverted, trinoc, infinity PLAN optics: 4x, 10xPH, 20xPH, and 40x, 30w Halogen",
@@ -995,7 +1046,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-m5c-08su-15t1",
     name: "LW Scientific M5C-08SU-15T1",
-    sku: "M5C-08SU-15T1",
+    sku: "BTE-LWS-CEN-0014",
+    mpn: "M5C-08SU-15T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX5 Digital, 8-place 3-15ml, Swing-out rotor, 5000rpm, 110v (220v avail)",
@@ -1009,7 +1061,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-m5c-24au-15t1",
     name: "LW Scientific M5C-24AU-15T1",
-    sku: "M5C-24AU-15T1",
+    sku: "BTE-LWS-CEN-0015",
+    mpn: "M5C-24AU-15T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX5 Digital, 24-place 3-15ml, Angled rotor, 5000rpm, 110v (220v avail)",
@@ -1023,7 +1076,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-m5c-bksu-15t1",
     name: "LW Scientific M5C-BKSU-15T1",
-    sku: "M5C-BKSU-15T1",
+    sku: "BTE-LWS-CEN-0016",
+    mpn: "M5C-BKSU-15T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX5 Digital, 24-place 3-10ml, Swing-out buckets, 5000rpm, 110v (220v avail)",
@@ -1037,7 +1091,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-m5c-bksu-50t1",
     name: "LW Scientific M5C-BKSU-50T1",
-    sku: "M5C-BKSU-50T1",
+    sku: "BTE-LWS-CEN-0017",
+    mpn: "M5C-BKSU-50T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX5 Digital, 4-place 50ml, Swing-out buckets, 5000rpm, 110v (220v avail)",
@@ -1051,7 +1106,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-manual-counter",
     name: "LW Scientific Manual Counter",
-    sku: "Manual Counter",
+    sku: "BTE-LWS-CNT-0005",
     subcategory: "Cell Counters",
     subcategorySlug: "cell-counters",
     shortDescription: "Manual Differential Counters",
@@ -1065,7 +1120,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-megavid",
     name: "LW Scientific MegaVID",
-    sku: "MegaVID",
+    sku: "BTE-LWS-CAM-0009",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "MegaVID WiFi 12MP/4K Camera, WiFi to devices, USB to PC, HDMI, LAN, C-mount",
@@ -1079,7 +1134,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mhc-2412-77t1",
     name: "LW Scientific MHC-2412-77T1",
-    sku: "MHC-2412-77T1",
+    sku: "BTE-LWS-CEN-0018",
+    mpn: "MHC-2412-77T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX12 Micro-Combo, Digital, 12pl microtube (1-2ml) and 24pl crit (75mm), 110v",
@@ -1093,7 +1149,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mhc-24hd-75t1",
     name: "LW Scientific MHC-24HD-75T1",
-    sku: "MHC-24HD-75T1",
+    sku: "BTE-LWS-CEN-0019",
+    mpn: "MHC-24HD-75T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX12 PCV - Digital, 24pl microcrit (75mm), 12,000rpm, reader disc, 110v",
@@ -1107,7 +1164,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-minivid-usb",
     name: "LW Scientific MiniVid USB",
-    sku: "MiniVid USB",
+    sku: "BTE-LWS-CAM-0010",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "Super-fast microscopy camera with software",
@@ -1121,7 +1178,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-minivid-wifi",
     name: "LW Scientific MiniVID WiFi",
-    sku: "MiniVID WiFi",
+    sku: "BTE-LWS-CAM-0011",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "MiniVID WiFi 5.0MP Cam for iPhone, iPad, Android, Tablet, and PC, w/software",
@@ -1135,7 +1192,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mmc-12md-02t1",
     name: "LW Scientific MMC-12MD-02T1",
-    sku: "MMC-12MD-02T1",
+    sku: "BTE-LWS-CEN-0020",
+    mpn: "MMC-12MD-02T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX12 MicroTube - Digital, 12pl rotor (1-2ml tubes), 12,000rpm, 110v",
@@ -1149,7 +1207,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mmc-24md-02t1",
     name: "LW Scientific MMC-24MD-02T1",
-    sku: "MMC-24MD-02T1",
+    sku: "BTE-LWS-CEN-0021",
+    mpn: "MMC-24MD-02T1",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MX12 MicroTube - Digital, 24pl rotor with lid (1-2ml tubes), 12,000rpm, 110v",
@@ -1163,7 +1222,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-muc-06ht-15t3",
     name: "LW Scientific MUC-06HT-15T3",
-    sku: "MUC-06HT-15T3",
+    sku: "BTE-LWS-CEN-0022",
+    mpn: "MUC-06HT-15T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MXU TOUCH Combo, Hybrid swing-out w/ Crit Carriers, 3400 rpm, 90-240v",
@@ -1177,7 +1237,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-muc-06st-15t3",
     name: "LW Scientific MUC-06ST-15T3",
-    sku: "MUC-06ST-15T3",
+    sku: "BTE-LWS-CEN-0023",
+    mpn: "MUC-06ST-15T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MXU TOUCH, 6-place SWING-OUT, 3-15ml, 3400 rpm, 0-Lock, 90-240v",
@@ -1191,7 +1252,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-muc-08at-15t3",
     name: "LW Scientific MUC-08AT-15T3",
-    sku: "MUC-08AT-15T3",
+    sku: "BTE-LWS-CEN-0024",
+    mpn: "MUC-08AT-15T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "USA MXU TOUCH, 8-place ANGLED, 3-15ml, 3400 rpm, 0-Lock, 90-240v",
@@ -1205,7 +1267,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mvc-u5mp-emtn",
     name: "LW Scientific MVC-U5MP-EMTN",
-    sku: "MVC-U5MP-EMTN",
+    sku: "BTE-LWS-CAM-0012",
+    mpn: "MVC-U5MP-EMTN",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "MiniVID USB 5.1MP USB-2.0 Digital Eyepiece/C-mount Cam w/software",
@@ -1219,7 +1282,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mvc-u6mp-usb3",
     name: "LW Scientific MVC-U6MP-USB3",
-    sku: "MVC-U6MP-USB3",
+    sku: "BTE-LWS-CAM-0013",
+    mpn: "MVC-U6MP-USB3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "MiniVID USB 6.3MP USB-3.0 Super-Fast Camera w/software",
@@ -1233,7 +1297,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mx12",
     name: "LW Scientific MX12",
-    sku: "MX12",
+    sku: "BTE-LWS-CEN-0025",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Micro-Combo Centrifuge",
@@ -1247,7 +1311,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mx5",
     name: "LW Scientific MX5",
-    sku: "MX5",
+    sku: "BTE-LWS-CEN-0026",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Large-Volume Centrifuge",
@@ -1261,7 +1325,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mxl-tmv7-7pl1",
     name: "LW Scientific MXL-TMV7-7PL1",
-    sku: "MXL-TMV7-7PL1",
+    sku: "BTE-LWS-MIX-0001",
+    mpn: "MXL-TMV7-7PL1",
     subcategory: "Vortex Mixers",
     subcategorySlug: "vortex-mixers",
     shortDescription: "Mixer - Turbo Mixer with platform head and mixing cup, 110vAC (220v avail)",
@@ -1275,7 +1340,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mxl-tmv7-7rc1",
     name: "LW Scientific MXL-TMV7-7RC1",
-    sku: "MXL-TMV7-7RC1",
+    sku: "BTE-LWS-MIX-0002",
+    mpn: "MXL-TMV7-7RC1",
     subcategory: "Vortex Mixers",
     subcategorySlug: "vortex-mixers",
     shortDescription: "Mixer - Turbo Mixer with rubber mixing cup 110vAC (220v avail)",
@@ -1289,7 +1355,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-mxutouch",
     name: "LW Scientific MXUTouch",
-    sku: "MXUTouch",
+    sku: "BTE-LWS-CEN-0027",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "MXU Centrifuge",
@@ -1303,7 +1369,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-bn4a-dal3",
     name: "LW Scientific R3M-BN4A-DAL3",
-    sku: "R3M-BN4A-DAL3",
+    sku: "BTE-LWS-MIC-0026",
+    mpn: "R3M-BN4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A DIN Achro. Binocular, 4 Obj., LED",
@@ -1317,7 +1384,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-bn4a-dalp",
     name: "LW Scientific R3M-BN4A-DALP",
-    sku: "R3M-BN4A-DALP",
+    sku: "BTE-LWS-MIC-0027",
+    mpn: "R3M-BN4A-DALP",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III, Binoc, Achro, LED, 5V DC Base, USB Cord, and Battery - PORTABLE",
@@ -1331,7 +1399,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-bn4a-dpl3",
     name: "LW Scientific R3M-BN4A-DPL3",
-    sku: "R3M-BN4A-DPL3",
+    sku: "BTE-LWS-MIC-0028",
+    mpn: "R3M-BN4A-DPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A DIN PLAN Binocular, 4 Obj., LED",
@@ -1345,7 +1414,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-dn4a-dal3",
     name: "LW Scientific R3M-DN4A-DAL3",
-    sku: "R3M-DN4A-DAL3",
+    sku: "BTE-LWS-MIC-0029",
+    mpn: "R3M-DN4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A DIN Achro Dual Binoc. Teaching scope, 4 Obj., LED",
@@ -1359,7 +1429,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-mn4a-dal3",
     name: "LW Scientific R3M-MN4A-DAL3",
-    sku: "R3M-MN4A-DAL3",
+    sku: "BTE-LWS-MIC-0030",
+    mpn: "R3M-MN4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A-M DIN Achro. Monocular, 4 Obj., LED",
@@ -1373,7 +1444,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-tn4a-dal3",
     name: "LW Scientific R3M-TN4A-DAL3",
-    sku: "R3M-TN4A-DAL3",
+    sku: "BTE-LWS-MIC-0031",
+    mpn: "R3M-TN4A-DAL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A DIN Achro. Trinocular, 4 Obj., LED",
@@ -1387,7 +1459,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-tn4a-dalp",
     name: "LW Scientific R3M-TN4A-DALP",
-    sku: "R3M-TN4A-DALP",
+    sku: "BTE-LWS-MIC-0032",
+    mpn: "R3M-TN4A-DALP",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III, Trinoc, Achro, LED, 5V DC Base, USB Cord, and Battery - PORTABLE",
@@ -1401,7 +1474,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-r3m-tn4a-dpl3",
     name: "LW Scientific R3M-TN4A-DPL3",
-    sku: "R3M-TN4A-DPL3",
+    sku: "BTE-LWS-MIC-0033",
+    mpn: "R3M-TN4A-DPL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Revelation III-A DIN PLAN Trinocular, 4 Obj., LED",
@@ -1415,7 +1489,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-readywarm-station",
     name: "LW Scientific ReadyWARM Station",
-    sku: "ReadyWARM Station",
+    sku: "BTE-LWS-WRM-0001",
     subcategory: "Slide Warmers",
     subcategorySlug: "slide-warmers",
     shortDescription: "USA ReadyWARM Workstation, table model, Digital, 90-240vAC Adpt",
@@ -1429,7 +1503,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-revelation-iii",
     name: "LW Scientific Revelation III",
-    sku: "Revelation III",
+    sku: "BTE-LWS-MIC-0034",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "DIN, 4 Objective Microscope",
@@ -1443,7 +1517,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-shl-ppf7-06f1",
     name: "LW Scientific SHL-PPF7-06F1",
-    sku: "SHL-PPF7-06F1",
+    sku: "BTE-LWS-SHK-0002",
+    mpn: "SHL-PPF7-06F1",
     subcategory: "Shakers and Rockers",
     subcategorySlug: "shakers-and-rockers",
     shortDescription: "Pipette Shaker - timer, 2500 rpms, holds 6, 110vAC (220v avail)",
@@ -1457,7 +1532,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-slide-warmer",
     name: "LW Scientific Slide Warmer",
-    sku: "Slide Warmer",
+    sku: "BTE-LWS-WRM-0002",
     subcategory: "Slide Warmers",
     subcategorySlug: "slide-warmers",
     shortDescription: "USA Slide Warmer, Digital, holds 14 slides, 12vDC, 90-240vAC Adpt",
@@ -1471,7 +1546,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-student-pro",
     name: "LW Scientific Student Pro",
-    sku: "Student Pro",
+    sku: "BTE-LWS-MIC-0035",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "LED, Student Friendly Microscope",
@@ -1485,7 +1560,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-turbomixer",
     name: "LW Scientific TurboMixer",
-    sku: "TurboMixer",
+    sku: "BTE-LWS-MIX-0003",
     subcategory: "Vortex Mixers",
     subcategorySlug: "vortex-mixers",
     shortDescription: "Turbo Mixer with Variable Speed Control",
@@ -1499,7 +1574,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-usa-incubator",
     name: "LW Scientific USA Incubator",
-    sku: "USA Incubator",
+    sku: "BTE-LWS-INC-0005",
     subcategory: "Incubators",
     subcategorySlug: "incubators",
     shortDescription: "Digitally Controlled Incubators",
@@ -1513,7 +1588,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-water-bath",
     name: "LW Scientific Water Bath",
-    sku: "Water Bath",
+    sku: "BTE-LWS-BTH-0001",
     subcategory: "Water Baths",
     subcategorySlug: "water-baths",
     shortDescription: "Stainless Steel Water Bath",
@@ -1527,7 +1602,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-wbl-10lc-ssd1",
     name: "LW Scientific WBL-10LC-SSD1",
-    sku: "WBL-10LC-SSD1",
+    sku: "BTE-LWS-BTH-0002",
+    mpn: "WBL-10LC-SSD1",
     subcategory: "Water Baths",
     subcategorySlug: "water-baths",
     shortDescription: "Water Bath - circulating, variable temp, 10 liter, 110vAC (220v avail)",
@@ -1541,7 +1617,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-wbl-20lc-ssd1",
     name: "LW Scientific WBL-20LC-SSD1",
-    sku: "WBL-20LC-SSD1",
+    sku: "BTE-LWS-BTH-0003",
+    mpn: "WBL-20LC-SSD1",
     subcategory: "Water Baths",
     subcategorySlug: "water-baths",
     shortDescription: "Water Bath - circulating, variable temp, 20 liter, 110vAC (220v avail)",
@@ -1555,7 +1632,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4-zoom",
     name: "LW Scientific Z4 Zoom",
-    sku: "Z4 Zoom",
+    sku: "BTE-LWS-MIC-0036",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom System Microscope",
@@ -1569,7 +1646,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-bzm7-7ll3",
     name: "LW Scientific Z4M-BZM7-7LL3",
-    sku: "Z4M-BZM7-7LL3",
+    sku: "BTE-LWS-MIC-0037",
+    mpn: "Z4M-BZM7-7LL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Binoc 7x-45x on Dual-LED light stand",
@@ -1583,7 +1661,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-bzm7-eml3",
     name: "LW Scientific Z4M-BZM7-EML3",
-    sku: "Z4M-BZM7-EML3",
+    sku: "BTE-LWS-MIC-0038",
+    mpn: "Z4M-BZM7-EML3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Binoc 7x-45x on Embryo-GLO LED stand with tilt mirror, reticle",
@@ -1597,7 +1676,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-bzm7-pa77",
     name: "LW Scientific Z4M-BZM7-PA77",
-    sku: "Z4M-BZM7-PA77",
+    sku: "BTE-LWS-MIC-0039",
+    mpn: "Z4M-BZM7-PA77",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Binoc 3.5x-45x with 0.5x lens on C-clamp FLEX-Arm (no light)",
@@ -1611,7 +1691,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-tzm7-7ll3",
     name: "LW Scientific Z4M-TZM7-7LL3",
-    sku: "Z4M-TZM7-7LL3",
+    sku: "BTE-LWS-MIC-0040",
+    mpn: "Z4M-TZM7-7LL3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Trinoc 7x-45x on Dual-LED light stand",
@@ -1625,7 +1706,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-tzm7-eml3",
     name: "LW Scientific Z4M-TZM7-EML3",
-    sku: "Z4M-TZM7-EML3",
+    sku: "BTE-LWS-MIC-0041",
+    mpn: "Z4M-TZM7-EML3",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Trinoc 7x-45x on Embryo-GLO LED stand with tilt mirror, reticle",
@@ -1639,7 +1721,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-z4m-tzm7-pa77",
     name: "LW Scientific Z4M-TZM7-PA77",
-    sku: "Z4M-TZM7-PA77",
+    sku: "BTE-LWS-MIC-0042",
+    mpn: "Z4M-TZM7-PA77",
     subcategory: "Microscopes",
     subcategorySlug: "microscopes",
     shortDescription: "Z4 Zoom Trinoc 3.5x-45x with 0.5x lens on C-clamp FLEX-Arm (no light)",
@@ -1653,7 +1736,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-zcc-06ad-02t3",
     name: "LW Scientific ZCC-06AD-02T3",
-    sku: "ZCC-06AD-02T3",
+    sku: "BTE-LWS-CEN-0028",
+    mpn: "ZCC-06AD-02T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "ZipCombo MicroTube - Digital, 6pl rotor (0.5-2.0ml), 12,000rpm, 90-240v",
@@ -1667,7 +1751,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-zcc-1206-77t3",
     name: "LW Scientific ZCC-1206-77T3",
-    sku: "ZCC-1206-77T3",
+    sku: "BTE-LWS-CEN-0029",
+    mpn: "ZCC-1206-77T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "ZipCombo Digital, 6pl micro-tube (1-2ml) and 12pl crit (40mm) rotors, 90-240v",
@@ -1681,7 +1766,8 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-zcc-12hd-40t3",
     name: "LW Scientific ZCC-12HD-40T3",
-    sku: "ZCC-12HD-40T3",
+    sku: "BTE-LWS-CEN-0030",
+    mpn: "ZCC-12HD-40T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "ZipCombo PCV - Digital, 12pl microcrit (40mm), 12,000rpm, EZ Reader, 90-240v",
@@ -1695,7 +1781,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-zipcombo",
     name: "LW Scientific ZipCombo",
-    sku: "ZipCombo",
+    sku: "BTE-LWS-CEN-0032",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Digital STAT Centrifuge",
@@ -1709,7 +1795,7 @@ const entries: LwEntry[] = [
   {
     slug: "lw-scientific-zip-iq-tt",
     name: "LW Scientific Zip-IQ TT",
-    sku: "Zip-IQ TT",
+    sku: "BTE-LWS-CEN-0031",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Zip-IQ TT - Digital, 6pl angled Test Tube rotor (1-15ml), 5,000rpm, 0-Lock, 90-240v",

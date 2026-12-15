@@ -6,7 +6,10 @@ export interface CartLine {
   quantity: number;
 }
 
-export const CART_STORAGE_KEY = "btel-cart-v1";
+/** v2: SKUs were regenerated (BTE-…), so carts saved under v1 are dropped. */
+export const CART_STORAGE_KEY = "btel-cart-v2";
+/** Keys of earlier cart formats, removed from the browser when the cart loads. */
+export const LEGACY_CART_STORAGE_KEYS = ["btel-cart-v1"];
 export const MAX_QTY = 99;
 
 export type CartAction =

@@ -15,7 +15,7 @@ vi.mock("@/lib/server/stripe", () => ({
 import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/server/checkout";
 import { POST } from "@/app/api/checkout/route";
 
-const SCO2W = getPurchasable("SCO2W")!;
+const SCO2W = getPurchasable("BTE-CLT-INC-0002")!;
 const QUOTE_ONLY = "BP-TPEX-100";
 const OPTS = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 1500 };
 
@@ -38,7 +38,7 @@ function post(body: unknown): Request {
 }
 
 describe("checkoutRequestSchema", () => {
-  const valid = { items: [{ sku: "SCO2W", quantity: 1 }] };
+  const valid = { items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] };
 
   it("accepts a well-formed cart", () => {
     expect(checkoutRequestSchema.safeParse(valid).success).toBe(true);
@@ -46,15 +46,15 @@ describe("checkoutRequestSchema", () => {
 
   it.each([
     ["an empty cart", { items: [] }],
-    ["quantity zero", { items: [{ sku: "SCO2W", quantity: 0 }] }],
-    ["a negative quantity", { items: [{ sku: "SCO2W", quantity: -1 }] }],
-    ["a fractional quantity", { items: [{ sku: "SCO2W", quantity: 1.5 }] }],
-    ["a quantity above 99", { items: [{ sku: "SCO2W", quantity: 100 }] }],
-    ["a quantity sent as text", { items: [{ sku: "SCO2W", quantity: "2" }] }],
-    ["a client-supplied price", { items: [{ sku: "SCO2W", quantity: 1, price: 1 }] }],
-    ["an extra top-level field", { items: [{ sku: "SCO2W", quantity: 1 }], total: 1 }],
+    ["quantity zero", { items: [{ sku: "BTE-CLT-INC-0002", quantity: 0 }] }],
+    ["a negative quantity", { items: [{ sku: "BTE-CLT-INC-0002", quantity: -1 }] }],
+    ["a fractional quantity", { items: [{ sku: "BTE-CLT-INC-0002", quantity: 1.5 }] }],
+    ["a quantity above 99", { items: [{ sku: "BTE-CLT-INC-0002", quantity: 100 }] }],
+    ["a quantity sent as text", { items: [{ sku: "BTE-CLT-INC-0002", quantity: "2" }] }],
+    ["a client-supplied price", { items: [{ sku: "BTE-CLT-INC-0002", quantity: 1, price: 1 }] }],
+    ["an extra top-level field", { items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }], total: 1 }],
     ["an empty SKU", { items: [{ sku: "", quantity: 1 }] }],
-    ["more than 50 lines", { items: Array.from({ length: 51 }, () => ({ sku: "SCO2W", quantity: 1 })) }],
+    ["more than 50 lines", { items: Array.from({ length: 51 }, () => ({ sku: "BTE-CLT-INC-0002", quantity: 1 })) }],
     ["a missing items list", {}],
   ])("rejects %s", (_name, body) => {
     expect(checkoutRequestSchema.safeParse(body).success).toBe(false);
@@ -66,7 +66,7 @@ describe("checkCart", () => {
     expect(
       checkCart([
         { sku: QUOTE_ONLY, quantity: 1 },
-        { sku: "SCO2W", quantity: 1 },
+        { sku: "BTE-CLT-INC-0002", quantity: 1 },
         { sku: "nope", quantity: 1 },
       ]),
     ).toEqual({ ok: false, invalidSkus: [QUOTE_ONLY, "nope"] });
@@ -75,8 +75,8 @@ describe("checkCart", () => {
   it("merges duplicate SKUs into one line", () => {
     expect(
       checkCart([
-        { sku: "SCO2W", quantity: 1 },
-        { sku: "SCO2W", quantity: 2 },
+        { sku: "BTE-CLT-INC-0002", quantity: 1 },
+        { sku: "BTE-CLT-INC-0002", quantity: 2 },
       ]),
     ).toEqual({ ok: true, lines: [{ item: SCO2W, quantity: 3 }] });
   });
@@ -84,10 +84,10 @@ describe("checkCart", () => {
   it("rejects a SKU whose merged quantity exceeds 99", () => {
     expect(
       checkCart([
-        { sku: "SCO2W", quantity: 60 },
-        { sku: "SCO2W", quantity: 60 },
+        { sku: "BTE-CLT-INC-0002", quantity: 60 },
+        { sku: "BTE-CLT-INC-0002", quantity: 60 },
       ]),
-    ).toEqual({ ok: false, invalidSkus: ["SCO2W"] });
+    ).toEqual({ ok: false, invalidSkus: ["BTE-CLT-INC-0002"] });
   });
 });
 
@@ -105,7 +105,7 @@ describe("buildSessionParams", () => {
           product_data: {
             name: SCO2W.name,
             tax_code: "txcd_99999999",
-            metadata: { sku: "SCO2W" },
+            metadata: { sku: "BTE-CLT-INC-0002" },
           },
         },
       },
@@ -115,7 +115,7 @@ describe("buildSessionParams", () => {
   it("uses a synced Stripe price when its amount matches the catalog", () => {
     const withPrice = buildSessionParams([{ item: SCO2W, quantity: 2 }], {
       ...OPTS,
-      priceMap: { SCO2W: { priceId: "price_x", amount: 418800 } },
+      priceMap: { [SCO2W.sku]: { priceId: "price_x", amount: 418800 } },
     });
     expect(withPrice.line_items).toEqual([{ price: "price_x", quantity: 2 }]);
   });
@@ -123,7 +123,7 @@ describe("buildSessionParams", () => {
   it("ignores a synced Stripe price whose amount is stale", () => {
     const stale = buildSessionParams([{ item: SCO2W, quantity: 1 }], {
       ...OPTS,
-      priceMap: { SCO2W: { priceId: "price_old", amount: 400000 } },
+      priceMap: { [SCO2W.sku]: { priceId: "price_old", amount: 400000 } },
     });
     expect(stale.line_items?.[0]).toMatchObject({ price_data: { unit_amount: 418800 } });
     expect(stale.line_items?.[0]).not.toHaveProperty("price");
@@ -143,7 +143,7 @@ describe("buildSessionParams", () => {
       consent_collection: { terms_of_service: "required" },
       success_url: "https://shop.test/checkout/success?session_id={CHECKOUT_SESSION_ID}",
       cancel_url: "https://shop.test/checkout/cancel",
-      metadata: { cart: "SCO2W:2", hasFreight: "true" },
+      metadata: { cart: `${SCO2W.sku}:2`, hasFreight: "true" },
     });
   });
 
@@ -209,7 +209,7 @@ describe("POST /api/checkout", () => {
 
   it("returns the Stripe Checkout URL for a valid cart", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://shop.test");
-    const response = await POST(post({ items: [{ sku: "SCO2W", quantity: 2 }] }));
+    const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 2 }] }));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ url: "https://checkout.stripe.test/c/pay" });
     const create = stripeMock.client!.checkout.sessions.create;
@@ -219,7 +219,7 @@ describe("POST /api/checkout", () => {
 
   it("falls back to the request origin when no site URL is configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
-    await POST(post({ items: [{ sku: "SCO2W", quantity: 1 }] }));
+    await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] }));
     const params = stripeMock.client!.checkout.sessions.create.mock.calls[0][0];
     expect(params.cancel_url).toBe("http://localhost:3001/checkout/cancel");
   });
@@ -232,7 +232,7 @@ describe("POST /api/checkout", () => {
   });
 
   it("rejects a request that carries its own price", async () => {
-    const response = await POST(post({ items: [{ sku: "SCO2W", quantity: 1, price: 1 }] }));
+    const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1, price: 1 }] }));
     expect(response.status).toBe(400);
     expect(stripeMock.client!.checkout.sessions.create).not.toHaveBeenCalled();
   });
@@ -250,7 +250,7 @@ describe("POST /api/checkout", () => {
 
   it("says checkout is unavailable when Stripe is not configured", async () => {
     stripeMock.client = null;
-    const response = await POST(post({ items: [{ sku: "SCO2W", quantity: 1 }] }));
+    const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] }));
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: NO_STRIPE_MESSAGE });
   });
@@ -258,7 +258,7 @@ describe("POST /api/checkout", () => {
   it("hides Stripe's error details from the browser", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     stripeMock.client!.checkout.sessions.create.mockRejectedValue(new Error("secret detail sk_test_123"));
-    const response = await POST(post({ items: [{ sku: "SCO2W", quantity: 1 }] }));
+    const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] }));
     expect(response.status).toBe(502);
     expect(JSON.stringify(await response.json())).not.toContain("secret detail");
   });
@@ -266,7 +266,7 @@ describe("POST /api/checkout", () => {
   it("fails cleanly when Stripe returns a session without a URL", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     stripeMock.client!.checkout.sessions.create.mockResolvedValue({ url: null });
-    const response = await POST(post({ items: [{ sku: "SCO2W", quantity: 1 }] }));
+    const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] }));
     expect(response.status).toBe(502);
   });
 });

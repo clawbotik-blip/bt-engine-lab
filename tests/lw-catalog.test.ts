@@ -71,22 +71,22 @@ describe("LW Scientific products are quote-only", () => {
   });
 
   it("is rejected by the checkout server even if a cart asks for one", () => {
-    const result = checkCart([{ sku: "BioVID 4K", quantity: 1 }]);
+    const result = checkCart([{ sku: lwScientificProducts[0].sku, quantity: 1 }]);
     expect(result.ok).toBe(false);
   });
 
   it("hides reference prices while the switch is off", () => {
     expect(SHOW_LW_REFERENCE_PRICES).toBe(false);
-    const camera = lwScientificProducts.find((p) => p.sku === "BioVID 4K")!;
+    const camera = lwScientificProducts.find((p) => p.slug === "lw-scientific-biovid-4k")!;
     expect(referencePriceLabel(camera)).toBeNull();
   });
 
   it("labels a reference price clearly when the switch is on, and never invents one", () => {
-    const camera = lwScientificProducts.find((p) => p.sku === "BioVID 4K")!;
+    const camera = lwScientificProducts.find((p) => p.slug === "lw-scientific-biovid-4k")!;
     const unpriced = lwScientificProducts.find((p) => p.referencePriceUsd === null)!;
     expect(referencePriceLabel(camera, true)).toBe("From $1,586.67 (reference price)");
     expect(referencePriceLabel(unpriced, true)).toBeNull();
-    expect(referencePriceLabel(products.find((p) => p.sku === "SCO2W" || p.slug === "sco-co2-incubators")!, true)).toBeNull();
+    expect(referencePriceLabel(products.find((p) => p.slug === "sco-co2-incubators")!, true)).toBeNull();
   });
 });
 

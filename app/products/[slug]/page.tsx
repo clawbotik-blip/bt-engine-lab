@@ -57,6 +57,7 @@ export default async function ProductDetailPage({ params }: Props) {
     description: product.description,
     brand: { "@type": "Brand", name: product.brand },
     sku: product.sku,
+    ...(product.mpn ? { mpn: product.mpn } : {}),
     image: product.images && product.images.length > 0 ? product.images : product.imageUrl,
     offers: {
       "@type": "Offer",
@@ -101,7 +102,14 @@ export default async function ProductDetailPage({ params }: Props) {
               <h1 className="text-2xl sm:text-3xl font-bold text-brand-navy leading-tight mb-2">
                 {product.name}
               </h1>
-              <p className="text-sm text-slate-400 mb-5">SKU: {product.sku}</p>
+              <p className="text-sm text-slate-400 mb-5">
+                SKU: <span className="font-mono">{product.sku}</span>
+                {product.mpn && (
+                  <>
+                    {" · "}Mfr. part #: <span className="font-mono">{product.mpn}</span>
+                  </>
+                )}
+              </p>
               <p className="text-slate-600 leading-relaxed mb-8">{product.shortDescription}</p>
 
               {/* Applications */}
@@ -216,10 +224,11 @@ export default async function ProductDetailPage({ params }: Props) {
                   <section aria-labelledby="quote-models-heading">
                     <h2 id="quote-models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
                     <div className="rounded-xl border border-slate-100 overflow-x-auto">
-                      <table className="w-full text-sm min-w-[520px]" aria-label={`${product.name} models and pricing`}>
+                      <table className="w-full text-sm min-w-[620px]" aria-label={`${product.name} models and pricing`}>
                         <thead>
                           <tr className="bg-brand-navy text-white text-left">
                             <th className="px-4 py-3 font-medium">SKU</th>
+                            <th className="px-4 py-3 font-medium">Mfr. part #</th>
                             <th className="px-4 py-3 font-medium">Description</th>
                             {referencePrice && <th className="px-4 py-3 font-medium text-right">List Price</th>}
                             <th className="px-4 py-3 font-medium text-center">Quote</th>
@@ -229,14 +238,15 @@ export default async function ProductDetailPage({ params }: Props) {
                           {product.quoteVariants.map((v, i) => (
                             <tr key={v.sku} className={i % 2 === 0 ? "bg-brand-light" : "bg-white"}>
                               <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{v.sku}</td>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{v.mpn ?? "—"}</td>
                               <td className="px-4 py-3 text-slate-700">{v.description}</td>
                               {referencePrice && (
                                 <td className="px-4 py-3 text-slate-700 text-right">{listPriceLabel(v) ?? "—"}</td>
                               )}
                               <td className="px-4 py-3 text-center">
                                 <Link
-                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + v.sku)}&sku=${encodeURIComponent(v.sku)}`}
-                                  aria-label={`Request a quote for ${v.sku}`}
+                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + (v.mpn ?? v.description))}&sku=${encodeURIComponent(v.sku)}`}
+                                  aria-label={`Request a quote for ${v.mpn ?? v.sku}`}
                                   className="inline-flex items-center whitespace-nowrap rounded-md bg-cyan-500 px-3 py-1 text-xs font-semibold text-brand-navy hover:bg-cyan-400 transition-colors"
                                 >
                                   Request a Quote
@@ -259,14 +269,14 @@ export default async function ProductDetailPage({ params }: Props) {
                   <section aria-labelledby="models-heading">
                     <h2 id="models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
                     <div className="rounded-xl border border-slate-100 overflow-x-auto">
-                      <table className="w-full text-sm min-w-[640px]" aria-label={`${product.name} models and pricing`}>
+                      <table className="w-full text-sm min-w-[760px]" aria-label={`${product.name} models and pricing`}>
                         <thead>
                           <tr className="bg-brand-navy text-white text-left">
                             <th className="px-4 py-3 font-medium">Type</th>
                             <th className="px-4 py-3 font-medium">Cu.Ft</th>
-                            <th className="px-4 py-3 font-medium">115V SKU</th>
+                            <th className="px-4 py-3 font-medium">115V Mfr. part # / SKU</th>
                             <th className="px-4 py-3 font-medium text-right">115V Price</th>
-                            <th className="px-4 py-3 font-medium">230V SKU</th>
+                            <th className="px-4 py-3 font-medium">230V Mfr. part # / SKU</th>
                             <th className="px-4 py-3 font-medium text-right">230V Price</th>
                             {buyable && <th className="px-4 py-3 font-medium text-center">Buy</th>}
                             <th className="px-4 py-3 font-medium text-center">Quote</th>
@@ -277,23 +287,29 @@ export default async function ProductDetailPage({ params }: Props) {
                             <tr key={m.sku_115v} className={i % 2 === 0 ? "bg-brand-light" : "bg-white"}>
                               <td className="px-4 py-3 text-slate-700 font-medium">{m.type}</td>
                               <td className="px-4 py-3 text-slate-600">{m.capacity_cuft}</td>
-                              <td className="px-4 py-3 font-mono text-xs text-slate-500">{m.sku_115v}</td>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">
+                                <span className="block text-slate-700">{m.mpn_115v ?? "—"}</span>
+                                {m.sku_115v}
+                              </td>
                               <td className="px-4 py-3 text-slate-700 text-right">${m.price_115v_usd.toLocaleString()}</td>
-                              <td className="px-4 py-3 font-mono text-xs text-slate-500">{m.sku_230v}</td>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">
+                                <span className="block text-slate-700">{m.mpn_230v ?? "—"}</span>
+                                {m.sku_230v}
+                              </td>
                               <td className="px-4 py-3 text-slate-700 text-right">${m.price_230v_usd.toLocaleString()}</td>
                               {buyable && (
                                 <td className="px-4 py-3">
                                   <div className="flex items-center justify-center gap-2">
                                     {[
-                                      { sku: m.sku_115v, volts: "115V" },
-                                      { sku: m.sku_230v, volts: "230V" },
-                                    ].map(({ sku, volts }) =>
+                                      { sku: m.sku_115v, model: m.mpn_115v ?? m.sku_115v, volts: "115V" },
+                                      { sku: m.sku_230v, model: m.mpn_230v ?? m.sku_230v, volts: "230V" },
+                                    ].map(({ sku, model, volts }) =>
                                       getPurchasable(sku) ? (
                                         <AddToCartButton
                                           key={sku}
                                           sku={sku}
                                           label={`Add ${volts}`}
-                                          ariaLabel={`Add ${sku} (${volts}) to cart`}
+                                          ariaLabel={`Add ${model} (${volts}) to cart`}
                                           className="inline-flex items-center whitespace-nowrap rounded-md border border-navy-900/20 bg-white px-3 py-2 text-xs font-semibold text-brand-navy hover:border-cyan-500 hover:text-cyan-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                                         />
                                       ) : null,
@@ -303,7 +319,7 @@ export default async function ProductDetailPage({ params }: Props) {
                               )}
                               <td className="px-4 py-3 text-center">
                                 <Link
-                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + m.sku_115v)}&sku=${m.sku_115v}`}
+                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + (m.mpn_115v ?? m.type))}&sku=${m.sku_115v}`}
                                   className="inline-flex items-center rounded-md bg-cyan-500 px-3 py-1 text-xs font-semibold text-brand-navy hover:bg-cyan-400 transition-colors"
                                 >
                                   Quote
@@ -325,7 +341,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 <div className="sticky top-24 rounded-2xl border border-slate-100 bg-brand-light p-6 shadow-card">
                   <h2 className="text-base font-bold text-brand-navy mb-1">Request a Quote</h2>
                   <p className="text-xs text-slate-500 mb-5">We&apos;ll respond within one business day.</p>
-                  <QuoteForm prefillProduct={`${product.name} (${product.sku})`} compact />
+                  <QuoteForm prefillProduct={`${product.name} (${product.mpn ? `${product.mpn}, ` : ""}${product.sku})`} compact />
                 </div>
               </aside>
             </div>

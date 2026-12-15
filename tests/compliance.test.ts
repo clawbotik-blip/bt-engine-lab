@@ -144,7 +144,7 @@ describe("policy pages and links", () => {
 });
 
 describe("checkout", () => {
-  const item = getPurchasable("SCO2W")!;
+  const item = getPurchasable("BTE-CLT-INC-0002")!;
   const opts = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 1500 };
 
   it("links the Terms of Sale and Returns policy beside the terms checkbox", () => {

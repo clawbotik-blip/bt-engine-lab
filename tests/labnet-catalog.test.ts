@@ -32,7 +32,7 @@ describe("Labnet catalog", () => {
   });
 
   it("lists the models of each family", () => {
-    expect(bySlug("labnet-spectrafuge-16m").quoteVariants!.map((v) => v.sku)).toEqual(["C0160", "C0160-R"]);
+    expect(bySlug("labnet-spectrafuge-16m").quoteVariants!.map((v) => v.mpn)).toEqual(["C0160", "C0160-R"]);
     expect(bySlug("labnet-excel-electronic-pipettors").quoteVariants).toHaveLength(12);
     expect(bySlug("labnet-mini-microcentrifuge").quoteVariants).toHaveLength(3);
     for (const v of allVariants) {
@@ -92,8 +92,9 @@ describe("Labnet products are quote-only", () => {
   });
 
   it("is rejected by the checkout server even if a cart asks for one", () => {
+    for (const v of allVariants) expect(checkCart([{ sku: v.sku, quantity: 1 }]).ok, v.sku).toBe(false);
+    // The manufacturer's part number is not a SKU and buys nothing either.
     expect(checkCart([{ sku: "C0160", quantity: 1 }]).ok).toBe(false);
-    expect(checkCart([{ sku: "P3600L-10", quantity: 1 }]).ok).toBe(false);
   });
 
   it("hides list prices while the switch is off, and labels them when it is on", () => {

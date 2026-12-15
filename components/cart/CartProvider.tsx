@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   CART_STORAGE_KEY,
+  LEGACY_CART_STORAGE_KEYS,
   cartCount,
   cartHasFreight,
   cartReducer,
@@ -23,6 +24,7 @@ const listeners = new Set<() => void>();
 
 function readStorage(): CartLine[] {
   try {
+    for (const key of LEGACY_CART_STORAGE_KEYS) window.localStorage.removeItem(key);
     return parseStoredCart(window.localStorage.getItem(CART_STORAGE_KEY));
   } catch {
     return []; // storage blocked (private mode, disabled cookies)
