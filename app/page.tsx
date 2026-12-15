@@ -6,13 +6,12 @@ import SectionHeader from "@/components/SectionHeader";
 import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
 import ValuePropGrid from "@/components/ValuePropGrid";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import { browsableCategories, getFeaturedProducts } from "@/lib/products";
+import { browsableCategories, getFeaturedProducts, products, subcategories } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "BT Engine Lab — Life Science & Proteomics Equipment Supplier",
   description:
-    "Precision lab equipment, proteomics instruments, chromatography systems, and consumables for life science and biotech research. Based in Woodland Hills, CA. Request a quote today.",
+    "Microscopes, centrifuges, incubators, pipettors, and bench equipment for research, clinical, and teaching labs. Based in Woodland Hills, CA. Request a quote today.",
 };
 
 const trustLogos = [
@@ -52,8 +51,8 @@ export default function HomePage() {
         <div className="container-wide">
           <SectionHeader
             eyebrow="Our Catalog"
-            title="Equipment for Every Workflow"
-            lede="From bench-level consumables to advanced LC-MS instrumentation — curated for life science and proteomics research."
+            title="Equipment for Every Bench"
+            lede={`${products.length} instruments across ${subcategories.length} product types, from compact microcentrifuges to floor-standing incubators.`}
             center
           />
           <div className="mt-12 flex flex-wrap justify-center gap-6">
@@ -74,38 +73,34 @@ export default function HomePage() {
       {/* 4. Value props */}
       <ValuePropGrid />
 
-      {/* 5. Proteomics Spotlight */}
-      <section className="section-padding" aria-labelledby="proteomics-heading">
+      {/* 5. Catalog spotlight: the largest product types, read from the catalog */}
+      <section className="section-padding" aria-labelledby="catalog-spotlight-heading">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <SectionHeader
-                eyebrow="Core Specialty"
-                title="Built for Proteomics"
-                lede="From sample preparation to high-resolution LC-MS/MS detection, we carry instruments and consumables optimized for every stage of the proteomics pipeline."
+                eyebrow="In the Catalog"
+                title="Built for the Bench"
+                lede="Everyday instruments for sample prep, microscopy, and cell culture, from LW Scientific, Labnet, and Shel Lab."
               />
               <ul className="mt-8 space-y-4">
-                {[
-                  "Sample extraction & digestion kits",
-                  "Nano-LC and UHPLC front-ends",
-                  "2D gel electrophoresis systems",
-                  "Western blot imaging",
-                  "MS spray tips, sample plates & calibrants",
-                  "Protein quantification platforms",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-slate-600">
+                {subcategories.slice(0, 6).map((type) => (
+                  <li key={type.slug} className="flex items-start gap-3 text-sm text-slate-600">
                     <span className="flex-shrink-0 w-5 h-5 rounded-full bg-cyan-500/15 text-cyan-600 flex items-center justify-center mt-0.5">
                       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <polyline points="2 6 5 9 10 3"/>
                       </svg>
                     </span>
-                    {item}
+                    <Link href={`/products?sub=${type.slug}`} className="hover:text-cyan-600 transition-colors">
+                      {type.name}
+                      <span className="text-slate-400"> · {type.count} {type.count === 1 ? "model" : "models"}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
               <div className="mt-10">
-                <Link href="/solutions/proteomics" className="btn-primary">
-                  Explore Proteomics Solutions
+                <Link href="/products" className="btn-primary">
+                  Browse the Catalog
                 </Link>
               </div>
             </div>
@@ -121,8 +116,8 @@ export default function HomePage() {
               />
               {/* Overlay badge */}
               <div className="absolute bottom-4 left-4 right-4 bg-navy-900/80 backdrop-blur-sm rounded-xl px-4 py-3 text-white text-sm">
-                <span className="font-semibold text-cyan-400">LC-MS/MS · 2D Gel · Western Blot · Sample Prep</span>
-                <p className="text-slate-300 text-xs mt-0.5">End-to-end proteomics workflow support</p>
+                <span className="font-semibold text-cyan-400">Microscopes · Centrifuges · Incubators · Pipettors</span>
+                <p className="text-slate-300 text-xs mt-0.5">Bench equipment for research, clinical, and teaching labs</p>
               </div>
             </div>
           </div>
@@ -135,7 +130,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
             <SectionHeader
               eyebrow="Featured Products"
-              title="Instruments & Supplies"
+              title="Laboratory Incubators"
             />
             <Link href="/products" className="btn-outline text-sm">
               Browse all →
@@ -149,10 +144,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Testimonials */}
-      <TestimonialCarousel />
-
-      {/* 8. CTA band */}
+      {/* 7. CTA band */}
       <section className="section-padding" aria-labelledby="cta-heading">
         <div className="container-wide">
           <div className="relative rounded-2xl bg-gradient-navy overflow-hidden px-8 py-16 text-center">

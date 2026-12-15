@@ -125,7 +125,7 @@ export default function HeroMolecular() {
             transition={{ duration: 0.5 }}
             className="eyebrow mb-4 text-cyan-400"
           >
-            Life Science & Proteomics Equipment
+            Laboratory Equipment Supplier
           </motion.p>
 
           <motion.h1
@@ -144,7 +144,7 @@ export default function HeroMolecular() {
             transition={{ duration: 0.6, delay: 0.16 }}
             className="text-lg text-slate-300 leading-relaxed mb-10 max-w-xl"
           >
-            Precision instruments, consumables, and supplies for life science and proteomics research — curated for quality, backed by expert guidance.
+            Microscopes, centrifuges, incubators, and pipettors for research, clinical, and teaching labs — curated for quality, backed by expert guidance.
           </motion.p>
 
           <motion.div

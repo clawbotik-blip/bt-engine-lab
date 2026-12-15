@@ -34,7 +34,6 @@ describe("site photos", () => {
     const bySlug = (slug: string) => products.find((p) => p.slug === slug)!;
     expect(isStudioPhoto(bySlug("lw-scientific-e8").imageUrl)).toBe(true);
     expect(isStudioPhoto(bySlug("sco-co2-incubators").imageUrl)).toBe(true);
-    expect(isStudioPhoto(bySlug("ssi-shaking-incubators").imageUrl)).toBe(true);
     for (const c of categories) expect(isStudioPhoto(c.imageUrl), c.slug).toBe(false);
   });
 
@@ -53,7 +52,7 @@ describe("site photos", () => {
     for (const src of all) expect(manifest.includes(src), src).toBe(true);
   });
 
-  it("no longer lists the eight placeholder products", () => {
+  it("no longer lists the removed products", () => {
     const removed = [
       "ultra-proteome-analyzer-x500",
       "2d-gel-electrophoresis-system-pg2000",
@@ -63,13 +62,14 @@ describe("site photos", () => {
       "protein-extraction-kit-total",
       "ms-spray-tip-nano-emitter-pack",
       "protease-inhibitor-cocktail-100x",
+      "ssi-shaking-incubators",
     ];
     for (const slug of removed) expect(products.find((p) => p.slug === slug), slug).toBeUndefined();
     const brands = new Set(products.map((p) => p.brand));
     for (const brand of ["ProteoTech", "SepTech", "SpinTech", "BioAmp", "ChromPure", "BioPrep", "MSAccess"]) {
       expect(brands.has(brand), brand).toBe(false);
     }
-    expect(products).toHaveLength(134);
+    expect(products).toHaveLength(133);
   });
 
   it("still has featured products for the home page", () => {

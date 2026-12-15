@@ -21,7 +21,7 @@ const valueProps = [
       </svg>
     ),
     title: "Expert Guidance",
-    body: "Our team understands proteomics and life science workflows from the bench up. We help you spec the right instrument or consumable — not just the one in stock.",
+    body: "Our team understands life science workflows from the bench up. We help you spec the right instrument — not just the one in stock.",
   },
   {
     icon: (
@@ -33,7 +33,7 @@ const valueProps = [
       </svg>
     ),
     title: "Fast US Shipping",
-    body: "In-stock items ship same or next business day. We partner with trusted logistics providers to deliver temperature-sensitive supplies safely and on time.",
+    body: "In-stock items ship same or next business day. We partner with trusted logistics providers to deliver bench and freight equipment safely and on time.",
   },
   {
     icon: (

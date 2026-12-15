@@ -2,7 +2,7 @@
 
 Where every file under `public/images/` came from. All files were downloaded on **2026-12-15** unless noted. Update this file whenever a photo is added or replaced.
 
-Totals: 194 files. 8 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 11 Labnet, 1 other.
+Totals: 193 files. 8 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 11 Labnet.
 
 ## Licence notes
 
@@ -216,7 +216,6 @@ Totals: 194 files. 8 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95
 
 | File | Used for | Source | Licence | Size |
 |---|---|---|---|---|
-| `/images/products/shaking_incubator_catalog.jpg` | SSI Series shaking incubators | Catalog page crop that was already in the repository before this audit; source page not recorded | Unknown, to confirm | 360×340 |
 
 ## Labnet (Corning) price-list photos
 

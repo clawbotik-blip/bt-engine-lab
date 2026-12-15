@@ -7,8 +7,6 @@ const STUDIO_PHOTO_PATHS = [
   "/images/products/lw-scientific/",
   "/images/products/shel-lab/",
   "/images/products/labnet/",
-  // The one catalog crop still in use (SSI shaking incubators).
-  "/images/products/shaking_incubator_catalog.jpg",
 ];
 
 export function isStudioPhoto(src: string): boolean {

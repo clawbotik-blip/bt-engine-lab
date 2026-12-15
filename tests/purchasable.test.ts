@@ -50,7 +50,9 @@ describe("getPurchasable", () => {
 
 describe("listPurchasable", () => {
   it("lists every incubator model in both voltages", () => {
-    expect(listPurchasable()).toHaveLength(52);
+    // 23 models in the SCO, SMI and SRI series, each in 115V and 230V.
+    expect(listPurchasable()).toHaveLength(46);
+    expect(getPurchasable("SSI2")).toBeUndefined();
   });
 
   it("has only positive integer cent prices", () => {
