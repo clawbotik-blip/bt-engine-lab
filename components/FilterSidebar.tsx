@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { categories, subcategories } from "@/lib/products";
+import { browsableCategories, subcategories } from "@/lib/products";
 
 const priceTiers = [
   { value: "under-5k",  label: "Under $5,000" },
@@ -73,7 +73,7 @@ export default function FilterSidebar() {
           Category
         </h3>
         <ul className="space-y-1" role="list">
-          {categories.map((cat) => {
+          {browsableCategories.map((cat) => {
             const active = current === cat.slug;
             return (
               <li key={cat.slug}>

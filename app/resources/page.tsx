@@ -40,14 +40,6 @@ const articles = [
     date:     "2024-10-05",
     readTime: "6 min read",
   },
-  {
-    slug:     "nexera-uhplc-spotlight",
-    title:    "Product Spotlight: Nexera UHPLC System",
-    category: "Product Spotlights",
-    excerpt:  "A look at the Nexera UHPLC's practical performance in nano-LC proteomics workflows — gradient accuracy, dwell volume, and MS source compatibility.",
-    date:     "2024-09-18",
-    readTime: "5 min read",
-  },
 ];
 
 export default function ResourcesPage() {

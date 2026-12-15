@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isStudioPhoto } from "@/lib/photos";
-import { categories, products } from "@/lib/products";
+import { categories, getFeaturedProducts, products } from "@/lib/products";
 
 const publicPath = (src: string) => join(process.cwd(), "public", src);
 const ownCatalog = products.filter((p) => p.brand !== "LW Scientific");
@@ -35,7 +35,6 @@ describe("site photos", () => {
     expect(isStudioPhoto(bySlug("lw-scientific-e8").imageUrl)).toBe(true);
     expect(isStudioPhoto(bySlug("sco-co2-incubators").imageUrl)).toBe(true);
     expect(isStudioPhoto(bySlug("ssi-shaking-incubators").imageUrl)).toBe(true);
-    expect(isStudioPhoto(bySlug("centrifuge-ultra-24k").imageUrl)).toBe(false);
     for (const c of categories) expect(isStudioPhoto(c.imageUrl), c.slug).toBe(false);
   });
 
@@ -52,5 +51,28 @@ describe("site photos", () => {
       ...categories.map((c) => c.imageUrl),
     ]);
     for (const src of all) expect(manifest.includes(src), src).toBe(true);
+  });
+
+  it("no longer lists the eight placeholder products", () => {
+    const removed = [
+      "ultra-proteome-analyzer-x500",
+      "2d-gel-electrophoresis-system-pg2000",
+      "centrifuge-ultra-24k",
+      "thermal-cycler-quantplex96",
+      "nexera-uhplc-system",
+      "protein-extraction-kit-total",
+      "ms-spray-tip-nano-emitter-pack",
+      "protease-inhibitor-cocktail-100x",
+    ];
+    for (const slug of removed) expect(products.find((p) => p.slug === slug), slug).toBeUndefined();
+    const brands = new Set(products.map((p) => p.brand));
+    for (const brand of ["ProteoTech", "SepTech", "SpinTech", "BioAmp", "ChromPure", "BioPrep", "MSAccess"]) {
+      expect(brands.has(brand), brand).toBe(false);
+    }
+    expect(products).toHaveLength(134);
+  });
+
+  it("still has featured products for the home page", () => {
+    expect(getFeaturedProducts().length).toBeGreaterThanOrEqual(3);
   });
 });

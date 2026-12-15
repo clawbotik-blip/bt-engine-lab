@@ -168,177 +168,6 @@ export const categories: Category[] = [
 ];
 
 const catalog: ProductSource[] = [
-  {
-    id: "pro-001",
-    slug: "ultra-proteome-analyzer-x500",
-    name: "UltraProteome Analyzer X500",
-    brand: "ProteoTech",
-    sku: "PTA-X500-001",
-    category: "Proteomics Instruments",
-    categorySlug: "proteomics-instruments",
-    shortDescription: "High-throughput protein identification system with automated sample handling and integrated database search.",
-    description: "The UltraProteome Analyzer X500 delivers end-to-end proteomics workflows in a single, integrated platform. Designed for core facilities and high-throughput research labs, it combines automated nano-LC separation with a high-resolution mass analyzer and intuitive data processing software — enabling confident protein identification from complex biological matrices.",
-    applications: ["Protein identification", "Quantitative proteomics", "Biomarker discovery", "Post-translational modification analysis"],
-    specifications: {
-      "Mass Range": "50–8,000 m/z",
-      "Mass Accuracy": "< 2 ppm RMS",
-      "Resolution": "≥ 60,000 FWHM at m/z 200",
-      "Sensitivity": "< 10 amol for BSA digest",
-      "Scan Speed": "Up to 40 Hz",
-      "Sample Throughput": "Up to 192 samples / 24 hr",
-    },
-    imageUrl: "/images/products/proteotech/ultraproteome-analyzer-x500.webp",
-    featured: true,
-  },
-  {
-    id: "pro-002",
-    slug: "2d-gel-electrophoresis-system-pg2000",
-    name: "PG2000 2D Gel Electrophoresis System",
-    brand: "SepTech",
-    sku: "ST-PG2000",
-    category: "Proteomics Instruments",
-    categorySlug: "proteomics-instruments",
-    shortDescription: "Complete IEF and SDS-PAGE system for high-resolution 2D protein separation with integrated imaging.",
-    description: "The PG2000 is a complete, walk-up 2D gel electrophoresis solution. The system integrates isoelectric focusing, SDS-PAGE separation, and gel imaging into a unified workflow, dramatically reducing hands-on time while improving reproducibility across runs.",
-    applications: ["Proteome profiling", "Differential expression analysis", "Post-translational modification mapping"],
-    specifications: {
-      "IEF Capacity": "12 IPG strips simultaneously",
-      "IPG Strip Lengths": "7, 11, 17, 24 cm",
-      "pH Range": "3–11 (linear and non-linear)",
-      "SDS-PAGE Format": "1D vertical, up to 20×20 cm",
-      "Imaging Resolution": "100 µm pixel",
-    },
-    imageUrl: "/images/products/septech/2d-gel-electrophoresis-system-pg2000.webp",
-    featured: false,
-  },
-  {
-    id: "eq-001",
-    slug: "centrifuge-ultra-24k",
-    name: "UltraSpin 24K Refrigerated Centrifuge",
-    brand: "SpinTech",
-    sku: "SPN-24K-R",
-    category: "Lab Equipment",
-    categorySlug: "lab-equipment",
-    shortDescription: "24,000 × g refrigerated microcentrifuge with 36-position rotor and touchscreen control.",
-    description: "The UltraSpin 24K is engineered for demanding biochemistry and molecular biology applications. Its brushless motor reaches maximum speed in under 10 seconds, and the precisely controlled refrigeration system maintains sample integrity at temperatures as low as −10°C.",
-    applications: ["Nucleic acid pelleting", "Protein precipitation", "Cell fractionation", "Organelle isolation"],
-    specifications: {
-      "Max Speed": "24,000 rpm",
-      "Max RCF": "65,000 × g",
-      "Temperature Range": "−10°C to +40°C",
-      "Rotor Capacity": "36 × 1.5/2.0 mL",
-      "Noise Level": "< 52 dB",
-    },
-    imageUrl: "/images/products/spintech/centrifuge-ultra-24k.webp",
-    featured: true,
-  },
-  {
-    id: "eq-002",
-    slug: "thermal-cycler-quantplex96",
-    name: "QuantPlex 96 Real-Time PCR System",
-    brand: "BioAmp",
-    sku: "BA-QP96",
-    category: "Lab Equipment",
-    categorySlug: "lab-equipment",
-    shortDescription: "96-well real-time PCR system with six-channel fluorescence detection and cloud-connected data management.",
-    description: "The QuantPlex 96 combines fast thermal cycling with six-channel optical detection to support all major real-time PCR chemistries. Integrated cloud connectivity enables seamless data sharing, protocol templating, and remote run monitoring.",
-    applications: ["Gene expression", "SNP genotyping", "Copy number variation", "Pathogen detection"],
-    specifications: {
-      "Block Format": "96-well (0.1 mL or 0.2 mL)",
-      "Detection Channels": "6 (FAM, HEX, ROX, Cy5, Cy5.5, SYBR)",
-      "Ramping Rate": "≥ 6°C/s (heating), ≥ 4°C/s (cooling)",
-      "Uniformity": "±0.1°C across block",
-      "Dynamic Range": "10 decades",
-    },
-    imageUrl: "/images/products/bioamp/thermal-cycler-quantplex96.webp",
-    featured: false,
-  },
-  {
-    id: "chr-001",
-    slug: "nexera-uhplc-system",
-    name: "Nexera UHPLC System",
-    brand: "ChromPure",
-    sku: "CP-NEX-UHPLC",
-    category: "Chromatography",
-    categorySlug: "chromatography",
-    shortDescription: "Ultra-high-performance LC system for proteomics and metabolomics, compatible with MS ionization sources.",
-    description: "The Nexera UHPLC delivers sub-2-µm particle column compatibility, ultra-low dwell volume, and gradient accuracy that eliminates run-to-run variability. MS-ready design with minimal dead volume makes it the preferred front-end for LC-MS/MS proteomics workflows.",
-    applications: ["Nano-LC proteomics", "Metabolomics profiling", "Protein intact mass analysis", "Peptide mapping"],
-    specifications: {
-      "Pressure Range": "Up to 130 MPa (19,000 psi)",
-      "Flow Rate": "0.001–10 mL/min",
-      "Gradient Delay Volume": "< 25 µL",
-      "Pump Accuracy": "± 0.1%",
-      "Detector": "Dual-wavelength UV, optional fluorescence",
-    },
-    imageUrl: "/images/products/chrompure/nexera-uhplc-system.webp",
-    featured: true,
-  },
-  {
-    id: "sp-001",
-    slug: "protein-extraction-kit-total",
-    name: "TotalExtract Protein Extraction Kit",
-    brand: "BioPrep",
-    sku: "BP-TPEX-100",
-    category: "Sample Prep",
-    categorySlug: "sample-prep",
-    shortDescription: "Universal protein extraction kit for cells, tissue, and biofluid samples — optimized for downstream LC-MS and 2D gel workflows.",
-    description: "TotalExtract delivers reproducible, high-yield protein extraction from a wide variety of biological matrices without detergent contamination that could compromise MS ionization. The proprietary lysis buffer formulation maintains native-like protein integrity while enabling complete extraction of cytoplasmic, membrane, and nuclear fractions.",
-    applications: ["Proteomic sample prep", "Western blot", "ELISA", "2D gel input"],
-    specifications: {
-      "Yield (Cell Lysate)": "≥ 3 mg/mL from 10^6 HeLa cells",
-      "Recovery": "> 95% for most cytoplasmic proteins",
-      "MS Compatibility": "Yes — detergent-free formulation",
-      "Sample Input": "Cells, fresh/frozen tissue, serum, plasma",
-      "Reactions": "100 extractions",
-    },
-    imageUrl: "/images/products/bioprep/protein-extraction-kit-total.webp",
-    featured: true,
-  },
-  {
-    id: "ms-001",
-    slug: "ms-spray-tip-nano-emitter-pack",
-    name: "NanoSpray Emitter Tips — Pack of 100",
-    brand: "MSAccess",
-    sku: "MSA-NSE-100",
-    category: "Mass Spectrometry Accessories",
-    categorySlug: "mass-spectrometry",
-    shortDescription: "Fused-silica nano-ESI emitter tips for online LC-MS/MS; 10 µm tip ID for optimal spray stability.",
-    description: "MSAccess NanoSpray emitter tips are manufactured from optical-grade fused silica with laser-pulled 10 µm internal diameter tips for stable Taylor cone formation at nL/min flow rates. Lot-to-lot consistency ensures reproducible signal across extended sample batches.",
-    applications: ["Nano-LC-MS/MS proteomics", "Metabolomics", "Native MS", "Top-down proteomics"],
-    specifications: {
-      "Tip ID": "10 µm",
-      "OD": "360 µm",
-      "Material": "Fused silica",
-      "Coating": "Uncoated / PicoTip® compatible",
-      "Pack Size": "100 tips",
-      "Flow Rate": "Optimized for 50–500 nL/min",
-    },
-    imageUrl: "/images/products/msaccess/ms-spray-tip-nano-emitter-pack.webp",
-    featured: false,
-  },
-  {
-    id: "cr-001",
-    slug: "protease-inhibitor-cocktail-100x",
-    name: "ProteaseBlock Cocktail — 100×, 1 mL",
-    brand: "BioPrep",
-    sku: "BP-PBI-100X",
-    category: "Consumables & Reagents",
-    categorySlug: "consumables-reagents",
-    shortDescription: "Broad-spectrum protease inhibitor cocktail for mammalian cell and tissue extracts.",
-    description: "ProteaseBlock 100× is a ready-to-use, DMSO-soluble cocktail providing broad-spectrum inhibition of serine, cysteine, aspartyl, and metallo-proteases. Compatible with standard lysis buffers and does not interfere with common downstream assays including Western blot, ELISA, and mass spectrometry.",
-    applications: ["Protein extraction", "Cell lysis", "Tissue homogenization", "Immunoprecipitation"],
-    specifications: {
-      "Inhibitors Included": "AEBSF, aprotinin, bestatin, E-64, leupeptin, pepstatin A",
-      "Working Concentration": "1× (dilute 1:100)",
-      "Solvent": "DMSO",
-      "Storage": "−20°C, stable 24 months",
-      "Volume": "1 mL (makes 100 mL working solution)",
-    },
-    imageUrl: "/images/products/bioprep/protease-inhibitor-cocktail-100x.webp",
-    featured: false,
-  },
-
   // --- Incubators (Cleatech / ShelLab catalog, pages 33–34) ---
   {
     id: "inc-001",
@@ -365,7 +194,7 @@ const catalog: ProductSource[] = [
     },
     imageUrl: "/images/products/shel-lab/sco-co2-incubators-1.webp",
     images: [1, 2, 3, 4, 5].map((n) => `/images/products/shel-lab/sco-co2-incubators-${n}.webp`),
-    featured: false,
+    featured: true,
     models: [
       { type: "Water Jacket", capacity_cuft: 1.8, sku_115v: "SCO2W",  price_115v_usd: 4188,  sku_230v: "SCO2W-2",  price_230v_usd: 4608 },
       { type: "Water Jacket", capacity_cuft: 5,   sku_115v: "SCO5W",  price_115v_usd: 5890,  sku_230v: "SCO5W-2",  price_230v_usd: 6540 },
@@ -404,7 +233,7 @@ const catalog: ProductSource[] = [
     },
     imageUrl: "/images/products/shel-lab/smi-microbiological-incubators-1.webp",
     images: [1, 2, 3, 4].map((n) => `/images/products/shel-lab/smi-microbiological-incubators-${n}.webp`),
-    featured: false,
+    featured: true,
     models: [
       { type: "Benchtop Single", capacity_cuft: 2,     sku_115v: "SMI2",  price_115v_usd: 1805, sku_230v: "SMI2-2",  price_230v_usd: 1998 },
       { type: "Benchtop Single", capacity_cuft: 6,     sku_115v: "SMI6",  price_115v_usd: 2575, sku_230v: "SMI6-2",  price_230v_usd: 2832 },
@@ -440,7 +269,7 @@ const catalog: ProductSource[] = [
     },
     imageUrl: "/images/products/shel-lab/sri-refrigerated-incubators-1.webp",
     images: [1, 2, 3, 4].map((n) => `/images/products/shel-lab/sri-refrigerated-incubators-${n}.webp`),
-    featured: false,
+    featured: true,
     models: [
       { type: "Standard (0 °C to +45 °C)",     capacity_cuft: 2.4,  sku_115v: "SRI3",    price_115v_usd: 2325, sku_230v: "SRI3-2",    price_230v_usd: 2556 },
       { type: "Peltier (+15 °C to +40 °C)",    capacity_cuft: 3,    sku_115v: "SRI3P",   price_115v_usd: 2690, sku_230v: "SRI3P-2",   price_230v_usd: 2900 },
@@ -476,7 +305,7 @@ const catalog: ProductSource[] = [
       "Models Available": "3 models (115V & 230V)",
     },
     imageUrl: "/images/products/shaking_incubator_catalog.jpg",
-    featured: false,
+    featured: true,
     models: [
       { type: "Benchtop",    capacity_cuft: 2,   sku_115v: "SSI2", price_115v_usd: 2250, sku_230v: "SSI2-2", price_230v_usd: 2250 },
       { type: "Benchtop",    capacity_cuft: 3.3, sku_115v: "SSI3", price_115v_usd: 5648, sku_230v: "SSI3-2", price_230v_usd: 6214 },
@@ -486,6 +315,15 @@ const catalog: ProductSource[] = [
 ];
 
 export const products: Product[] = [...catalog.map(withPurchaseDefaults), ...lwScientificProducts, ...labnetProducts];
+
+/**
+ * The categories shown for browsing: those with at least one product. An
+ * empty category stays in `categories` and shows up here again by itself
+ * once a product is added to it.
+ */
+export const browsableCategories: Category[] = categories.filter((c) =>
+  products.some((p) => p.categorySlug === c.slug),
+);
 
 export interface Subcategory {
   slug: string;

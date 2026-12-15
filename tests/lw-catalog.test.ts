@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { getRelatedProducts, products, subcategories } from "@/lib/products";
+import { browsableCategories, categories, getRelatedProducts, products, subcategories } from "@/lib/products";
 import { lwScientificProducts, SHOW_LW_REFERENCE_PRICES } from "@/lib/products-lw-scientific";
 import { displayPrice, getPurchasable, isBuyable, referencePriceLabel } from "@/lib/purchasable";
 import { checkCart } from "@/lib/server/checkout";
@@ -87,6 +87,19 @@ describe("LW Scientific products are quote-only", () => {
     expect(referencePriceLabel(camera, true)).toBe("From $1,586.67 (reference price)");
     expect(referencePriceLabel(unpriced, true)).toBeNull();
     expect(referencePriceLabel(products.find((p) => p.sku === "SCO2W" || p.slug === "sco-co2-incubators")!, true)).toBeNull();
+  });
+});
+
+describe("browsable categories", () => {
+  it("lists only categories that have at least one product", () => {
+    expect(browsableCategories.map((c) => c.slug)).toEqual(["lab-equipment"]);
+    for (const c of browsableCategories) {
+      expect(products.some((p) => p.categorySlug === c.slug), c.slug).toBe(true);
+    }
+  });
+
+  it("keeps every category defined, so an empty one shows again once it has products", () => {
+    expect(categories).toHaveLength(6);
   });
 });
 

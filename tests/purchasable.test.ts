@@ -65,7 +65,7 @@ describe("listPurchasable", () => {
 
 describe("purchasablesFor", () => {
   const priced: Product = {
-    ...productBySlug("protein-extraction-kit-total"),
+    ...productBySlug("labnet-fastpette-pro"),
     purchaseMode: "buy",
     price: 24900,
     inStock: true,
@@ -76,8 +76,8 @@ describe("purchasablesFor", () => {
       {
         productId: priced.id,
         productSlug: priced.slug,
-        sku: "BP-TPEX-100",
-        name: "TotalExtract Protein Extraction Kit",
+        sku: "P2004",
+        name: "Labnet FastPette Pro Pipet Controller",
         price: 24900,
         currency: "usd",
         shippingClass: "parcel",
@@ -125,11 +125,11 @@ describe("price display", () => {
   });
 
   it("shows Quote only for an unpriced product", () => {
-    expect(displayPrice(productBySlug("protein-extraction-kit-total"))).toBe("Quote only");
+    expect(displayPrice(productBySlug("labnet-fastpette-pro"))).toBe("Quote only");
   });
 
   it("marks the catalog's buyable products", () => {
     expect(isBuyable(productBySlug("sco-co2-incubators"))).toBe(true);
-    expect(isBuyable(productBySlug("nexera-uhplc-system"))).toBe(false);
+    expect(isBuyable(productBySlug("labnet-fastpette-pro"))).toBe(false);
   });
 });

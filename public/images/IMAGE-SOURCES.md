@@ -2,7 +2,7 @@
 
 Where every file under `public/images/` came from. All files were downloaded on **2026-12-15** unless noted. Update this file whenever a photo is added or replaced.
 
-Totals: 202 files. 16 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 11 Labnet, 1 other.
+Totals: 194 files. 8 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 95 LW Scientific (retailer copy), 11 Labnet, 1 other.
 
 ## Licence notes
 
@@ -10,18 +10,10 @@ Totals: 202 files. 16 Unsplash, 13 Shel Lab, 66 LW Scientific (official site), 9
 - **Manufacturer product images** (LW Scientific, Shel Lab): copyright stays with the manufacturer. Use on a dealer's site is normally covered by a dealer agreement or media kit. **The owner should confirm this with each brand.**
 - **Retailer copies**: these are LW Scientific's photos, but the files were taken from another retailer's image server during the catalog import. Ask LW Scientific for originals.
 
-## Unsplash (stand-ins for placeholder products, categories and banners)
+## Unsplash (categories and banners)
 
 | File | Used for | Source page | Image URL | Owner | Licence | Original → saved |
 |---|---|---|---|---|---|---|
-| `/images/products/spintech/centrifuge-ultra-24k.webp` | UltraSpin 24K Refrigerated Centrifuge (placeholder product) | <https://unsplash.com/photos/centrifuge-with-tubes-inside-ready-to-be-spun-kqlzdRilVaY> | <https://images.unsplash.com/photo-1752842350533-083d99531cab> | Unsplash contributor (named on the source page) | Unsplash License | 3448×4592 → 1501×1999 |
-| `/images/products/septech/2d-gel-electrophoresis-system-pg2000.webp` | PG2000 2D Gel Electrophoresis System (placeholder product) | <https://unsplash.com/photos/woman-doing-research-while-holding-equipment-tV-RX0beDp8> | <https://images.unsplash.com/photo-1579154392128-bf8c7ebee541> | Unsplash contributor (named on the source page) | Unsplash License | 10800×7200 → 2000×1333 |
-| `/images/products/chrompure/nexera-uhplc-system.webp` | Nexera UHPLC System (placeholder product) | <https://unsplash.com/photos/desktop-monitor-beside-computer-tower-on-inside-room-NaqHdUS5mno> | <https://images.unsplash.com/photo-1576669801838-1b1c52121e6a> | Unsplash contributor (named on the source page) | Unsplash License | 9344×7200 → 2000×1541 |
-| `/images/products/proteotech/ultraproteome-analyzer-x500.webp` | UltraProteome Analyzer X500 (placeholder product) | <https://unsplash.com/photos/a-machine-that-has-a-lot-of-pipes-inside-of-it-LjViI6K6H8g> | <https://images.unsplash.com/photo-1678527973176-e53c88287c7e> | Unsplash contributor (named on the source page) | Unsplash License | 6000×4000 → 2000×1333 |
-| `/images/products/bioamp/thermal-cycler-quantplex96.webp` | QuantPlex 96 Real-Time PCR System (placeholder product) | <https://unsplash.com/photos/a-white-rectangular-device-with-a-screen-o_uKiuPSnlY> | <https://images.unsplash.com/photo-1663363912772-b2f34992c805> | Unsplash contributor (named on the source page) | Unsplash License | 5184×3456 → 2000×1333 |
-| `/images/products/msaccess/ms-spray-tip-nano-emitter-pack.webp` | NanoSpray Emitter Tips (placeholder product) | <https://unsplash.com/photos/laboratory-needles-dispensing-into-vials-2fyeLhUeYpg> | <https://images.unsplash.com/photo-1578496479531-32e296d5c6e1> | Unsplash contributor (named on the source page) | Unsplash License | 3317×4975 → 1333×1999 |
-| `/images/products/bioprep/protease-inhibitor-cocktail-100x.webp` | ProteaseBlock Cocktail (placeholder product) | <https://unsplash.com/photos/rows-of-lab-tubes-sit-in-a-tray-QHBtGNo580Y> | <https://images.unsplash.com/photo-1748263582756-082fe4adaa5b> | Unsplash contributor (named on the source page) | Unsplash License | 6000×4000 → 2000×1333 |
-| `/images/products/bioprep/protein-extraction-kit-total.webp` | TotalExtract Protein Extraction Kit (placeholder product) | <https://unsplash.com/photos/a-group-of-four-plastic-bottles-sitting-on-top-of-a-table-eXY9c73K-7M> | <https://images.unsplash.com/photo-1649236029141-7eefd43e2c50> | Unsplash contributor (named on the source page) | Unsplash License | 6240×4160 → 2000×1333 |
 | `/images/site/home-proteomics.webp` | Home page banner | <https://unsplash.com/photos/laboratory-workbench-with-microscope-and-equipment-_9xRHrMOjeg> | <https://images.unsplash.com/photo-1602052577122-f73b9710adba> | Unsplash contributor (named on the source page) | Unsplash License | 5845×3897 → 2000×1333 |
 | `/images/site/proteomics-consultation.webp` | Proteomics solutions page banner | <https://unsplash.com/photos/a-large-white-machine-with-a-monitor-6XVdhgyls-k> | <https://images.unsplash.com/photo-1663365520163-cf0ef0afb744> | Unsplash contributor (named on the source page) | Unsplash License | 5184×3456 → 2000×1333 |
 | `/images/categories/chromatography.webp` | Chromatography category | <https://unsplash.com/photos/a-group-of-white-machines-I3nzBcqaKW0> | <https://images.unsplash.com/photo-1657778752516-ec87cba3edc6> | Unsplash contributor (named on the source page) | Unsplash License | 5774×2598 → 2000×900 |

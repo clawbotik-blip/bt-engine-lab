@@ -7,7 +7,7 @@ import CategoryCard from "@/components/CategoryCard";
 import ProductCard from "@/components/ProductCard";
 import ValuePropGrid from "@/components/ValuePropGrid";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
-import { categories, getFeaturedProducts } from "@/lib/products";
+import { browsableCategories, getFeaturedProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "BT Engine Lab — Life Science & Proteomics Equipment Supplier",
@@ -56,9 +56,11 @@ export default function HomePage() {
             lede="From bench-level consumables to advanced LC-MS instrumentation — curated for life science and proteomics research."
             center
           />
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map((cat, i) => (
-              <CategoryCard key={cat.slug} category={cat} index={i} />
+          <div className="mt-12 flex flex-wrap justify-center gap-6">
+            {browsableCategories.map((cat, i) => (
+              <div key={cat.slug} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+                <CategoryCard category={cat} index={i} />
+              </div>
             ))}
           </div>
           <div className="mt-10 text-center">
