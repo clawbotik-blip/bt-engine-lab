@@ -4,7 +4,8 @@ Marketing and product catalog website for **BT Engine Lab LLC**, a life science 
 
 ## Tech Stack
 
-- **Next.js 14** (App Router) + TypeScript
+- **Next.js 16** (App Router) + TypeScript
+- **Stripe Checkout** (hosted) for online orders, **Prisma + Postgres** for order records, **Resend** for order emails
 - **Tailwind CSS** with custom brand tokens
 - **Framer Motion** for animations
 - **Zod** for form validation
@@ -59,6 +60,72 @@ See [`.env.example`](.env.example) for all supported variables.
 | `/resources/[slug]` | Article detail |
 | `/contact` | Contact form + info |
 | `/request-quote` | Dedicated quote request form |
+
+## Store
+
+Products with a price can be bought online through Stripe's hosted checkout. Products without a price stay quote-only, and every product page keeps its "Request a Quote" button.
+
+| Route | Description |
+|-------|-------------|
+| `/checkout/success`, `/checkout/cancel` | Where Stripe sends the buyer back |
+| `/api/checkout` | Creates the Stripe Checkout session |
+| `/api/webhooks/stripe` | Receives Stripe events and records orders |
+| `/admin/orders` | Order list (password protected) |
+| `/legal/terms-of-sale`, `/legal/shipping`, `/legal/returns` | Store policies (placeholder text) |
+
+### How it works
+
+- The cart lives in the browser and holds only SKUs and quantities. The server looks up every price in `lib/products.ts` when creating the checkout session, so a price sent by the browser is never used. Quote-only and unknown SKUs are rejected.
+- Stripe collects the address, calculates sales tax (Stripe Tax), and takes payment by card or US bank transfer (ACH).
+- **Freight is not charged at checkout.** Orders with freight items show a $0 "freight quoted separately" line. After the order, get a carrier quote and send the buyer a Stripe invoice for it (the customer is saved in Stripe for this). If the buyer declines the freight quote, refund the order in full before shipping.
+- Parcel items ship at one flat rate (`PARCEL_SHIPPING_CENTS`, default $15.00).
+- Tax-exempt buyers are sent to the quote form; checkout does not handle exemption certificates.
+- ACH payments take a few business days. The order is recorded as "awaiting bank payment" and becomes "paid" (with the confirmation email) when the money clears.
+
+### Setup
+
+1. **Stripe account** — in the Stripe dashboard, in **test mode**:
+   - Turn on **Stripe Tax** and add your tax registrations (the states where you collect sales tax) and origin address.
+   - Turn on **ACH Direct Debit** under Payment methods.
+   - Set your **Terms of Service URL** under Settings → Public details (checkout requires buyers to accept it). Point it at `/legal/terms-of-sale`.
+   - Create promotion codes under Products → Coupons if you want them.
+2. **Keys** — put the test secret key in `.env.local` as `STRIPE_SECRET_KEY`. Fill in the other variables from `.env.example`.
+3. **Database** — set `DATABASE_URL` to a Postgres database (Neon, Supabase, Vercel Postgres…), then:
+   ```bash
+   npm run db:push
+   ```
+4. **Products in Stripe** — create Stripe products and prices from the catalog:
+   ```bash
+   npm run stripe:sync -- --dry-run   # shows what would change
+   npm run stripe:sync                # creates them; writes lib/stripe-prices.json
+   ```
+   Commit `lib/stripe-prices.json`. Run the sync again whenever a price in `lib/products.ts` changes. If it has not been run, checkout still works using catalog prices directly.
+5. **Webhook, local** — with the [Stripe CLI](https://docs.stripe.com/stripe-cli):
+   ```bash
+   stripe listen --forward-to localhost:3000/api/webhooks/stripe
+   ```
+   Put the `whsec_…` value it prints in `.env.local` as `STRIPE_WEBHOOK_SECRET` and restart `npm run dev`.
+6. **Webhook, production** — in Stripe → Developers → Webhooks, add `https://<your-domain>/api/webhooks/stripe` with these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`. Copy its signing secret into the host's `STRIPE_WEBHOOK_SECRET`.
+7. **Emails** — verify your sending domain in Resend, then set `RESEND_API_KEY`, `ORDER_FROM_EMAIL` and `SALES_EMAIL`.
+8. **Admin** — set `ADMIN_USER` and `ADMIN_PASSWORD` to open `/admin/orders`. With either one empty the page answers 404.
+
+Test a purchase with card `4242 4242 4242 4242`, any future date and any CVC.
+
+### Going live
+
+Repeat steps 1, 2, 4 and 6 in Stripe's live mode with live keys (`npm run stripe:sync -- --live`). Before that: replace the placeholder policy text under `app/legal/`, and have your accountant confirm the product tax code in `lib/tax.ts`.
+
+### Product fields
+
+Each product in `lib/products.ts` can set `price` (in dollars; omit for quote-only), `purchaseMode` (`"buy"`, `"quote"` or `"both"`), `goodsType`, `shippingClass` (`"parcel"` or `"freight"`), `inStock` and `leadTimeDays`. Sensible defaults are filled in from the category when they are left out.
+
+### Checks
+
+```bash
+npm test        # unit tests
+npm run lint
+npm run build
+```
 
 ## Adding Products
 

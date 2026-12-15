@@ -98,7 +98,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-wide py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} BT Engine Lab LLC. All rights reserved.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/legal/terms-of-sale" className="hover:text-slate-300 transition-colors">Terms of Sale</Link>
+            <Link href="/legal/shipping"      className="hover:text-slate-300 transition-colors">Shipping</Link>
+            <Link href="/legal/returns"       className="hover:text-slate-300 transition-colors">Returns &amp; Refunds</Link>
             <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
             <Link href="/terms"          className="hover:text-slate-300 transition-colors">Terms of Service</Link>
             <Link href="/sitemap.xml"    className="hover:text-slate-300 transition-colors">Sitemap</Link>
