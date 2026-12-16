@@ -132,3 +132,35 @@ describe("subcategories", () => {
     expect(related.every((p) => p.subcategorySlug === "centrifuges" && p.id !== centrifuge.id)).toBe(true);
   });
 });
+
+describe("LW Scientific shipping class", () => {
+  const parcelTypes = [
+    "cell-counters",
+    "microscope-cameras",
+    "microscope-illumination",
+    "refractometers",
+    "shakers-and-rockers",
+    "slide-preparation",
+    "slide-warmers",
+    "tachometers",
+    "tube-rotators",
+    "vortex-mixers",
+  ];
+
+  it("ships small items by parcel and the larger instruments by freight", () => {
+    for (const p of lwScientificProducts) {
+      expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
+    }
+    const priced = lwScientificProducts.filter((p) => p.price !== undefined);
+    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(28);
+    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(62);
+  });
+
+  it("keeps centrifuges, microscopes, incubators and baths on freight", () => {
+    for (const type of ["centrifuges", "microscopes", "incubators", "water-baths", "dry-baths"]) {
+      for (const p of lwScientificProducts.filter((p) => p.subcategorySlug === type)) {
+        expect(p.shippingClass, p.slug).toBe("freight");
+      }
+    }
+  });
+});

@@ -1999,6 +1999,24 @@ const entries: LwEntry[] = [
   },
 ];
 
+/**
+ * Product types small and light enough to ship by parcel carrier (owner's
+ * decision, 2026-12-15). Everything else ships by freight, which is quoted and
+ * invoiced after the order. The catalog has no weights, so this goes by type.
+ */
+const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
+  "cell-counters",
+  "microscope-cameras",
+  "microscope-illumination",
+  "refractometers",
+  "shakers-and-rockers",
+  "slide-preparation",
+  "slide-warmers",
+  "tachometers",
+  "tube-rotators",
+  "vortex-mixers",
+]);
+
 export const lwScientificProducts: Product[] = entries.map((entry) => ({
   ...entry,
   id: entry.slug,
@@ -2010,7 +2028,7 @@ export const lwScientificProducts: Product[] = entries.map((entry) => ({
   // Priced products can be bought or quoted; the rest are quote-only.
   purchaseMode: entry.price !== undefined ? "both" : "quote",
   goodsType: "equipment",
-  shippingClass: "freight",
+  shippingClass: PARCEL_SUBCATEGORIES.has(entry.subcategorySlug) ? "parcel" : "freight",
   inStock: true,
   currency: "usd",
 }));
