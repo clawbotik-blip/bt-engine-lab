@@ -157,8 +157,8 @@ describe("cartShipping (the amount the cart drawer shows)", () => {
     expect(cartShipping([{ sku: camera, quantity: 4 }], FLAT)).toBe(2500);
   });
 
-  it("is $250 for each large incubator, with no flat rate on top", () => {
-    expect(cartShipping([{ sku: incubator, quantity: 2 }], FLAT)).toBe(50000);
+  it("is $350 for each large incubator, with no flat rate on top", () => {
+    expect(cartShipping([{ sku: incubator, quantity: 2 }], FLAT)).toBe(70000);
   });
 
   it("adds the flat rate once when incubators and ordinary items are mixed", () => {
@@ -170,7 +170,7 @@ describe("cartShipping (the amount the cart drawer shows)", () => {
         ],
         FLAT,
       ),
-    ).toBe(27500);
+    ).toBe(37500);
   });
 
   it("ignores lines that can no longer be bought", () => {

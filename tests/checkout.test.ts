@@ -180,14 +180,14 @@ describe("buildSessionParams", () => {
   });
 
   it("charges a large incubator its own shipping rate for each unit", () => {
-    expect(SCO2W.shippingCents).toBe(25000);
+    expect(SCO2W.shippingCents).toBe(35000);
     const two = buildSessionParams([{ item: SCO2W, quantity: 2 }], OPTS);
     expect(two.shipping_options).toEqual([
       {
         shipping_rate_data: {
           type: "fixed_amount",
           display_name: "Standard shipping",
-          fixed_amount: { amount: 50000, currency: "usd" },
+          fixed_amount: { amount: 70000, currency: "usd" },
           tax_behavior: "exclusive",
         },
       },
@@ -203,7 +203,7 @@ describe("buildSessionParams", () => {
       ],
       OPTS,
     );
-    expect(mixed.shipping_options?.[0].shipping_rate_data?.fixed_amount?.amount).toBe(25000 + 2500);
+    expect(mixed.shipping_options?.[0].shipping_rate_data?.fixed_amount?.amount).toBe(35000 + 2500);
   });
 
   it("charges nothing at checkout for shipping when the order has freight, whatever else is in it", () => {

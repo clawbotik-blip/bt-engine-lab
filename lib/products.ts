@@ -189,8 +189,8 @@ export const categories: Category[] = [
   },
 ];
 
-/** Shipping for each SCO, SMI or SRI incubator: $250.00 (owner's decision, 2026-12-16). */
-export const LARGE_INCUBATOR_SHIPPING_CENTS = 25000;
+/** Shipping for each SCO, SMI or SRI incubator: $350.00 (owner's decision, 2026-12-16). */
+export const LARGE_INCUBATOR_SHIPPING_CENTS = 35000;
 
 const catalog: ProductSource[] = [
   // --- Incubators (Cleatech / ShelLab catalog, pages 33–34) ---

@@ -28,10 +28,10 @@ describe("getPurchasable", () => {
     });
   });
 
-  it("gives every SCO, SMI and SRI incubator model a $250 shipping rate, and nothing else", () => {
+  it("gives every SCO, SMI and SRI incubator model a $350 shipping rate, and nothing else", () => {
     const large = new Set(["sco-co2-incubators", "smi-microbiological-incubators", "sri-refrigerated-incubators"]);
     for (const item of listPurchasable()) {
-      expect(item.shippingCents, item.sku).toBe(large.has(item.productSlug) ? 25000 : undefined);
+      expect(item.shippingCents, item.sku).toBe(large.has(item.productSlug) ? 35000 : undefined);
     }
     expect(listPurchasable().filter((item) => item.shippingCents !== undefined)).toHaveLength(46);
   });
