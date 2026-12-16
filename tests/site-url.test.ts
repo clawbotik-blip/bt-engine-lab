@@ -23,4 +23,8 @@ describe("resolveSiteUrl", () => {
       expect(() => new URL(resolveSiteUrl(value))).not.toThrow();
     }
   });
+
+  it("falls back to the live domain, not the retired one", () => {
+    expect(DEFAULT_SITE_URL).toBe("https://www.btenginelab.com");
+  });
 });
