@@ -16,6 +16,8 @@ import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/serv
 import { POST } from "@/app/api/checkout/route";
 
 const SCO2W = getPurchasable("BTE-CLT-INC-0002")!;
+/** The catalog has no freight items today; this keeps the freight checkout path tested. */
+const FREIGHT_ITEM: Purchasable = { ...SCO2W, shippingClass: "freight" };
 const QUOTE_ONLY = "BP-TPEX-100";
 const OPTS = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 2500 };
 
@@ -92,7 +94,7 @@ describe("checkCart", () => {
 });
 
 describe("buildSessionParams", () => {
-  const params = buildSessionParams([{ item: SCO2W, quantity: 2 }], OPTS);
+  const params = buildSessionParams([{ item: FREIGHT_ITEM, quantity: 2 }], OPTS);
 
   it("prices the line from the catalog when there is no synced Stripe price", () => {
     expect(params.line_items).toEqual([
@@ -113,7 +115,7 @@ describe("buildSessionParams", () => {
   });
 
   it("uses a synced Stripe price when its amount matches the catalog", () => {
-    const withPrice = buildSessionParams([{ item: SCO2W, quantity: 2 }], {
+    const withPrice = buildSessionParams([{ item: FREIGHT_ITEM, quantity: 2 }], {
       ...OPTS,
       priceMap: { [SCO2W.sku]: { priceId: "price_x", amount: 418800 } },
     });
@@ -181,7 +183,7 @@ describe("buildSessionParams", () => {
     const mixed = buildSessionParams(
       [
         { item: PARCEL_ITEM, quantity: 1 },
-        { item: SCO2W, quantity: 1 },
+        { item: FREIGHT_ITEM, quantity: 1 },
       ],
       OPTS,
     );

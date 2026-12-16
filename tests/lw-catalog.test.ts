@@ -139,9 +139,13 @@ describe("LW Scientific shipping class", () => {
     expect(lwScientificProducts.filter((p) => p.price !== undefined)).toHaveLength(90);
   });
 
-  it("leaves the large SCO, SMI and SRI incubator series on freight", () => {
+  it("ships the SCO, SMI and SRI incubator series by parcel too", () => {
     for (const slug of ["sco-co2-incubators", "smi-microbiological-incubators", "sri-refrigerated-incubators"]) {
-      expect(products.find((p) => p.slug === slug)!.shippingClass, slug).toBe("freight");
+      expect(products.find((p) => p.slug === slug)!.shippingClass, slug).toBe("parcel");
     }
+  });
+
+  it("leaves nothing in the catalog on freight", () => {
+    expect(products.filter((p) => p.shippingClass === "freight")).toEqual([]);
   });
 });

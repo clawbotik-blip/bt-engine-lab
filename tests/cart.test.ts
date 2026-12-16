@@ -124,8 +124,8 @@ describe("cart totals", () => {
     ).toBe(5);
   });
 
-  it("knows when a cart contains freight", () => {
-    expect(cartHasFreight([{ sku: "BTE-CLT-INC-0002", quantity: 1 }])).toBe(true);
+  it("finds no freight in a cart of parcel items", () => {
+    expect(cartHasFreight([{ sku: "BTE-CLT-INC-0002", quantity: 1 }])).toBe(false);
     expect(cartHasFreight([])).toBe(false);
   });
 });

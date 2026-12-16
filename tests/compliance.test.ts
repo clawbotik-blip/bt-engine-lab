@@ -144,7 +144,8 @@ describe("policy pages and links", () => {
 });
 
 describe("checkout", () => {
-  const item = getPurchasable("BTE-CLT-INC-0002")!;
+  // A freight item, so the freight notice appears too (the catalog has none today).
+  const item = { ...getPurchasable("BTE-CLT-INC-0002")!, shippingClass: "freight" as const };
   const opts = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 2500 };
 
   it("links the Terms of Sale and Returns policy beside the terms checkbox", () => {

@@ -189,6 +189,7 @@ const catalog: ProductSource[] = [
   {
     id: "inc-001",
     slug: "sco-co2-incubators",
+    shippingClass: "parcel",
     name: "SCO Series — CO₂ Incubators",
     brand: "Cleatech",
     sku: "BTE-CLT-INC-0001",
@@ -227,6 +228,7 @@ const catalog: ProductSource[] = [
   {
     id: "inc-002",
     slug: "smi-microbiological-incubators",
+    shippingClass: "parcel",
     name: "SMI Series — Microbiological Incubators",
     brand: "Cleatech",
     sku: "BTE-CLT-INC-0020",
@@ -264,6 +266,7 @@ const catalog: ProductSource[] = [
   {
     id: "inc-003",
     slug: "sri-refrigerated-incubators",
+    shippingClass: "parcel",
     name: "SRI Series — Refrigerated Incubators",
     brand: "ShelLab",
     sku: "BTE-SHL-INC-0001",

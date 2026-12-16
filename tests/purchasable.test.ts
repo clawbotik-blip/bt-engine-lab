@@ -17,14 +17,14 @@ function productBySlug(slug: string): Product {
 }
 
 describe("getPurchasable", () => {
-  it("prices an incubator model in cents with freight shipping", () => {
+  it("prices an incubator model in cents with parcel shipping", () => {
     expect(getPurchasable("BTE-CLT-INC-0002")).toMatchObject({
       productId: "inc-001",
       productSlug: "sco-co2-incubators",
       sku: "BTE-CLT-INC-0002",
       price: 418800,
       currency: "usd",
-      shippingClass: "freight",
+      shippingClass: "parcel",
     });
   });
 
