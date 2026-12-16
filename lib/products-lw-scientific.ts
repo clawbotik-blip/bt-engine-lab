@@ -2020,10 +2020,9 @@ const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
 
 /**
  * The benchtop centrifuge families (E8, Porta-Fuge, ZipCombo, Zip-IQ, MX12,
- * MXU) also ship by parcel. The large-volume MX5 and the Combo V24T stay on
- * freight.
+ * MXU, Combo V24T) also ship by parcel. The large-volume MX5 stays on freight.
  */
-const PARCEL_CENTRIFUGE_SLUG = /^lw-scientific-(e8|zcc|zip|mx12|mmc|mhc|mxu|muc)/;
+const PARCEL_CENTRIFUGE_SLUG = /^lw-scientific-(e8|zcc|zip|mx12|mmc|mhc|mxu|muc|combo-v24t)/;
 
 function shipsByParcel(entry: Pick<LwEntry, "slug" | "subcategorySlug">): boolean {
   if (entry.subcategorySlug === "centrifuges") return PARCEL_CENTRIFUGE_SLUG.test(entry.slug);
