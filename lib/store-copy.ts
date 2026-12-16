@@ -27,3 +27,9 @@ export const PRICES_IN_USD = "Prices in USD";
 
 /** For buyable items that ship by parcel: shipping is charged at checkout, not invoiced later. */
 export const PARCEL_NOTICE = "Ships by parcel carrier. Flat-rate shipping is added at checkout.";
+
+/** For buyable items that carry their own shipping charge per unit. */
+export function unitShippingNotice(cents: number): string {
+  const dollars = (cents / 100).toFixed(2);
+  return "Shipping is $" + dollars + " for each unit, added at checkout.";
+}

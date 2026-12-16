@@ -10,7 +10,7 @@ import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, formatCents, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
 import { productOffer } from "@/lib/structured-data";
-import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PARCEL_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
+import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PARCEL_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, unitShippingNotice } from "@/lib/store-copy";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -164,7 +164,15 @@ export default async function ProductDetailPage({ params }: Props) {
                 </Link>
               </div>
               <div className="mt-4 space-y-1 text-xs text-slate-500">
-                {buyable && <p>{product.shippingClass === "freight" ? FREIGHT_NOTICE : PARCEL_NOTICE}</p>}
+                {buyable && (
+                  <p>
+                    {product.shippingClass === "freight"
+                      ? FREIGHT_NOTICE
+                      : product.shippingCents !== undefined
+                        ? unitShippingNotice(product.shippingCents)
+                        : PARCEL_NOTICE}
+                  </p>
+                )}
                 {buyable && product.leadTimeDays !== undefined && <p>Typical lead time: {product.leadTimeDays} days.</p>}
                 {buyable && (
                   <p>

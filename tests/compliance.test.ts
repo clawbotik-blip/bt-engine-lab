@@ -65,6 +65,7 @@ describe("policies", () => {
     expect(text).toMatch(/invoice[^.]*Stripe|Stripe[^.]*invoice/i);
     expect(text).toMatch(/damage/i);
     expect(text).toMatch(/lead time/i);
+    expect(text).toMatch(/own shipping charge for each unit/i);
   });
 
   it("covers terms: California law, warranty, liability, research use and export", () => {

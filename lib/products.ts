@@ -36,6 +36,11 @@ export interface Product {
   purchaseMode: PurchaseMode;
   goodsType: GoodsType;
   shippingClass: ShippingClass;
+  /**
+   * Shipping charged for each unit, in cents. An item with its own rate does
+   * not use the order's flat parcel rate. Parcel items only.
+   */
+  shippingCents?: number;
   inStock: boolean;
   leadTimeDays?: number;
   currency: "usd";
@@ -184,12 +189,16 @@ export const categories: Category[] = [
   },
 ];
 
+/** Shipping for each SCO, SMI or SRI incubator: $150.00 (owner's decision, 2026-12-15). */
+export const LARGE_INCUBATOR_SHIPPING_CENTS = 15000;
+
 const catalog: ProductSource[] = [
   // --- Incubators (Cleatech / ShelLab catalog, pages 33–34) ---
   {
     id: "inc-001",
     slug: "sco-co2-incubators",
     shippingClass: "parcel",
+    shippingCents: LARGE_INCUBATOR_SHIPPING_CENTS,
     name: "SCO Series — CO₂ Incubators",
     brand: "Cleatech",
     sku: "BTE-CLT-INC-0001",
@@ -229,6 +238,7 @@ const catalog: ProductSource[] = [
     id: "inc-002",
     slug: "smi-microbiological-incubators",
     shippingClass: "parcel",
+    shippingCents: LARGE_INCUBATOR_SHIPPING_CENTS,
     name: "SMI Series — Microbiological Incubators",
     brand: "Cleatech",
     sku: "BTE-CLT-INC-0020",
@@ -267,6 +277,7 @@ const catalog: ProductSource[] = [
     id: "inc-003",
     slug: "sri-refrigerated-incubators",
     shippingClass: "parcel",
+    shippingCents: LARGE_INCUBATOR_SHIPPING_CENTS,
     name: "SRI Series — Refrigerated Incubators",
     brand: "ShelLab",
     sku: "BTE-SHL-INC-0001",

@@ -96,6 +96,7 @@ export const shippingPolicy: PolicySection[] = [
     heading: "Parcel shipments",
     paragraphs: [
       "Unless its product page says it ships by freight, an item ships by parcel carrier at the flat rate shown at checkout.",
+      "Some large items, such as floor-standing incubators, carry their own shipping charge for each unit instead of the flat rate. The product page states the amount, and it is added at checkout.",
     ],
   },
   {

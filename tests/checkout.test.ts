@@ -17,7 +17,7 @@ import { POST } from "@/app/api/checkout/route";
 
 const SCO2W = getPurchasable("BTE-CLT-INC-0002")!;
 /** The catalog has no freight items today; this keeps the freight checkout path tested. */
-const FREIGHT_ITEM: Purchasable = { ...SCO2W, shippingClass: "freight" };
+const FREIGHT_ITEM: Purchasable = { ...SCO2W, shippingClass: "freight", shippingCents: undefined };
 const QUOTE_ONLY = "BP-TPEX-100";
 const OPTS = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 2500 };
 
@@ -177,6 +177,44 @@ describe("buildSessionParams", () => {
     ]);
     expect(parcel.custom_text?.submit).toBeUndefined();
     expect(parcel.metadata).toMatchObject({ hasFreight: "false" });
+  });
+
+  it("charges a large incubator its own shipping rate for each unit", () => {
+    expect(SCO2W.shippingCents).toBe(15000);
+    const two = buildSessionParams([{ item: SCO2W, quantity: 2 }], OPTS);
+    expect(two.shipping_options).toEqual([
+      {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          display_name: "Standard shipping",
+          fixed_amount: { amount: 30000, currency: "usd" },
+          tax_behavior: "exclusive",
+        },
+      },
+    ]);
+    expect(two.custom_text?.submit).toBeUndefined();
+  });
+
+  it("adds the flat parcel rate once when the order also has ordinary parcel items", () => {
+    const mixed = buildSessionParams(
+      [
+        { item: SCO2W, quantity: 1 },
+        { item: PARCEL_ITEM, quantity: 3 },
+      ],
+      OPTS,
+    );
+    expect(mixed.shipping_options?.[0].shipping_rate_data?.fixed_amount?.amount).toBe(15000 + 2500);
+  });
+
+  it("charges nothing at checkout for shipping when the order has freight, whatever else is in it", () => {
+    const withFreight = buildSessionParams(
+      [
+        { item: FREIGHT_ITEM, quantity: 1 },
+        { item: SCO2W, quantity: 1 },
+      ],
+      OPTS,
+    );
+    expect(withFreight.shipping_options?.[0].shipping_rate_data?.fixed_amount?.amount).toBe(0);
   });
 
   it("treats a mixed cart as freight", () => {

@@ -17,3 +17,10 @@ describe("flat parcel shipping rate", () => {
     for (const bad of ["25.00", "-5", "$25", "abc"]) expect(parcelShippingCents(bad), bad).toBe(2500);
   });
 });
+
+describe("unitShippingNotice", () => {
+  it("states the per-unit shipping charge in dollars", async () => {
+    const { unitShippingNotice } = await import("@/lib/store-copy");
+    expect(unitShippingNotice(15000)).toBe("Shipping is $150.00 for each unit, added at checkout.");
+  });
+});

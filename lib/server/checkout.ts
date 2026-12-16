@@ -86,6 +86,17 @@ function shippingOption(displayName: string, amount: number): Stripe.Checkout.Se
   };
 }
 
+/**
+ * Shipping charged at checkout for an order with no freight: each item that
+ * has its own rate pays it per unit, and the flat parcel rate is added once if
+ * the order also holds items without one.
+ */
+export function parcelShippingTotal(lines: CheckoutLine[], flatRateCents: number): number {
+  const ownRates = lines.reduce((sum, { item, quantity }) => sum + (item.shippingCents ?? 0) * quantity, 0);
+  const needsFlatRate = lines.some(({ item }) => item.shippingCents === undefined);
+  return ownRates + (needsFlatRate ? flatRateCents : 0);
+}
+
 export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions): Stripe.Checkout.SessionCreateParams {
   const hasFreight = lines.some((l) => l.item.shippingClass === "freight");
 
@@ -120,7 +131,7 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     shipping_options: [
       hasFreight
         ? shippingOption(FREIGHT_SHIPPING_OPTION_NAME, 0)
-        : shippingOption("Standard shipping", opts.parcelShippingCents),
+        : shippingOption("Standard shipping", parcelShippingTotal(lines, opts.parcelShippingCents)),
     ],
     billing_address_collection: "required",
     phone_number_collection: { enabled: true },
