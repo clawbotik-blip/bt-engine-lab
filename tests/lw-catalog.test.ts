@@ -136,6 +136,7 @@ describe("subcategories", () => {
 describe("LW Scientific shipping class", () => {
   const parcelTypes = [
     "cell-counters",
+    "centrifuges",
     "dry-baths",
     "microscope-cameras",
     "microscope-illumination",
@@ -147,35 +148,20 @@ describe("LW Scientific shipping class", () => {
     "tube-rotators",
     "vortex-mixers",
   ];
-  const centrifuges = lwScientificProducts.filter((p) => p.subcategorySlug === "centrifuges");
-  const shipsBy = (slug: string) => lwScientificProducts.find((p) => p.slug === `lw-scientific-${slug}`)!.shippingClass;
 
-  it("ships small product types by parcel and the larger instruments by freight", () => {
-    for (const p of lwScientificProducts.filter((p) => p.subcategorySlug !== "centrifuges")) {
+  it("ships these product types by parcel and everything else by freight", () => {
+    for (const p of lwScientificProducts) {
       expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
     }
     const priced = lwScientificProducts.filter((p) => p.price !== undefined);
-    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(51);
-    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(39);
+    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(55);
+    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(35);
   });
 
-  it("ships the E8, Zip, MX12, MXU and Combo V24T centrifuges by parcel", () => {
-    for (const slug of [
-      "e8", "e8-portafuge", "e8c-u8af-1503", "e8c-u8at-crt3", "zipcombo", "zcc-06ad-02t3", "zip-iq-tt",
-      "mx12", "mmc-12md-02t1", "mmc-24md-02t1", "mhc-2412-77t1", "mhc-24hd-75t1",
-      "mxutouch", "muc-08at-15t3", "muc-06st-15t3", "muc-06ht-15t3",
-      "combo-v24t",
-    ]) {
-      expect(shipsBy(slug), slug).toBe("parcel");
-    }
-    expect(centrifuges.filter((p) => p.shippingClass === "parcel")).toHaveLength(27);
-  });
-
-  it("keeps the MX5 centrifuges on freight", () => {
-    for (const slug of ["mx5", "m5c-08su-15t1", "m5c-24au-15t1", "m5c-bksu-15t1", "m5c-bksu-50t1"]) {
-      expect(shipsBy(slug), slug).toBe("freight");
-    }
-    expect(centrifuges.filter((p) => p.shippingClass === "freight")).toHaveLength(5);
+  it("ships every centrifuge by parcel, including the MX5", () => {
+    const centrifuges = lwScientificProducts.filter((p) => p.subcategorySlug === "centrifuges");
+    expect(centrifuges).toHaveLength(32);
+    for (const p of centrifuges) expect(p.shippingClass, p.slug).toBe("parcel");
   });
 
   it("keeps microscopes, incubators and water baths on freight", () => {

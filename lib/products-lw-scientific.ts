@@ -2000,12 +2000,13 @@ const entries: LwEntry[] = [
 ];
 
 /**
- * Product types small and light enough to ship by parcel carrier (owner's
+ * Product types that ship by parcel carrier, all centrifuges included (owner's
  * decision, 2026-12-15). Everything else ships by freight, which is quoted and
  * invoiced after the order. The catalog has no weights, so this goes by type.
  */
 const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "cell-counters",
+  "centrifuges",
   "dry-baths",
   "microscope-cameras",
   "microscope-illumination",
@@ -2018,17 +2019,6 @@ const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "vortex-mixers",
 ]);
 
-/**
- * The benchtop centrifuge families (E8, Porta-Fuge, ZipCombo, Zip-IQ, MX12,
- * MXU, Combo V24T) also ship by parcel. The large-volume MX5 stays on freight.
- */
-const PARCEL_CENTRIFUGE_SLUG = /^lw-scientific-(e8|zcc|zip|mx12|mmc|mhc|mxu|muc|combo-v24t)/;
-
-function shipsByParcel(entry: Pick<LwEntry, "slug" | "subcategorySlug">): boolean {
-  if (entry.subcategorySlug === "centrifuges") return PARCEL_CENTRIFUGE_SLUG.test(entry.slug);
-  return PARCEL_SUBCATEGORIES.has(entry.subcategorySlug);
-}
-
 export const lwScientificProducts: Product[] = entries.map((entry) => ({
   ...entry,
   id: entry.slug,
@@ -2040,7 +2030,7 @@ export const lwScientificProducts: Product[] = entries.map((entry) => ({
   // Priced products can be bought or quoted; the rest are quote-only.
   purchaseMode: entry.price !== undefined ? "both" : "quote",
   goodsType: "equipment",
-  shippingClass: shipsByParcel(entry) ? "parcel" : "freight",
+  shippingClass: PARCEL_SUBCATEGORIES.has(entry.subcategorySlug) ? "parcel" : "freight",
   inStock: true,
   currency: "usd",
 }));
