@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
+import { parcelShippingCents } from "@/lib/server/parcel-rate";
+import { SITE_URL } from "@/lib/site-url";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -14,26 +16,22 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "BT Engine Lab — Life Science & Proteomics Equipment Supplier",
-    template: "%s | BT Engine Lab — Life Science & Proteomics Equipment",
+    default: "BT Engine Lab — Laboratory Equipment Supplier",
+    template: "%s | BT Engine Lab — Laboratory Equipment",
   },
   description:
-    "BT Engine Lab LLC supplies precision lab equipment, proteomics instruments, chromatography systems, and consumables for life science and biotech research. Based in Woodland Hills, CA.",
+    "BT Engine Lab LLC supplies microscopes, centrifuges, incubators, pipettors, and bench instruments for research, clinical, and teaching labs. Based in Woodland Hills, CA.",
   keywords: [
     "lab equipment supplier",
-    "proteomics instruments",
-    "life science supplies",
-    "chromatography systems",
-    "mass spectrometry accessories",
-    "Woodland Hills biotech",
-    "sample prep kits",
-    "HPLC systems",
+    "laboratory microscopes",
+    "laboratory centrifuges",
+    "laboratory incubators",
+    "pipettors",
+    "Woodland Hills lab equipment",
   ],
   authors: [{ name: "BT Engine Lab LLC" }],
   creator: "BT Engine Lab LLC",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://btenginelabllc.com"
-  ),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -50,7 +48,7 @@ const localBusinessJsonLd = {
   "@type": "LocalBusiness",
   name: "BT Engine Lab LLC",
   description:
-    "Life science and proteomics equipment supplier — lab instruments, consumables, and reagents for research institutions.",
+    "Laboratory equipment supplier — microscopes, centrifuges, incubators, pipettors, and bench instruments for research, clinical, and teaching labs.",
   url: "https://btenginelabllc.com",
   telephone: "+13477773990",
   address: {
@@ -91,7 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <CartProvider>
+        <CartProvider parcelShippingCents={parcelShippingCents(process.env.PARCEL_SHIPPING_CENTS)}>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

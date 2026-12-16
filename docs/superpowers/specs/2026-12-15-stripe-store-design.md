@@ -31,7 +31,7 @@ pay by ACH and need tax IDs on receipts.
 
 - A price sent by the browser is never trusted. The server re-prices every cart.
 - A quote-only item can never be bought, in the UI or by calling the API directly.
-- No invented prices. Products without a real price stay quote-only.
+- No invented prices: prices approved by owner from MSRP / distributor research, see `docs/price-proposal.csv`. Products without an approved price stay quote-only.
 - No secret key in any client bundle.
 - No custom card form; card data never touches this site.
 
@@ -163,7 +163,7 @@ nothing. Then create a Checkout Session:
 - `shipping_address_collection: { allowed_countries: ["US"] }`
 - `shipping_options`: if the cart has any freight item → one option, $0,
   display name "Freight — quoted and billed separately". Otherwise → one flat
-  parcel rate from env `PARCEL_SHIPPING_CENTS` (default 1500; placeholder until the
+  parcel rate from env `PARCEL_SHIPPING_CENTS` (default 4500; placeholder until the
   owner gives a real rate — flagged for the owner).
 - `billing_address_collection: "required"`, `phone_number_collection: { enabled: true }`
 - `tax_id_collection: { enabled: true }`, `allow_promotion_codes: true`

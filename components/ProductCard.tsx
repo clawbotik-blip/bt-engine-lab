@@ -59,6 +59,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
 
         <p className={`mt-3 text-sm font-semibold ${buyable ? "text-brand-navy" : "text-slate-400"}`}>
           {displayPrice(product)}
+          {buyable && <span className="font-normal text-slate-500"> USD</span>}
           {referencePrice && <span className="block text-xs font-normal text-slate-500">{referencePrice}</span>}
         </p>
 

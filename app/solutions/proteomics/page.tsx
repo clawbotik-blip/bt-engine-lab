@@ -74,7 +74,7 @@ export default function ProteomicsPage() {
           <SectionHeader
             eyebrow="Workflow"
             title="Sample to Discovery"
-            lede="BT Engine Lab carries curated instruments and consumables at every stage of the proteomics pipeline."
+            lede="BT Engine Lab can source instruments and consumables for each stage of the proteomics pipeline on request. Ask us for a quote."
             center
           />
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-0">
