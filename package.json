@@ -10,7 +10,9 @@
     "test": "vitest run",
     "postinstall": "prisma generate",
     "db:push": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js db push",
-    "stripe:sync": "tsx scripts/sync-stripe-products.ts"
+    "stripe:sync": "tsx scripts/sync-stripe-products.ts",
+    "skus:generate": "tsx scripts/generate-skus.ts",
+    "prices:check-age": "tsx scripts/check-price-age.ts"
   },
   "dependencies": {
     "@21st-sdk/agent": "latest",

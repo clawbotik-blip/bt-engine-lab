@@ -3,25 +3,16 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroMolecular from "@/components/HeroMolecular";
 import SectionHeader from "@/components/SectionHeader";
-import CategoryCard from "@/components/CategoryCard";
+import CatalogShowcase from "@/components/CatalogShowcase";
 import ProductCard from "@/components/ProductCard";
 import ValuePropGrid from "@/components/ValuePropGrid";
-import TestimonialCarousel from "@/components/TestimonialCarousel";
-import { categories, getFeaturedProducts } from "@/lib/products";
+import { getFeaturedProducts, products, subcategories } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "BT Engine Lab — Life Science & Proteomics Equipment Supplier",
+  title: "BT Engine Lab — Laboratory Equipment Supplier",
   description:
-    "Precision lab equipment, proteomics instruments, chromatography systems, and consumables for life science and biotech research. Based in Woodland Hills, CA. Request a quote today.",
+    "Microscopes, centrifuges, incubators, pipettors, and bench equipment for research, clinical, and teaching labs. Based in Woodland Hills, CA. Request a quote today.",
 };
-
-const trustLogos = [
-  "University Research Lab",
-  "Biotech R&D",
-  "Pharma Core Facility",
-  "Clinical Research Institute",
-  "Proteomics Core",
-];
 
 export default function HomePage() {
   const featured = getFeaturedProducts();
@@ -31,36 +22,16 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroMolecular />
 
-      {/* 2. Trust strip */}
-      <section className="bg-brand-light border-b border-slate-100 py-8" aria-label="Trusted by">
-        <div className="container-wide">
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6">
-            Trusted by researchers at leading institutions
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {trustLogos.map((name) => (
-              <div key={name} className="px-4 py-2 rounded-lg bg-white border border-slate-100 shadow-card">
-                <span className="text-sm font-medium text-slate-400">{name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 3. Product categories */}
       <section className="section-padding" aria-labelledby="categories-heading">
         <div className="container-wide">
           <SectionHeader
             eyebrow="Our Catalog"
-            title="Equipment for Every Workflow"
-            lede="From bench-level consumables to advanced LC-MS instrumentation — curated for life science and proteomics research."
+            title="Equipment for Every Bench"
+            lede={`${products.length} instruments across ${subcategories.length} product types, from compact microcentrifuges to floor-standing incubators.`}
             center
           />
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {categories.map((cat, i) => (
-              <CategoryCard key={cat.slug} category={cat} index={i} />
-            ))}
-          </div>
+          <CatalogShowcase />
           <div className="mt-10 text-center">
             <Link href="/products" className="btn-outline">
               View All Products
@@ -72,46 +43,42 @@ export default function HomePage() {
       {/* 4. Value props */}
       <ValuePropGrid />
 
-      {/* 5. Proteomics Spotlight */}
-      <section className="section-padding" aria-labelledby="proteomics-heading">
+      {/* 5. Catalog spotlight: the largest product types, read from the catalog */}
+      <section className="section-padding" aria-labelledby="catalog-spotlight-heading">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <SectionHeader
-                eyebrow="Core Specialty"
-                title="Built for Proteomics"
-                lede="From sample preparation to high-resolution LC-MS/MS detection, we carry instruments and consumables optimized for every stage of the proteomics pipeline."
+                eyebrow="In the Catalog"
+                title="Built for the Bench"
+                lede="Everyday instruments for sample prep, microscopy, and cell culture, from LW Scientific, Labnet, and Shel Lab."
               />
               <ul className="mt-8 space-y-4">
-                {[
-                  "Sample extraction & digestion kits",
-                  "Nano-LC and UHPLC front-ends",
-                  "2D gel electrophoresis systems",
-                  "Western blot imaging",
-                  "MS spray tips, sample plates & calibrants",
-                  "Protein quantification platforms",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-slate-600">
+                {subcategories.slice(0, 6).map((type) => (
+                  <li key={type.slug} className="flex items-start gap-3 text-sm text-slate-600">
                     <span className="flex-shrink-0 w-5 h-5 rounded-full bg-cyan-500/15 text-cyan-600 flex items-center justify-center mt-0.5">
                       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <polyline points="2 6 5 9 10 3"/>
                       </svg>
                     </span>
-                    {item}
+                    <Link href={`/products?sub=${type.slug}`} className="hover:text-cyan-600 transition-colors">
+                      {type.name}
+                      <span className="text-slate-400"> · {type.count} {type.count === 1 ? "model" : "models"}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
               <div className="mt-10">
-                <Link href="/solutions/proteomics" className="btn-primary">
-                  Explore Proteomics Solutions
+                <Link href="/products" className="btn-primary">
+                  Browse the Catalog
                 </Link>
               </div>
             </div>
 
             <div className="relative rounded-2xl overflow-hidden shadow-card-hover">
               <Image
-                src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?w=900&q=80"
-                alt="Proteomics LC-MS instrumentation setup in a research laboratory"
+                src="/images/site/home-proteomics.webp"
+                alt="Laboratory workbench with a microscope and bench equipment"
                 width={800}
                 height={560}
                 className="w-full h-auto object-cover"
@@ -119,8 +86,8 @@ export default function HomePage() {
               />
               {/* Overlay badge */}
               <div className="absolute bottom-4 left-4 right-4 bg-navy-900/80 backdrop-blur-sm rounded-xl px-4 py-3 text-white text-sm">
-                <span className="font-semibold text-cyan-400">LC-MS/MS · 2D Gel · Western Blot · Sample Prep</span>
-                <p className="text-slate-300 text-xs mt-0.5">End-to-end proteomics workflow support</p>
+                <span className="font-semibold text-cyan-400">Microscopes · Centrifuges · Incubators · Pipettors</span>
+                <p className="text-slate-300 text-xs mt-0.5">Bench equipment for research, clinical, and teaching labs</p>
               </div>
             </div>
           </div>
@@ -133,7 +100,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
             <SectionHeader
               eyebrow="Featured Products"
-              title="Instruments & Supplies"
+              title="Laboratory Incubators"
             />
             <Link href="/products" className="btn-outline text-sm">
               Browse all →
@@ -147,10 +114,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Testimonials */}
-      <TestimonialCarousel />
-
-      {/* 8. CTA band */}
+      {/* 7. CTA band */}
       <section className="section-padding" aria-labelledby="cta-heading">
         <div className="container-wide">
           <div className="relative rounded-2xl bg-gradient-navy overflow-hidden px-8 py-16 text-center">

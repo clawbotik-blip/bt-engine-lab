@@ -5,7 +5,7 @@ import QuoteFormWrapper from "./QuoteFormWrapper";
 export const metadata: Metadata = {
   title: "Request a Quote — Lab Equipment & Supplies",
   description:
-    "Request a quote for lab equipment, proteomics instruments, chromatography systems, and consumables from BT Engine Lab. We respond within one business day.",
+    "Request a quote for microscopes, centrifuges, incubators, pipettors, and other lab equipment from BT Engine Lab. We respond within one business day.",
 };
 
 export default function RequestQuotePage() {

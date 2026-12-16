@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getProductBySlug, variantsFromModels, type Product } from "@/lib/products";
+import { getProductBySlug, products, variantsFromModels, type Product } from "@/lib/products";
+import { SKU_FORMAT } from "@/lib/sku";
 import {
   displayPrice,
   formatCents,
@@ -16,24 +17,32 @@ function productBySlug(slug: string): Product {
 }
 
 describe("getPurchasable", () => {
-  it("prices an incubator model in cents with freight shipping", () => {
-    expect(getPurchasable("SCO2W")).toMatchObject({
+  it("prices an incubator model in cents with parcel shipping", () => {
+    expect(getPurchasable("BTE-CLT-INC-0002")).toMatchObject({
       productId: "inc-001",
       productSlug: "sco-co2-incubators",
-      sku: "SCO2W",
+      sku: "BTE-CLT-INC-0002",
       price: 418800,
       currency: "usd",
-      shippingClass: "freight",
+      shippingClass: "parcel",
     });
   });
 
+  it("gives every SCO, SMI and SRI incubator model a $350 shipping rate, and nothing else", () => {
+    const large = new Set(["sco-co2-incubators", "smi-microbiological-incubators", "sri-refrigerated-incubators"]);
+    for (const item of listPurchasable()) {
+      expect(item.shippingCents, item.sku).toBe(large.has(item.productSlug) ? 35000 : undefined);
+    }
+    expect(listPurchasable().filter((item) => item.shippingCents !== undefined)).toHaveLength(46);
+  });
+
   it("prices the 230V variant separately", () => {
-    expect(getPurchasable("SCO2W-2")?.price).toBe(460800);
-    expect(getPurchasable("SCO58-2")?.price).toBe(1797600);
+    expect(getPurchasable("BTE-CLT-INC-0003")?.price).toBe(460800);
+    expect(getPurchasable("BTE-CLT-INC-0019")?.price).toBe(1797600);
   });
 
   it("names a variant by series, model, type, capacity and voltage", () => {
-    expect(getPurchasable("SCO2W")?.name).toBe(
+    expect(getPurchasable("BTE-CLT-INC-0002")?.name).toBe(
       "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
     );
   });
@@ -50,7 +59,10 @@ describe("getPurchasable", () => {
 
 describe("listPurchasable", () => {
   it("lists every incubator model in both voltages", () => {
-    expect(listPurchasable()).toHaveLength(52);
+    // 23 models in the SCO, SMI and SRI series, each in 115V and 230V.
+    const incubatorSlugs = new Set(products.filter((p) => p.models).map((p) => p.slug));
+    expect(listPurchasable().filter((p) => incubatorSlugs.has(p.productSlug))).toHaveLength(46);
+    expect(getPurchasable("SSI2")).toBeUndefined();
   });
 
   it("has only positive integer cent prices", () => {
@@ -65,7 +77,7 @@ describe("listPurchasable", () => {
 
 describe("purchasablesFor", () => {
   const priced: Product = {
-    ...productBySlug("protein-extraction-kit-total"),
+    ...productBySlug("lw-scientific-zipcombo"),
     purchaseMode: "buy",
     price: 24900,
     inStock: true,
@@ -76,8 +88,9 @@ describe("purchasablesFor", () => {
       {
         productId: priced.id,
         productSlug: priced.slug,
-        sku: "BP-TPEX-100",
-        name: "TotalExtract Protein Extraction Kit",
+        sku: priced.sku,
+        mpn: undefined,
+        name: "LW Scientific ZipCombo",
         price: 24900,
         currency: "usd",
         shippingClass: "parcel",
@@ -125,11 +138,32 @@ describe("price display", () => {
   });
 
   it("shows Quote only for an unpriced product", () => {
-    expect(displayPrice(productBySlug("protein-extraction-kit-total"))).toBe("Quote only");
+    expect(displayPrice(productBySlug("lw-scientific-zipcombo"))).toBe("Quote only");
   });
 
   it("marks the catalog's buyable products", () => {
     expect(isBuyable(productBySlug("sco-co2-incubators"))).toBe(true);
-    expect(isBuyable(productBySlug("nexera-uhplc-system"))).toBe(false);
+    expect(isBuyable(productBySlug("lw-scientific-zipcombo"))).toBe(false);
+    expect(isBuyable(productBySlug("labnet-fastpette-pro"))).toBe(true);
+  });
+});
+
+describe("every buyable item", () => {
+  it("has a BT Engine Lab SKU and a whole-cent price above zero", () => {
+    for (const item of listPurchasable()) {
+      expect(item.sku, item.name).toMatch(SKU_FORMAT);
+      expect(Number.isInteger(item.price) && item.price > 0, item.sku).toBe(true);
+    }
+  });
+
+  it("belongs to a product that is not quote-only", () => {
+    const bySlug = new Map(products.map((p) => [p.slug, p]));
+    for (const item of listPurchasable()) {
+      expect(bySlug.get(item.productSlug)?.purchaseMode, item.sku).not.toBe("quote");
+    }
+    for (const p of products.filter((p) => p.purchaseMode === "quote")) {
+      expect(isBuyable(p), p.slug).toBe(false);
+      for (const v of p.quoteVariants ?? []) expect(getPurchasable(v.sku), v.sku).toBeUndefined();
+    }
   });
 });

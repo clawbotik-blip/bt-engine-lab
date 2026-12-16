@@ -1,4 +1,4 @@
-import { products, type Product, type ShippingClass } from "@/lib/products";
+import { products, type Product, type QuoteVariant, type ShippingClass } from "@/lib/products";
 import { SHOW_LW_REFERENCE_PRICES } from "@/lib/products-lw-scientific";
 
 /**
@@ -10,11 +10,15 @@ export interface Purchasable {
   productId: string;
   productSlug: string;
   sku: string;
+  /** Manufacturer part number, when known. For display only. */
+  mpn?: string;
   name: string;
   /** Price in cents. */
   price: number;
   currency: "usd";
   shippingClass: ShippingClass;
+  /** Shipping charged for each unit, in cents, when the item has its own rate. */
+  shippingCents?: number;
 }
 
 function isValidPrice(price: number | undefined): price is number {
@@ -30,16 +34,17 @@ export function purchasablesFor(product: Product): Purchasable[] {
     productSlug: product.slug,
     currency: product.currency,
     shippingClass: product.shippingClass,
+    ...(product.shippingCents !== undefined ? { shippingCents: product.shippingCents } : {}),
   };
 
   if (product.variants && product.variants.length > 0) {
     return product.variants
       .filter((v) => isValidPrice(v.price))
-      .map((v) => ({ ...base, sku: v.sku, name: `${product.name} — ${v.label}`, price: v.price }));
+      .map((v) => ({ ...base, sku: v.sku, mpn: v.mpn, name: `${product.name} — ${v.label}`, price: v.price }));
   }
 
   if (isValidPrice(product.price)) {
-    return [{ ...base, sku: product.sku, name: product.name, price: product.price }];
+    return [{ ...base, sku: product.sku, mpn: product.mpn, name: product.name, price: product.price }];
   }
 
   return [];
@@ -89,4 +94,13 @@ export function referencePriceLabel(product: Product, show: boolean = SHOW_LW_RE
   const dollars = product.referencePriceUsd;
   if (typeof dollars !== "number" || !Number.isFinite(dollars) || dollars <= 0) return null;
   return `From ${usd.format(dollars)} (reference price)`;
+}
+
+/**
+ * A quote-only model's list price as text, or null while reference prices are
+ * hidden. Same switch as `referencePriceLabel`; never read by the cart.
+ */
+export function listPriceLabel(variant: QuoteVariant, show: boolean = SHOW_LW_REFERENCE_PRICES): string | null {
+  if (!show || !Number.isFinite(variant.listPriceUsd) || variant.listPriceUsd <= 0) return null;
+  return usd.format(variant.listPriceUsd);
 }
