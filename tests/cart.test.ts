@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   cartCount,
   cartHasFreight,
+  cartShipping,
   cartReducer,
   cartSubtotal,
   parseStoredCart,
@@ -140,5 +141,51 @@ describe("carts saved before the SKU change", () => {
   it("lose any line that still names an old SKU", () => {
     const saved = JSON.stringify([{ sku: "SCO2W", quantity: 2 }, { sku: "BTE-CLT-INC-0002", quantity: 1 }]);
     expect(parseStoredCart(saved)).toEqual([{ sku: "BTE-CLT-INC-0002", quantity: 1 }]);
+  });
+});
+
+describe("cartShipping (the amount the cart drawer shows)", () => {
+  const FLAT = 2500;
+  const incubator = "BTE-CLT-INC-0002";
+  const camera = "BTE-LWS-CAM-0001";
+
+  it("is nothing for an empty cart", () => {
+    expect(cartShipping([], FLAT)).toBe(0);
+  });
+
+  it("is the flat rate once for ordinary parcel items, whatever the quantity", () => {
+    expect(cartShipping([{ sku: camera, quantity: 4 }], FLAT)).toBe(2500);
+  });
+
+  it("is $150 for each large incubator, with no flat rate on top", () => {
+    expect(cartShipping([{ sku: incubator, quantity: 2 }], FLAT)).toBe(30000);
+  });
+
+  it("adds the flat rate once when incubators and ordinary items are mixed", () => {
+    expect(
+      cartShipping(
+        [
+          { sku: incubator, quantity: 1 },
+          { sku: camera, quantity: 2 },
+        ],
+        FLAT,
+      ),
+    ).toBe(17500);
+  });
+
+  it("ignores lines that can no longer be bought", () => {
+    expect(cartShipping([{ sku: "GONE-1", quantity: 3 }], FLAT)).toBe(0);
+  });
+
+  it("matches what checkout charges for the same cart", async () => {
+    const { buildSessionParams, checkCart } = await import("@/lib/server/checkout");
+    const cart = [
+      { sku: incubator, quantity: 3 },
+      { sku: camera, quantity: 1 },
+    ];
+    const checked = checkCart(cart);
+    if (!checked.ok) throw new Error("cart should be valid");
+    const params = buildSessionParams(checked.lines, { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: FLAT });
+    expect(params.shipping_options?.[0].shipping_rate_data?.fixed_amount?.amount).toBe(cartShipping(cart, FLAT));
   });
 });

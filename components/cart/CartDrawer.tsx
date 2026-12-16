@@ -9,7 +9,7 @@ import { formatCents, getPurchasable } from "@/lib/purchasable";
 import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
 
 export default function CartDrawer() {
-  const { lines, subtotal, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
+  const { lines, subtotal, shipping, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -153,10 +153,24 @@ export default function CartDrawer() {
                 </ul>
 
                 <div className="shrink-0 border-t border-slate-100 px-6 py-5 space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-medium text-slate-600">Subtotal (USD)</span>
-                    <span className="text-lg font-bold text-brand-navy tabular-nums">{formatCents(subtotal)}</span>
-                  </div>
+                  <dl className="space-y-1.5 text-sm">
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-slate-600">Subtotal</dt>
+                      <dd className="font-medium text-brand-navy tabular-nums">{formatCents(subtotal)}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-slate-600">Shipping</dt>
+                      <dd className="font-medium text-brand-navy tabular-nums">
+                        {hasFreight ? "Billed separately" : formatCents(shipping)}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between border-t border-slate-100 pt-2">
+                      <dt className="font-medium text-slate-600">Total before tax (USD)</dt>
+                      <dd className="text-lg font-bold text-brand-navy tabular-nums">
+                        {formatCents(hasFreight ? subtotal : subtotal + shipping)}
+                      </dd>
+                    </div>
+                  </dl>
                   <p className="text-xs text-slate-500">{TAX_NOTICE}</p>
                   {hasFreight && <p className="text-xs text-slate-500">{FREIGHT_NOTICE}</p>}
                   {error && (

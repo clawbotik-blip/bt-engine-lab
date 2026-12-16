@@ -1,7 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
 import { z } from "zod";
-import { MAX_QTY } from "@/lib/cart";
+import { MAX_QTY, shippingTotal } from "@/lib/cart";
 import { getPurchasable, type Purchasable } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, FREIGHT_SHIPPING_OPTION_NAME } from "@/lib/store-copy";
 import { PRODUCT_TAX_CODE } from "@/lib/tax";
@@ -92,9 +92,10 @@ function shippingOption(displayName: string, amount: number): Stripe.Checkout.Se
  * the order also holds items without one.
  */
 export function parcelShippingTotal(lines: CheckoutLine[], flatRateCents: number): number {
-  const ownRates = lines.reduce((sum, { item, quantity }) => sum + (item.shippingCents ?? 0) * quantity, 0);
-  const needsFlatRate = lines.some(({ item }) => item.shippingCents === undefined);
-  return ownRates + (needsFlatRate ? flatRateCents : 0);
+  return shippingTotal(
+    lines.map(({ item, quantity }) => ({ shippingCents: item.shippingCents, quantity })),
+    flatRateCents,
+  );
 }
 
 export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions): Stripe.Checkout.SessionCreateParams {
