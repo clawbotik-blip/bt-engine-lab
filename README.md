@@ -103,7 +103,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
    Commit `lib/stripe-prices.json`. Run the sync again whenever a price in `lib/products.ts` changes. If it has not been run, checkout still works using catalog prices directly.
 5. **Webhook, local** — with the [Stripe CLI](https://docs.stripe.com/stripe-cli):
    ```bash
-   stripe listen --forward-to localhost:3000/api/webhooks/stripe
+   stripe listen --all-snapshot --forward-to localhost:3000/api/webhooks/stripe
    ```
    Use the port your dev server prints. It is 3000 by default; if this site runs on another port (for example 3001 because something else has 3000), change it here, or the events go to the wrong site.
    Put the `whsec_…` value it prints in `.env.local` as `STRIPE_WEBHOOK_SECRET` and restart `npm run dev`.
