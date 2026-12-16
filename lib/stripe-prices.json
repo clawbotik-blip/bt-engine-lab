@@ -1,644 +1,644 @@
 {
-  "livemode": false,
+  "livemode": true,
   "prices": {
     "BTE-CLT-INC-0002": {
-      "priceId": "price_1UnNfuRpMxjzw860PcN1yzQN",
+      "priceId": "price_1UnQdyRpMxjzw8605UtIHpG4",
       "amount": 418800
     },
     "BTE-CLT-INC-0003": {
-      "priceId": "price_1UnNfuRpMxjzw860WsGsD40a",
+      "priceId": "price_1UnQdyRpMxjzw860jHKWxlow",
       "amount": 460800
     },
     "BTE-CLT-INC-0004": {
-      "priceId": "price_1UnNfuRpMxjzw860yBeqdRDX",
+      "priceId": "price_1UnQdyRpMxjzw86045JWwmZo",
       "amount": 589000
     },
     "BTE-CLT-INC-0005": {
-      "priceId": "price_1UnNfvRpMxjzw860eEdAv13J",
+      "priceId": "price_1UnQdzRpMxjzw8609vnUcGT7",
       "amount": 654000
     },
     "BTE-CLT-INC-0006": {
-      "priceId": "price_1UnNfvRpMxjzw860UJpeRjdi",
+      "priceId": "price_1UnQdzRpMxjzw860By3IITQA",
       "amount": 505600
     },
     "BTE-CLT-INC-0007": {
-      "priceId": "price_1UnNfvRpMxjzw860XqXmPH3v",
+      "priceId": "price_1UnQdzRpMxjzw860vliVjxnn",
       "amount": 556200
     },
     "BTE-CLT-INC-0008": {
-      "priceId": "price_1UnNfvRpMxjzw860V37daKDk",
+      "priceId": "price_1UnQdzRpMxjzw860wGjzjzoy",
       "amount": 500000
     },
     "BTE-CLT-INC-0009": {
-      "priceId": "price_1UnNfvRpMxjzw860KbToLQpN",
+      "priceId": "price_1UnQdzRpMxjzw860Wox1vUMO",
       "amount": 569500
     },
     "BTE-CLT-INC-0010": {
-      "priceId": "price_1UnNfvRpMxjzw8604LTL51Ww",
+      "priceId": "price_1UnQe0RpMxjzw8606DV846FG",
       "amount": 579000
     },
     "BTE-CLT-INC-0011": {
-      "priceId": "price_1UnNfwRpMxjzw8604Flm8hta",
+      "priceId": "price_1UnQe0RpMxjzw860ieBzAC4x",
       "amount": 652500
     },
     "BTE-CLT-INC-0012": {
-      "priceId": "price_1UnNfwRpMxjzw860x1iaEWX2",
+      "priceId": "price_1UnQe0RpMxjzw860JlzMpbtF",
       "amount": 997500
     },
     "BTE-CLT-INC-0013": {
-      "priceId": "price_1UnNfwRpMxjzw860SZ0FFgfC",
+      "priceId": "price_1UnQe0RpMxjzw860I5IT9Q87",
       "amount": 1050000
     },
     "BTE-CLT-INC-0014": {
-      "priceId": "price_1UnNfwRpMxjzw860Fo4JUFp4",
+      "priceId": "price_1UnQe0RpMxjzw860pfzLFbdy",
       "amount": 1089000
     },
     "BTE-CLT-INC-0015": {
-      "priceId": "price_1UnNfwRpMxjzw860v6LMceRV",
+      "priceId": "price_1UnQe1RpMxjzw860Zyv0Fv4c",
       "amount": 1245200
     },
     "BTE-CLT-INC-0016": {
-      "priceId": "price_1UnNfwRpMxjzw860qqhtOjy0",
+      "priceId": "price_1UnQe1RpMxjzw860z3rMMiSJ",
       "amount": 1337500
     },
     "BTE-CLT-INC-0017": {
-      "priceId": "price_1UnNfxRpMxjzw8607qzW8GCA",
+      "priceId": "price_1UnQe1RpMxjzw8603yZH0zBZ",
       "amount": 1497200
     },
     "BTE-CLT-INC-0018": {
-      "priceId": "price_1UnNfxRpMxjzw860w99U7Ef3",
+      "priceId": "price_1UnQe1RpMxjzw860ez32Bg0D",
       "amount": 1597500
     },
     "BTE-CLT-INC-0019": {
-      "priceId": "price_1UnNfxRpMxjzw860x6GbWkH4",
+      "priceId": "price_1UnQe1RpMxjzw8608M7wlA7t",
       "amount": 1797600
     },
     "BTE-CLT-INC-0021": {
-      "priceId": "price_1UnNfxRpMxjzw8601L2Wxc7G",
+      "priceId": "price_1UnQe2RpMxjzw860g73V806b",
       "amount": 180500
     },
     "BTE-CLT-INC-0022": {
-      "priceId": "price_1UnNfxRpMxjzw860vxtlohEM",
+      "priceId": "price_1UnQe2RpMxjzw860uFKlWbdI",
       "amount": 199800
     },
     "BTE-CLT-INC-0023": {
-      "priceId": "price_1UnNfxRpMxjzw860Aex5zXS2",
+      "priceId": "price_1UnQe2RpMxjzw860N5RQdXLY",
       "amount": 257500
     },
     "BTE-CLT-INC-0024": {
-      "priceId": "price_1UnNfyRpMxjzw860XfkETblm",
+      "priceId": "price_1UnQe2RpMxjzw860IQK3ee5o",
       "amount": 283200
     },
     "BTE-CLT-INC-0025": {
-      "priceId": "price_1UnNfyRpMxjzw860Nt1SO7G8",
+      "priceId": "price_1UnQe2RpMxjzw860e4TDaDRB",
       "amount": 288200
     },
     "BTE-CLT-INC-0026": {
-      "priceId": "price_1UnNfyRpMxjzw860hdS7FjBP",
+      "priceId": "price_1UnQe3RpMxjzw860jMQfqLbU",
       "amount": 322500
     },
     "BTE-CLT-INC-0027": {
-      "priceId": "price_1UnNfyRpMxjzw860QC94Bv2s",
+      "priceId": "price_1UnQe3RpMxjzw860kqN3VzZY",
       "amount": 513400
     },
     "BTE-CLT-INC-0028": {
-      "priceId": "price_1UnNfyRpMxjzw8603FK49lXQ",
+      "priceId": "price_1UnQe3RpMxjzw860isxJRPs2",
       "amount": 574000
     },
     "BTE-CLT-INC-0029": {
-      "priceId": "price_1UnNfzRpMxjzw860UBZrPBQD",
+      "priceId": "price_1UnQe3RpMxjzw860loog9g4s",
       "amount": 465400
     },
     "BTE-CLT-INC-0030": {
-      "priceId": "price_1UnNfzRpMxjzw860prZru87H",
+      "priceId": "price_1UnQe3RpMxjzw8604ETibZTE",
       "amount": 520600
     },
     "BTE-CLT-INC-0031": {
-      "priceId": "price_1UnNfzRpMxjzw860XFmViGE9",
+      "priceId": "price_1UnQe3RpMxjzw860VSyW6H3G",
       "amount": 630500
     },
     "BTE-CLT-INC-0032": {
-      "priceId": "price_1UnNfzRpMxjzw8600xkjenVw",
+      "priceId": "price_1UnQe4RpMxjzw8605tg8zdz6",
       "amount": 693600
     },
     "BTE-CLT-INC-0033": {
-      "priceId": "price_1UnNfzRpMxjzw860qyn1jr6z",
+      "priceId": "price_1UnQe4RpMxjzw860VdPZ5ue0",
       "amount": 815000
     },
     "BTE-CLT-INC-0034": {
-      "priceId": "price_1UnNfzRpMxjzw860Wt5O6DHu",
+      "priceId": "price_1UnQe4RpMxjzw860AEH84Yxp",
       "amount": 885500
     },
     "BTE-LAB-CEN-0006": {
-      "priceId": "price_1UnNgHRpMxjzw860aUR6rt9A",
+      "priceId": "price_1UnQeORpMxjzw860AUkzBESZ",
       "amount": 149979
     },
     "BTE-LAB-CEN-0009": {
-      "priceId": "price_1UnNgIRpMxjzw860i3x6eqh3",
+      "priceId": "price_1UnQeORpMxjzw860SJfLa6ip",
       "amount": 121428
     },
     "BTE-LAB-PCR-0002": {
-      "priceId": "price_1UnNgIRpMxjzw860jh2Zuajm",
+      "priceId": "price_1UnQeORpMxjzw860c8rWz8Ih",
       "amount": 411800
     },
     "BTE-LAB-PIP-0003": {
-      "priceId": "price_1UnNgLRpMxjzw860eZmoOiWr",
+      "priceId": "price_1UnQeRRpMxjzw860dlNVabsu",
       "amount": 24101
     },
     "BTE-LAB-PIP-0004": {
-      "priceId": "price_1UnNgLRpMxjzw860Yz5pVTLu",
+      "priceId": "price_1UnQeSRpMxjzw860tsC4WidA",
       "amount": 24101
     },
     "BTE-LAB-PIP-0005": {
-      "priceId": "price_1UnNgLRpMxjzw860a9eL5bSj",
+      "priceId": "price_1UnQeSRpMxjzw860QoG5IlHj",
       "amount": 24101
     },
     "BTE-LAB-PIP-0007": {
-      "priceId": "price_1UnNgLRpMxjzw860N62XKT3K",
+      "priceId": "price_1UnQeSRpMxjzw860mHxlr8pT",
       "amount": 27736
     },
     "BTE-LAB-PIP-0008": {
-      "priceId": "price_1UnNgLRpMxjzw860DxrAxoiO",
+      "priceId": "price_1UnQeSRpMxjzw860C5WYWZiG",
       "amount": 27736
     },
     "BTE-LAB-PIP-0010": {
-      "priceId": "price_1UnNgIRpMxjzw860C3H0fgGQ",
+      "priceId": "price_1UnQePRpMxjzw8608KQHik2J",
       "amount": 40620
     },
     "BTE-LAB-PIP-0011": {
-      "priceId": "price_1UnNgIRpMxjzw860y9es9rsX",
+      "priceId": "price_1UnQePRpMxjzw860pN94fsxa",
       "amount": 40620
     },
     "BTE-LAB-PIP-0012": {
-      "priceId": "price_1UnNgIRpMxjzw8606jaCZ4hf",
+      "priceId": "price_1UnQePRpMxjzw860ic3fKKVt",
       "amount": 40620
     },
     "BTE-LAB-PIP-0013": {
-      "priceId": "price_1UnNgJRpMxjzw860u0FXWjbP",
+      "priceId": "price_1UnQePRpMxjzw8608xtc0ucT",
       "amount": 40620
     },
     "BTE-LAB-PIP-0014": {
-      "priceId": "price_1UnNgJRpMxjzw860pYjJDtSv",
+      "priceId": "price_1UnQePRpMxjzw860uxv5h2BS",
       "amount": 82944
     },
     "BTE-LAB-PIP-0015": {
-      "priceId": "price_1UnNgJRpMxjzw860G8QlEccC",
+      "priceId": "price_1UnQeQRpMxjzw860sRb2Pece",
       "amount": 82944
     },
     "BTE-LAB-PIP-0016": {
-      "priceId": "price_1UnNgJRpMxjzw8601Hea2bej",
+      "priceId": "price_1UnQeQRpMxjzw860gJuaXWqt",
       "amount": 82944
     },
     "BTE-LAB-PIP-0017": {
-      "priceId": "price_1UnNgJRpMxjzw860ae5O4N4v",
+      "priceId": "price_1UnQeQRpMxjzw860UN0GFplc",
       "amount": 94027
     },
     "BTE-LAB-PIP-0018": {
-      "priceId": "price_1UnNgKRpMxjzw860agzvgakk",
+      "priceId": "price_1UnQeQRpMxjzw860eQDlD3gJ",
       "amount": 96818
     },
     "BTE-LAB-PIP-0019": {
-      "priceId": "price_1UnNgKRpMxjzw860yHNbJjzs",
+      "priceId": "price_1UnQeQRpMxjzw860Cy64Y1TA",
       "amount": 96818
     },
     "BTE-LAB-PIP-0020": {
-      "priceId": "price_1UnNgKRpMxjzw860xZFdwP9Q",
+      "priceId": "price_1UnQeRRpMxjzw860I8mOzjpC",
       "amount": 96818
     },
     "BTE-LAB-PIP-0021": {
-      "priceId": "price_1UnNgKRpMxjzw860JXZDT0Gq",
+      "priceId": "price_1UnQeRRpMxjzw86054u8C3I4",
       "amount": 110631
     },
     "BTE-LAB-PIP-0023": {
-      "priceId": "price_1UnNgKRpMxjzw860JvK3YbLf",
+      "priceId": "price_1UnQeRRpMxjzw860TYyvUi5h",
       "amount": 44912
     },
     "BTE-LAB-PIP-0025": {
-      "priceId": "price_1UnNgKRpMxjzw860lAHuuq5D",
+      "priceId": "price_1UnQeRRpMxjzw860R8aplQBL",
       "amount": 35806
     },
     "BTE-LAB-PIP-0027": {
-      "priceId": "price_1UnNgLRpMxjzw8600sSBtIG1",
+      "priceId": "price_1UnQeSRpMxjzw860A1CTvfpr",
       "amount": 11755
     },
     "BTE-LAB-SEL-0002": {
-      "priceId": "price_1UnNgIRpMxjzw8607rrT13Cj",
+      "priceId": "price_1UnQeORpMxjzw860hqsQf8wW",
       "amount": 480000
     },
     "BTE-LWS-BTH-0002": {
-      "priceId": "price_1UnNgFRpMxjzw860P6ZKN8gs",
+      "priceId": "price_1UnQeMRpMxjzw8609wOy56TT",
       "amount": 117500
     },
     "BTE-LWS-BTH-0003": {
-      "priceId": "price_1UnNgGRpMxjzw860EuafxoIt",
+      "priceId": "price_1UnQeMRpMxjzw860ROcSdHVB",
       "amount": 127500
     },
     "BTE-LWS-CAM-0001": {
-      "priceId": "price_1UnNg2RpMxjzw860lg218hCe",
+      "priceId": "price_1UnQe7RpMxjzw86003VbRoVj",
       "amount": 175000
     },
     "BTE-LWS-CAM-0002": {
-      "priceId": "price_1UnNg3RpMxjzw8600DSQKLvx",
+      "priceId": "price_1UnQe7RpMxjzw860V3bYb7qv",
       "amount": 230000
     },
     "BTE-LWS-CAM-0003": {
-      "priceId": "price_1UnNg2RpMxjzw860zx95XoIF",
+      "priceId": "price_1UnQe7RpMxjzw860TUwewSO9",
       "amount": 129500
     },
     "BTE-LWS-CAM-0004": {
-      "priceId": "price_1UnNg3RpMxjzw860SOhxKYTB",
+      "priceId": "price_1UnQe7RpMxjzw860kNJBQFtb",
       "amount": 187500
     },
     "BTE-LWS-CAM-0006": {
-      "priceId": "price_1UnNg3RpMxjzw860bc38tplF",
+      "priceId": "price_1UnQe8RpMxjzw860D5rK0026",
       "amount": 57500
     },
     "BTE-LWS-CAM-0007": {
-      "priceId": "price_1UnNg9RpMxjzw860GyJNPaLJ",
+      "priceId": "price_1UnQeERpMxjzw860vokerUKX",
       "amount": 424900
     },
     "BTE-LWS-CAM-0009": {
-      "priceId": "price_1UnNgCRpMxjzw86011GGW1DH",
+      "priceId": "price_1UnQeIRpMxjzw8605CjfWR7i",
       "amount": 130000
     },
     "BTE-LWS-CAM-0012": {
-      "priceId": "price_1UnNgDRpMxjzw8601oeeQ8mS",
+      "priceId": "price_1UnQeJRpMxjzw860KEjzAxAq",
       "amount": 56138
     },
     "BTE-LWS-CAM-0013": {
-      "priceId": "price_1UnNgDRpMxjzw860GEYjn4V5",
+      "priceId": "price_1UnQeJRpMxjzw8606YJHB67A",
       "amount": 109500
     },
     "BTE-LWS-CEN-0001": {
-      "priceId": "price_1UnNg3RpMxjzw860dTgjIrJJ",
+      "priceId": "price_1UnQe8RpMxjzw860l8U1RjC1",
       "amount": 207500
     },
     "BTE-LWS-CEN-0005": {
-      "priceId": "price_1UnNg6RpMxjzw860Oe7DOSjK",
+      "priceId": "price_1UnQeBRpMxjzw8606E1F1J7n",
       "amount": 50000
     },
     "BTE-LWS-CEN-0006": {
-      "priceId": "price_1UnNg6RpMxjzw860A8B3II69",
+      "priceId": "price_1UnQeBRpMxjzw860UwSbdZ0t",
       "amount": 55500
     },
     "BTE-LWS-CEN-0007": {
-      "priceId": "price_1UnNg6RpMxjzw8600yUTOe2N",
+      "priceId": "price_1UnQeBRpMxjzw860G1xOEKrM",
       "amount": 110000
     },
     "BTE-LWS-CEN-0008": {
-      "priceId": "price_1UnNg7RpMxjzw860ekZbaLeA",
+      "priceId": "price_1UnQeBRpMxjzw860kLvvRb9J",
       "amount": 80946
     },
     "BTE-LWS-CEN-0009": {
-      "priceId": "price_1UnNg7RpMxjzw860wCAN4wfL",
+      "priceId": "price_1UnQeCRpMxjzw860e2mSfeZd",
       "amount": 95500
     },
     "BTE-LWS-CEN-0010": {
-      "priceId": "price_1UnNg7RpMxjzw860bmtfkxR0",
+      "priceId": "price_1UnQeCRpMxjzw860OQzwFro5",
       "amount": 160000
     },
     "BTE-LWS-CEN-0011": {
-      "priceId": "price_1UnNg7RpMxjzw860PnoOSWCN",
+      "priceId": "price_1UnQeCRpMxjzw860bjqUujSp",
       "amount": 61000
     },
     "BTE-LWS-CEN-0012": {
-      "priceId": "price_1UnNg7RpMxjzw8607QLVG8xP",
+      "priceId": "price_1UnQeCRpMxjzw860VX3yaWpO",
       "amount": 67500
     },
     "BTE-LWS-CEN-0013": {
-      "priceId": "price_1UnNg7RpMxjzw860WGXq6vZP",
+      "priceId": "price_1UnQeCRpMxjzw860QTJljX4c",
       "amount": 122500
     },
     "BTE-LWS-CEN-0014": {
-      "priceId": "price_1UnNgBRpMxjzw860ZeDvAovJ",
+      "priceId": "price_1UnQeHRpMxjzw8602NWwUhgP",
       "amount": 275000
     },
     "BTE-LWS-CEN-0015": {
-      "priceId": "price_1UnNgBRpMxjzw860qubQETaA",
+      "priceId": "price_1UnQeHRpMxjzw860xsqD0SMp",
       "amount": 275000
     },
     "BTE-LWS-CEN-0016": {
-      "priceId": "price_1UnNgBRpMxjzw860heMnCc7c",
+      "priceId": "price_1UnQeHRpMxjzw860WmtihGJu",
       "amount": 367500
     },
     "BTE-LWS-CEN-0017": {
-      "priceId": "price_1UnNgBRpMxjzw860Ke5vmXyw",
+      "priceId": "price_1UnQeHRpMxjzw860HdlP6yYi",
       "amount": 295375
     },
     "BTE-LWS-CEN-0018": {
-      "priceId": "price_1UnNgCRpMxjzw860ubVQjcQm",
+      "priceId": "price_1UnQeIRpMxjzw860qphMNZ7H",
       "amount": 128900
     },
     "BTE-LWS-CEN-0019": {
-      "priceId": "price_1UnNgCRpMxjzw860CvanUCLg",
+      "priceId": "price_1UnQeIRpMxjzw8600ZxMV0cH",
       "amount": 135000
     },
     "BTE-LWS-CEN-0020": {
-      "priceId": "price_1UnNgCRpMxjzw860nhBxtNH3",
+      "priceId": "price_1UnQeIRpMxjzw860aThE2DdY",
       "amount": 122500
     },
     "BTE-LWS-CEN-0021": {
-      "priceId": "price_1UnNgCRpMxjzw860Y3HG73O0",
+      "priceId": "price_1UnQeIRpMxjzw860zUPWXxlY",
       "amount": 190000
     },
     "BTE-LWS-CEN-0022": {
-      "priceId": "price_1UnNgCRpMxjzw860YsqQAzBA",
+      "priceId": "price_1UnQeJRpMxjzw860ByyjLvTS",
       "amount": 215000
     },
     "BTE-LWS-CEN-0023": {
-      "priceId": "price_1UnNgDRpMxjzw860w0ngMMJJ",
+      "priceId": "price_1UnQeJRpMxjzw8608EL4kIuA",
       "amount": 140000
     },
     "BTE-LWS-CEN-0024": {
-      "priceId": "price_1UnNgDRpMxjzw860Soa9v0b9",
+      "priceId": "price_1UnQeJRpMxjzw860MzuSNObd",
       "amount": 109500
     },
     "BTE-LWS-CEN-0028": {
-      "priceId": "price_1UnNgHRpMxjzw860fdIFaWZ7",
+      "priceId": "price_1UnQeNRpMxjzw860BzmSjOp0",
       "amount": 72500
     },
     "BTE-LWS-CEN-0029": {
-      "priceId": "price_1UnNgHRpMxjzw860RnRY27Gg",
+      "priceId": "price_1UnQeNRpMxjzw860orQThAXK",
       "amount": 85000
     },
     "BTE-LWS-CEN-0030": {
-      "priceId": "price_1UnNgHRpMxjzw86071aJNPDC",
+      "priceId": "price_1UnQeORpMxjzw860vF63FsqJ",
       "amount": 72500
     },
     "BTE-LWS-CEN-0031": {
-      "priceId": "price_1UnNgHRpMxjzw860YolO73Bx",
+      "priceId": "price_1UnQeORpMxjzw860EZnExynA",
       "amount": 75000
     },
     "BTE-LWS-CNT-0001": {
-      "priceId": "price_1UnNg4RpMxjzw860omOGciof",
+      "priceId": "price_1UnQe9RpMxjzw860ndZznDtS",
       "amount": 28500
     },
     "BTE-LWS-CNT-0002": {
-      "priceId": "price_1UnNg4RpMxjzw8600ZrtDuL9",
+      "priceId": "price_1UnQe9RpMxjzw860PHysdcnn",
       "amount": 19500
     },
     "BTE-LWS-CNT-0003": {
-      "priceId": "price_1UnNg4RpMxjzw860sb4YD1DK",
+      "priceId": "price_1UnQe9RpMxjzw860HsDZ910m",
       "amount": 22000
     },
     "BTE-LWS-CNT-0004": {
-      "priceId": "price_1UnNg5RpMxjzw860K8l95lpT",
+      "priceId": "price_1UnQe9RpMxjzw860gGdbPTrX",
       "amount": 18000
     },
     "BTE-LWS-DRY-0001": {
-      "priceId": "price_1UnNg5RpMxjzw860ltKYajsS",
+      "priceId": "price_1UnQeARpMxjzw860kHnTubYu",
       "amount": 99500
     },
     "BTE-LWS-DRY-0002": {
-      "priceId": "price_1UnNg5RpMxjzw860ptH5jqE2",
+      "priceId": "price_1UnQeARpMxjzw860VUQ3fUGu",
       "amount": 99500
     },
     "BTE-LWS-ILL-0001": {
-      "priceId": "price_1UnNgARpMxjzw860kKWJgJOC",
+      "priceId": "price_1UnQeFRpMxjzw860ig5CojAV",
       "amount": 17500
     },
     "BTE-LWS-ILL-0002": {
-      "priceId": "price_1UnNgARpMxjzw860DWCRxxqU",
+      "priceId": "price_1UnQeFRpMxjzw860KAnUYnbK",
       "amount": 47500
     },
     "BTE-LWS-ILL-0003": {
-      "priceId": "price_1UnNgARpMxjzw8605koQlXGn",
+      "priceId": "price_1UnQeGRpMxjzw860mdQWpH7H",
       "amount": 30000
     },
     "BTE-LWS-INC-0001": {
-      "priceId": "price_1UnNg8RpMxjzw8604cQcmZ4a",
+      "priceId": "price_1UnQeDRpMxjzw860j9wY9Gze",
       "amount": 117500
     },
     "BTE-LWS-INC-0002": {
-      "priceId": "price_1UnNg9RpMxjzw860y8Rv568H",
+      "priceId": "price_1UnQeFRpMxjzw860HwlKPGeu",
       "amount": 92250
     },
     "BTE-LWS-INC-0003": {
-      "priceId": "price_1UnNg9RpMxjzw860Dm4c8XKx",
+      "priceId": "price_1UnQeFRpMxjzw8606HLK4RmB",
       "amount": 122500
     },
     "BTE-LWS-INC-0004": {
-      "priceId": "price_1UnNgARpMxjzw8606YKuBTAB",
+      "priceId": "price_1UnQeFRpMxjzw860V3VBmqgY",
       "amount": 140000
     },
     "BTE-LWS-MIC-0002": {
-      "priceId": "price_1UnNg6RpMxjzw860ZdwAhHEc",
+      "priceId": "price_1UnQeARpMxjzw860diyXdtnJ",
       "amount": 155000
     },
     "BTE-LWS-MIC-0003": {
-      "priceId": "price_1UnNg6RpMxjzw860jIR1spQW",
+      "priceId": "price_1UnQeBRpMxjzw8608eHkI2o8",
       "amount": 62500
     },
     "BTE-LWS-MIC-0004": {
-      "priceId": "price_1UnNg6RpMxjzw8606tMghopk",
+      "priceId": "price_1UnQeBRpMxjzw860QkozZy1v",
       "amount": 55000
     },
     "BTE-LWS-MIC-0005": {
-      "priceId": "price_1UnNg8RpMxjzw860fot8iv2F",
+      "priceId": "price_1UnQeDRpMxjzw860vYeDRXkq",
       "amount": 54000
     },
     "BTE-LWS-MIC-0006": {
-      "priceId": "price_1UnNg8RpMxjzw860Ov6lu5uH",
+      "priceId": "price_1UnQeDRpMxjzw860WDYzCMl4",
       "amount": 58000
     },
     "BTE-LWS-MIC-0007": {
-      "priceId": "price_1UnNg8RpMxjzw860nImA1nvn",
+      "priceId": "price_1UnQeDRpMxjzw860og9XKDNR",
       "amount": 62000
     },
     "BTE-LWS-MIC-0012": {
-      "priceId": "price_1UnNg8RpMxjzw860qk2jyXfS",
+      "priceId": "price_1UnQeDRpMxjzw860ueG8aWDB",
       "amount": 197500
     },
     "BTE-LWS-MIC-0014": {
-      "priceId": "price_1UnNg8RpMxjzw860NIr2upqc",
+      "priceId": "price_1UnQeERpMxjzw860EIOJaqaW",
       "amount": 235000
     },
     "BTE-LWS-MIC-0016": {
-      "priceId": "price_1UnNg8RpMxjzw860eT4bTd1p",
+      "priceId": "price_1UnQeERpMxjzw860pw8pPOOb",
       "amount": 505000
     },
     "BTE-LWS-MIC-0017": {
-      "priceId": "price_1UnNg9RpMxjzw8605gvRNKMe",
+      "priceId": "price_1UnQeERpMxjzw860ULqYMzKr",
       "amount": 542500
     },
     "BTE-LWS-MIC-0018": {
-      "priceId": "price_1UnNg9RpMxjzw860Q1Vr7l3e",
+      "priceId": "price_1UnQeERpMxjzw860W0V8QQTG",
       "amount": 495000
     },
     "BTE-LWS-MIC-0019": {
-      "priceId": "price_1UnNg9RpMxjzw8605J3UvFNt",
+      "priceId": "price_1UnQeERpMxjzw860wW4bkYS3",
       "amount": 535000
     },
     "BTE-LWS-MIC-0020": {
-      "priceId": "price_1UnNgARpMxjzw860KpBmFyDa",
+      "priceId": "price_1UnQeGRpMxjzw860boNg7fYA",
       "amount": 255000
     },
     "BTE-LWS-MIC-0021": {
-      "priceId": "price_1UnNgARpMxjzw860FgjTuBMD",
+      "priceId": "price_1UnQeGRpMxjzw860CTzqedll",
       "amount": 285000
     },
     "BTE-LWS-MIC-0022": {
-      "priceId": "price_1UnNgARpMxjzw860HfzGxGAC",
+      "priceId": "price_1UnQeGRpMxjzw860Zw1v8w8q",
       "amount": 290000
     },
     "BTE-LWS-MIC-0023": {
-      "priceId": "price_1UnNgBRpMxjzw860rX9P66KW",
+      "priceId": "price_1UnQeHRpMxjzw8600xwq6CFw",
       "amount": 320000
     },
     "BTE-LWS-MIC-0025": {
-      "priceId": "price_1UnNgBRpMxjzw860YLXIWoLU",
+      "priceId": "price_1UnQeHRpMxjzw860GiRcsOOX",
       "amount": 719500
     },
     "BTE-LWS-MIC-0026": {
-      "priceId": "price_1UnNgERpMxjzw860ZHTxvZpM",
+      "priceId": "price_1UnQeKRpMxjzw860BrzAhBC2",
       "amount": 105000
     },
     "BTE-LWS-MIC-0028": {
-      "priceId": "price_1UnNgERpMxjzw860kqbMIQoP",
+      "priceId": "price_1UnQeKRpMxjzw86058pA9Rij",
       "amount": 140000
     },
     "BTE-LWS-MIC-0029": {
-      "priceId": "price_1UnNgERpMxjzw860hYcySNcC",
+      "priceId": "price_1UnQeKRpMxjzw860lgE3HJWV",
       "amount": 233000
     },
     "BTE-LWS-MIC-0030": {
-      "priceId": "price_1UnNgERpMxjzw860nr1LWAkC",
+      "priceId": "price_1UnQeLRpMxjzw860hai767ui",
       "amount": 82500
     },
     "BTE-LWS-MIC-0031": {
-      "priceId": "price_1UnNgERpMxjzw860EnClaUUR",
+      "priceId": "price_1UnQeLRpMxjzw860023Qvj5t",
       "amount": 132500
     },
     "BTE-LWS-MIC-0033": {
-      "priceId": "price_1UnNgFRpMxjzw860qiAGQuqT",
+      "priceId": "price_1UnQeLRpMxjzw860k33qjgzt",
       "amount": 170000
     },
     "BTE-LWS-MIC-0037": {
-      "priceId": "price_1UnNgGRpMxjzw860LSqBtxWo",
+      "priceId": "price_1UnQeMRpMxjzw860brty5OdQ",
       "amount": 155000
     },
     "BTE-LWS-MIC-0038": {
-      "priceId": "price_1UnNgGRpMxjzw860gpS0A1kE",
+      "priceId": "price_1UnQeMRpMxjzw860tb81cWVv",
       "amount": 257500
     },
     "BTE-LWS-MIC-0039": {
-      "priceId": "price_1UnNgGRpMxjzw860yOVxG3PY",
+      "priceId": "price_1UnQeMRpMxjzw860nWwXUOM1",
       "amount": 220000
     },
     "BTE-LWS-MIC-0040": {
-      "priceId": "price_1UnNgGRpMxjzw860h36Zrld0",
+      "priceId": "price_1UnQeNRpMxjzw8606yzcbzTZ",
       "amount": 190000
     },
     "BTE-LWS-MIC-0041": {
-      "priceId": "price_1UnNgGRpMxjzw860xT7BFsVK",
+      "priceId": "price_1UnQeNRpMxjzw860IuIcZixD",
       "amount": 292500
     },
     "BTE-LWS-MIC-0042": {
-      "priceId": "price_1UnNgHRpMxjzw8600Sd6hBdU",
+      "priceId": "price_1UnQeNRpMxjzw860hJWvcTKa",
       "amount": 255000
     },
     "BTE-LWS-MIX-0001": {
-      "priceId": "price_1UnNgDRpMxjzw860qcEWV9ie",
+      "priceId": "price_1UnQeKRpMxjzw860GGmhGe1R",
       "amount": 34000
     },
     "BTE-LWS-MIX-0002": {
-      "priceId": "price_1UnNgERpMxjzw860U4c5Z9kt",
+      "priceId": "price_1UnQeKRpMxjzw860jil7xSaK",
       "amount": 37000
     },
     "BTE-LWS-REF-0001": {
-      "priceId": "price_1UnNg5RpMxjzw860kkGfcrSm",
+      "priceId": "price_1UnQe9RpMxjzw8600Ui7Tx1w",
       "amount": 26000
     },
     "BTE-LWS-REF-0002": {
-      "priceId": "price_1UnNg5RpMxjzw860Ydd4jqHQ",
+      "priceId": "price_1UnQeARpMxjzw86038QwPZeU",
       "amount": 26000
     },
     "BTE-LWS-ROT-0001": {
-      "priceId": "price_1UnNg5RpMxjzw860bf47xPGX",
+      "priceId": "price_1UnQeARpMxjzw860vbAhDL09",
       "amount": 57000
     },
     "BTE-LWS-SHK-0001": {
-      "priceId": "price_1UnNg3RpMxjzw860msn0F531",
+      "priceId": "price_1UnQe8RpMxjzw860pqhjfmLP",
       "amount": 45000
     },
     "BTE-LWS-SHK-0002": {
-      "priceId": "price_1UnNgFRpMxjzw860fJsZngSs",
+      "priceId": "price_1UnQeLRpMxjzw860aJNGQBLD",
       "amount": 50000
     },
     "BTE-LWS-SLD-0001": {
-      "priceId": "price_1UnNg4RpMxjzw860oqIMwcsv",
+      "priceId": "price_1UnQe8RpMxjzw860mldYHsMk",
       "amount": 44000
     },
     "BTE-LWS-SLD-0002": {
-      "priceId": "price_1UnNg4RpMxjzw8609ozpPlkM",
+      "priceId": "price_1UnQe8RpMxjzw860O2VWlbCS",
       "amount": 51000
     },
     "BTE-LWS-TAC-0001": {
-      "priceId": "price_1UnNg3RpMxjzw860GDG4Rw0H",
+      "priceId": "price_1UnQe8RpMxjzw8602deGTB3B",
       "amount": 30000
     },
     "BTE-LWS-WRM-0001": {
-      "priceId": "price_1UnNgFRpMxjzw860Vw8wT1Ya",
+      "priceId": "price_1UnQeLRpMxjzw860Po5ibhv8",
       "amount": 77500
     },
     "BTE-LWS-WRM-0002": {
-      "priceId": "price_1UnNgFRpMxjzw860sVXdQInR",
+      "priceId": "price_1UnQeMRpMxjzw860Ax4TwaBN",
       "amount": 61000
     },
     "BTE-SHL-INC-0002": {
-      "priceId": "price_1UnNg0RpMxjzw860J47Odiv6",
+      "priceId": "price_1UnQe4RpMxjzw860j40o3EYT",
       "amount": 232500
     },
     "BTE-SHL-INC-0003": {
-      "priceId": "price_1UnNg0RpMxjzw8607oKy61SP",
+      "priceId": "price_1UnQe4RpMxjzw860BQUooL4F",
       "amount": 255600
     },
     "BTE-SHL-INC-0004": {
-      "priceId": "price_1UnNg0RpMxjzw860N5DbMRkU",
+      "priceId": "price_1UnQe5RpMxjzw860VITO623a",
       "amount": 269000
     },
     "BTE-SHL-INC-0005": {
-      "priceId": "price_1UnNg0RpMxjzw860WIo0nBFk",
+      "priceId": "price_1UnQe5RpMxjzw860oghAXpC9",
       "amount": 290000
     },
     "BTE-SHL-INC-0006": {
-      "priceId": "price_1UnNg0RpMxjzw860PufNFGMj",
+      "priceId": "price_1UnQe5RpMxjzw8608sdqu6UF",
       "amount": 354400
     },
     "BTE-SHL-INC-0007": {
-      "priceId": "price_1UnNg0RpMxjzw860qiWhjNFR",
+      "priceId": "price_1UnQe5RpMxjzw8607da9CzmL",
       "amount": 396400
     },
     "BTE-SHL-INC-0008": {
-      "priceId": "price_1UnNg1RpMxjzw860kSCgIIng",
+      "priceId": "price_1UnQe5RpMxjzw860jbHiztKa",
       "amount": 487500
     },
     "BTE-SHL-INC-0009": {
-      "priceId": "price_1UnNg1RpMxjzw860MsJDm77P",
+      "priceId": "price_1UnQe6RpMxjzw860uPLNPAcZ",
       "amount": 545300
     },
     "BTE-SHL-INC-0010": {
-      "priceId": "price_1UnNg1RpMxjzw8604FYTaldE",
+      "priceId": "price_1UnQe6RpMxjzw860DKTsPc47",
       "amount": 425200
     },
     "BTE-SHL-INC-0011": {
-      "priceId": "price_1UnNg1RpMxjzw860esZ4zFrx",
+      "priceId": "price_1UnQe6RpMxjzw860cHa1vUGX",
       "amount": 469800
     },
     "BTE-SHL-INC-0012": {
-      "priceId": "price_1UnNg1RpMxjzw860479SX4Pi",
+      "priceId": "price_1UnQe6RpMxjzw860ZCG5xXa3",
       "amount": 688000
     },
     "BTE-SHL-INC-0013": {
-      "priceId": "price_1UnNg2RpMxjzw86049yvzP18",
+      "priceId": "price_1UnQe6RpMxjzw8606gENpI8t",
       "amount": 760100
     },
     "BTE-SHL-INC-0014": {
-      "priceId": "price_1UnNg2RpMxjzw860HJLtkGQT",
+      "priceId": "price_1UnQe6RpMxjzw860yhpGKEZU",
       "amount": 644000
     },
     "BTE-SHL-INC-0015": {
-      "priceId": "price_1UnNg2RpMxjzw8603bBvUd9N",
+      "priceId": "price_1UnQe7RpMxjzw860tqH6uMCA",
       "amount": 709600
     }
   }
