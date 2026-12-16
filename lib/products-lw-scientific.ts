@@ -2017,6 +2017,7 @@ const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "tachometers",
   "tube-rotators",
   "vortex-mixers",
+  "water-baths",
 ]);
 
 export const lwScientificProducts: Product[] = entries.map((entry) => ({
