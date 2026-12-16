@@ -148,7 +148,7 @@ describe("buildSessionParams", () => {
       billing_address_collection: "required",
       phone_number_collection: { enabled: true },
       tax_id_collection: { enabled: true },
-      allow_promotion_codes: true,
+      allow_promotion_codes: false,
       allowed_payment_method_types: ["card", "us_bank_account"],
       consent_collection: { terms_of_service: "required" },
       success_url: "https://shop.test/checkout/success?session_id={CHECKOUT_SESSION_ID}",

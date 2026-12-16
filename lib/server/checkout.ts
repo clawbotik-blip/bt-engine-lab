@@ -137,7 +137,7 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     billing_address_collection: "required",
     phone_number_collection: { enabled: true },
     tax_id_collection: { enabled: true },
-    allow_promotion_codes: true,
+    allow_promotion_codes: false,
     // Card and ACH only. This filters the methods enabled in the Stripe
     // dashboard, so ACH must also be switched on there to be offered.
     allowed_payment_method_types: ["card", "us_bank_account"],
