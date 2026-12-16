@@ -138,6 +138,7 @@ describe("LW Scientific shipping class", () => {
     "cell-counters",
     "centrifuges",
     "dry-baths",
+    "incubators",
     "microscope-cameras",
     "microscope-illumination",
     "refractometers",
@@ -155,8 +156,8 @@ describe("LW Scientific shipping class", () => {
       expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
     }
     const priced = lwScientificProducts.filter((p) => p.price !== undefined);
-    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(57);
-    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(33);
+    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(61);
+    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(29);
   });
 
   it("ships every centrifuge by parcel, including the MX5", () => {
@@ -165,8 +166,8 @@ describe("LW Scientific shipping class", () => {
     for (const p of centrifuges) expect(p.shippingClass, p.slug).toBe("parcel");
   });
 
-  it("keeps microscopes and incubators on freight", () => {
-    for (const type of ["microscopes", "incubators"]) {
+  it("keeps microscopes on freight", () => {
+    for (const type of ["microscopes"]) {
       for (const p of lwScientificProducts.filter((p) => p.subcategorySlug === type)) {
         expect(p.shippingClass, p.slug).toBe("freight");
       }

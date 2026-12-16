@@ -2008,6 +2008,7 @@ const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "cell-counters",
   "centrifuges",
   "dry-baths",
+  "incubators",
   "microscope-cameras",
   "microscope-illumination",
   "refractometers",
