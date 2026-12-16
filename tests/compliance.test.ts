@@ -24,15 +24,16 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe("business details", () => {
-  it("uses the legal name, address and phone already on the site", () => {
+  it("uses the legal name, the address without the unit number, and the phone", () => {
     expect(BUSINESS.legalName).toBe("BT Engine Lab LLC");
-    expect(BUSINESS.addressLines).toEqual(["6200 Variel Ave, Apt 617", "Woodland Hills, CA 91367"]);
+    expect(BUSINESS.addressLines).toEqual(["6200 Variel Ave", "Woodland Hills, CA 91367"]);
     expect(BUSINESS.phoneDisplay).toBe("(347) 777-3990");
     expect(BUSINESS.phoneHref).toBe("tel:+13477773990");
   });
 
-  it("does not invent a support email", () => {
-    expect(BUSINESS.supportEmail).toBeNull();
+  it("shows the support email and return window the owner chose", () => {
+    expect(BUSINESS.supportEmail).toBe("berdia@btenginelab.com");
+    expect(POLICY.returnWindowDays).toBe(14);
   });
 });
 
