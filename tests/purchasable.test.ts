@@ -8,6 +8,7 @@ import {
   isBuyable,
   listPurchasable,
   purchasablesFor,
+  variantItemName,
 } from "@/lib/purchasable";
 
 function productBySlug(slug: string): Product {
@@ -41,10 +42,33 @@ describe("getPurchasable", () => {
     expect(getPurchasable("BTE-CLT-INC-0019")?.price).toBe(1797600);
   });
 
-  it("names a variant by series, model, type, capacity and voltage", () => {
-    expect(getPurchasable("BTE-CLT-INC-0002")?.name).toBe(
-      "SCO Series — CO₂ Incubators — SCO2W (Water Jacket, 1.8 cu.ft, 115V)",
+  it("names a series variant model first, without repeating the series", () => {
+    expect(getPurchasable("BTE-CLT-INC-0021")?.name).toBe(
+      "SMI2 Microbiological Incubator (Benchtop Single, 2 cu.ft, 115V)",
     );
+  });
+
+  it("names a variant whose label repeats the model by brand and label only", () => {
+    expect(variantItemName("Labnet Spectrafuge 16M Microcentrifuge", "Spectrafuge 16M microcentrifuge, standard gray, 120V")).toBe(
+      "Labnet Spectrafuge 16M microcentrifuge, standard gray, 120V",
+    );
+  });
+
+  it("keeps product name and label when the label adds a new detail", () => {
+    expect(variantItemName("LW Scientific ZipCombo", "with 8-place rotor")).toBe(
+      "LW Scientific ZipCombo — with 8-place rotor",
+    );
+  });
+
+  it("keeps the series name when the label is not a model with details", () => {
+    expect(variantItemName("SMI Series — Microbiological Incubators", "Custom build")).toBe(
+      "SMI Series — Microbiological Incubators — Custom build",
+    );
+  });
+
+  it("gives every purchasable item a distinct name", () => {
+    const names = listPurchasable().map((item) => item.name);
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it("returns undefined for an unpriced, quote-only product", () => {
