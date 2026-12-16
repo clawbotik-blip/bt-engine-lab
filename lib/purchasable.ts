@@ -25,6 +25,30 @@ function isValidPrice(price: number | undefined): price is number {
   return typeof price === "number" && Number.isInteger(price) && price > 0;
 }
 
+/**
+ * The name a variant is sold under: in the cart, at checkout and in order emails.
+ * Kept short without losing what identifies the item:
+ *  - "SMI Series — Microbiological Incubators" + "SMI2 (Benchtop Single, 2 cu.ft, 115V)"
+ *    gives "SMI2 Microbiological Incubator (Benchtop Single, 2 cu.ft, 115V)";
+ *  - a label that repeats the model, "Spectrafuge 16M microcentrifuge, gray, 120V" under
+ *    "Labnet Spectrafuge 16M Microcentrifuge", gives "Labnet Spectrafuge 16M microcentrifuge, gray, 120V";
+ *  - anything else keeps "<product> — <label>".
+ */
+export function variantItemName(productName: string, label: string): string {
+  const series = productName.match(/^\S+ Series — (.+)$/);
+  const model = label.match(/^(\S+) (\(.+\))$/);
+  if (series && model) {
+    const kind = series[1].replace(/s$/, "");
+    return `${model[1]} ${kind} ${model[2]}`;
+  }
+
+  const firstWord = label.split(" ")[0];
+  const at = productName.toLowerCase().indexOf(` ${firstWord.toLowerCase()}`);
+  if (firstWord.length > 2 && at > 0) return `${productName.slice(0, at)} ${label}`;
+
+  return `${productName} — ${label}`;
+}
+
 /** The purchasable items a product yields; empty when it cannot be bought online. */
 export function purchasablesFor(product: Product): Purchasable[] {
   if (product.purchaseMode === "quote" || !product.inStock) return [];
@@ -40,7 +64,7 @@ export function purchasablesFor(product: Product): Purchasable[] {
   if (product.variants && product.variants.length > 0) {
     return product.variants
       .filter((v) => isValidPrice(v.price))
-      .map((v) => ({ ...base, sku: v.sku, mpn: v.mpn, name: `${product.name} — ${v.label}`, price: v.price }));
+      .map((v) => ({ ...base, sku: v.sku, mpn: v.mpn, name: variantItemName(product.name, v.label), price: v.price }));
   }
 
   if (isValidPrice(product.price)) {
