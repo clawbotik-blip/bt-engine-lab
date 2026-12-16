@@ -53,7 +53,7 @@ const localBusinessJsonLd = {
   telephone: "+13477773990",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "6200 Variel Ave, Apt 617",
+    streetAddress: "6200 Variel Ave",
     addressLocality: "Woodland Hills",
     addressRegion: "CA",
     postalCode: "91367",

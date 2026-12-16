@@ -11,20 +11,20 @@
 export const BUSINESS = {
   name: "BT Engine Lab",
   legalName: "BT Engine Lab LLC",
-  // [[OWNER: this is a residential apartment address. Replace it with a business or suite address if you have one.]]
-  addressLines: ["6200 Variel Ave, Apt 617", "Woodland Hills, CA 91367"],
+  // The owner chose to show the street address without the unit number (2026-12-16).
+  addressLines: ["6200 Variel Ave", "Woodland Hills, CA 91367"],
   phoneDisplay: "(347) 777-3990",
   phoneHref: "tel:+13477773990",
   hours: "Monday – Friday, 9:00 AM – 6:00 PM PT",
-  // [[OWNER: public support email address. None is shown on the site until this is set.]]
-  supportEmail: null as string | null,
+  // Public support email, set by the owner (2026-12-16).
+  supportEmail: "berdia@btenginelab.com" as string | null,
 };
 
 export const POLICY = {
-  lastUpdated: "December 15, 2026",
-  // [[OWNER: return window in days, counted from delivery. Suggested: 30.]]
-  returnWindowDays: 30,
-  // [[OWNER: restocking fee on non-defective returns. Suggested: 15, or 0 for none.]]
+  lastUpdated: "December 16, 2026",
+  // Return window in days, counted from delivery. Set by the owner (2026-12-16).
+  returnWindowDays: 14,
+  // Restocking fee on non-defective returns. Confirmed by the owner (2026-12-16).
   restockingFeePercent: 15,
   // [[OWNER: business days to issue a refund after a return arrives or an order is cancelled. Suggested: 10.]]
   refundBusinessDays: 10,

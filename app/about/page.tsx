@@ -68,7 +68,7 @@ export default function AboutPage() {
               <h3 className="font-bold text-brand-navy text-lg">Berdia Tsutskiridze</h3>
               <p className="text-sm text-slate-500 mb-4">Founder & Owner, BT Engine Lab LLC</p>
               <address className="not-italic text-sm text-slate-500 space-y-1">
-                <div>6200 Variel Ave, Apt 617</div>
+                <div>6200 Variel Ave</div>
                 <div>Woodland Hills, CA 91367</div>
                 <div>
                   <a href="tel:+13477773990" className="text-cyan-600 hover:text-cyan-500 transition-colors">
@@ -128,7 +128,7 @@ export default function AboutPage() {
               </p>
               <address className="not-italic rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 space-y-1">
                 <div className="font-semibold text-brand-navy">BT Engine Lab LLC</div>
-                <div>6200 Variel Ave, Apt 617</div>
+                <div>6200 Variel Ave</div>
                 <div>Woodland Hills, CA 91367</div>
                 <div><a href="tel:+13477773990" className="text-cyan-600 hover:text-cyan-500 transition-colors">(347) 777-3990</a></div>
               </address>
