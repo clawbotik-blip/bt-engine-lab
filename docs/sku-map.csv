@@ -48,15 +48,15 @@ sri-refrigerated-incubators,"SRI20PF (Drosophila (+15 °C to +40 °C), 19.3 cu.f
 sri-refrigerated-incubators,"SRI20PF-2 (Drosophila (+15 °C to +40 °C), 19.3 cu.ft, 230V)",SRI20PF-2,BTE-SHL-INC-0013,SRI20PF-2
 sri-refrigerated-incubators,"SRI21D (Diurnal (0 °C to +45 °C), 20.3 cu.ft, 115V)",SRI21D,BTE-SHL-INC-0014,SRI21D
 sri-refrigerated-incubators,"SRI21D-2 (Diurnal (0 °C to +45 °C), 20.3 cu.ft, 230V)",SRI21D-2,BTE-SHL-INC-0015,SRI21D-2
-lw-scientific-biovid-4k,,BioVID 4K,BTE-LWS-CAM-0001,
-lw-scientific-biovid-hd-1080-plus,,BioVID HD 1080+,BTE-LWS-CAM-0003,
-lw-scientific-biovid-hd-1080-plus-monitor,,BioVID HD 1080+ Monitor,BTE-LWS-CAM-0004,
-lw-scientific-biovid-4k-monitor,,BioVID-4K Monitor,BTE-LWS-CAM-0002,
+lw-scientific-biovid-4k,,BioVID 4K,BTE-LWS-CAM-0001,BVC-4K16-CMT3
+lw-scientific-biovid-hd-1080-plus,,BioVID HD 1080+,BTE-LWS-CAM-0003,BVC-1080-CMT3
+lw-scientific-biovid-hd-1080-plus-monitor,,BioVID HD 1080+ Monitor,BTE-LWS-CAM-0004,BVC-1080-TVK3
+lw-scientific-biovid-4k-monitor,,BioVID-4K Monitor,BTE-LWS-CAM-0002,BVC-4K16-TVK3
 lw-scientific-biovidkit,,BioVIDKit,BTE-LWS-CAM-0005,
-lw-scientific-blood-rocker,,Blood Rocker,BTE-LWS-SHK-0001,
+lw-scientific-blood-rocker,,Blood Rocker,BTE-LWS-SHK-0001,MXL-BLF7-16T1
 lw-scientific-bvp-scrn-1163,,BVP-SCRN-1163,BTE-LWS-CAM-0006,BVP-SCRN-1163
 lw-scientific-cna-tach-dhh7,,CNA-TACH-DHH7,BTE-LWS-TAC-0001,CNA-TACH-DHH7
-lw-scientific-combo-v24t,,Combo V24T,BTE-LWS-CEN-0001,
+lw-scientific-combo-v24t,,Combo V24T,BTE-LWS-CEN-0001,CMC-1224-77T3
 lw-scientific-cpl-fxdr-05s3,,CPL-FXDR-05S3,BTE-LWS-SLD-0001,CPL-FXDR-05S3
 lw-scientific-cpl-fxdr-10s3,,CPL-FXDR-10S3,BTE-LWS-SLD-0002,CPL-FXDR-10S3
 lw-scientific-ctl-difd-08kp,,CTL-DIFD-08KP,BTE-LWS-CNT-0001,CTL-DIFD-08KP
@@ -68,7 +68,7 @@ lw-scientific-ctl-refm-prsg,,CTL-REFM-PRSG,BTE-LWS-REF-0002,CTL-REFM-PRSG
 lw-scientific-cytoprep,,CytoPrep,BTE-LWS-SLD-0003,
 lw-scientific-dbl-08pl-50dp,,DBL-08PL-50DP,BTE-LWS-DRY-0001,DBL-08PL-50DP
 lw-scientific-dbl-24pl-15dp,,DBL-24PL-15DP,BTE-LWS-DRY-0002,DBL-24PL-15DP
-lw-scientific-digital-rotator,,Digital Rotator,BTE-LWS-ROT-0001,
+lw-scientific-digital-rotator,,Digital Rotator,BTE-LWS-ROT-0001,RTL-BLVD-24T3
 lw-scientific-dm-dual-mag,,DM Dual Mag,BTE-LWS-MIC-0001,
 lw-scientific-dmm-s12n-pa77,,DMM-S12N-PA77,BTE-LWS-MIC-0002,DMM-S12N-PA77
 lw-scientific-dmm-s13n-7ll3,,DMM-S13N-7LL3,BTE-LWS-MIC-0003,DMM-S13N-7LL3
@@ -121,7 +121,7 @@ lw-scientific-m5c-24au-15t1,,M5C-24AU-15T1,BTE-LWS-CEN-0015,M5C-24AU-15T1
 lw-scientific-m5c-bksu-15t1,,M5C-BKSU-15T1,BTE-LWS-CEN-0016,M5C-BKSU-15T1
 lw-scientific-m5c-bksu-50t1,,M5C-BKSU-50T1,BTE-LWS-CEN-0017,M5C-BKSU-50T1
 lw-scientific-manual-counter,,Manual Counter,BTE-LWS-CNT-0005,
-lw-scientific-megavid,,MegaVID,BTE-LWS-CAM-0009,
+lw-scientific-megavid,,MegaVID,BTE-LWS-CAM-0009,MVC-12MP-WIFI
 lw-scientific-mhc-2412-77t1,,MHC-2412-77T1,BTE-LWS-CEN-0018,MHC-2412-77T1
 lw-scientific-mhc-24hd-75t1,,MHC-24HD-75T1,BTE-LWS-CEN-0019,MHC-24HD-75T1
 lw-scientific-minivid-usb,,MiniVid USB,BTE-LWS-CAM-0010,
@@ -146,10 +146,10 @@ lw-scientific-r3m-mn4a-dal3,,R3M-MN4A-DAL3,BTE-LWS-MIC-0030,R3M-MN4A-DAL3
 lw-scientific-r3m-tn4a-dal3,,R3M-TN4A-DAL3,BTE-LWS-MIC-0031,R3M-TN4A-DAL3
 lw-scientific-r3m-tn4a-dalp,,R3M-TN4A-DALP,BTE-LWS-MIC-0032,R3M-TN4A-DALP
 lw-scientific-r3m-tn4a-dpl3,,R3M-TN4A-DPL3,BTE-LWS-MIC-0033,R3M-TN4A-DPL3
-lw-scientific-readywarm-station,,ReadyWARM Station,BTE-LWS-WRM-0001,
+lw-scientific-readywarm-station,,ReadyWARM Station,BTE-LWS-WRM-0001,FWL-04PL-BTD3
 lw-scientific-revelation-iii,,Revelation III,BTE-LWS-MIC-0034,
 lw-scientific-shl-ppf7-06f1,,SHL-PPF7-06F1,BTE-LWS-SHK-0002,SHL-PPF7-06F1
-lw-scientific-slide-warmer,,Slide Warmer,BTE-LWS-WRM-0002,
+lw-scientific-slide-warmer,,Slide Warmer,BTE-LWS-WRM-0002,SWL-14PL-77DP
 lw-scientific-student-pro,,Student Pro,BTE-LWS-MIC-0035,
 lw-scientific-turbomixer,,TurboMixer,BTE-LWS-MIX-0003,
 lw-scientific-usa-incubator,,USA Incubator,BTE-LWS-INC-0005,
@@ -167,7 +167,7 @@ lw-scientific-zcc-06ad-02t3,,ZCC-06AD-02T3,BTE-LWS-CEN-0028,ZCC-06AD-02T3
 lw-scientific-zcc-1206-77t3,,ZCC-1206-77T3,BTE-LWS-CEN-0029,ZCC-1206-77T3
 lw-scientific-zcc-12hd-40t3,,ZCC-12HD-40T3,BTE-LWS-CEN-0030,ZCC-12HD-40T3
 lw-scientific-zipcombo,,ZipCombo,BTE-LWS-CEN-0032,
-lw-scientific-zip-iq-tt,,Zip-IQ TT,BTE-LWS-CEN-0031,
+lw-scientific-zip-iq-tt,,Zip-IQ TT,BTE-LWS-CEN-0031,ZIC-06AD-15T3
 labnet-spectrafuge-16m,,C0160,BTE-LAB-CEN-0005,
 labnet-spectrafuge-16m,"Spectrafuge 16M microcentrifuge, standard gray, 120V",C0160,BTE-LAB-CEN-0006,C0160
 labnet-spectrafuge-16m,"Spectrafuge 16M microcentrifuge, red, 120V",C0160-R,BTE-LAB-CEN-0007,C0160-R

@@ -48,7 +48,9 @@ describe("catalog SKUs", () => {
     // A product family listed by name has no single part number.
     expect(bySlug("lw-scientific-zipcombo").mpn).toBeUndefined();
     expect(bySlug("sco-co2-incubators").mpn).toBeUndefined();
-    expect(bySlug("labnet-spectrafuge-16m").quoteVariants!.map((v) => v.mpn)).toEqual(["C0160", "C0160-R"]);
+    const spectrafuge = bySlug("labnet-spectrafuge-16m");
+    expect(spectrafuge.variants!.map((v) => v.mpn)).toEqual(["C0160"]);
+    expect(spectrafuge.quoteVariants!.map((v) => v.mpn)).toEqual(["C0160-R"]);
     for (const unit of units) {
       if (unit.mpn !== undefined) {
         expect(unit.mpn.trim(), unitKey(unit)).not.toBe("");
@@ -74,9 +76,28 @@ describe("assignSkus", () => {
     const assigned = assignSkus(list);
     expect(assigned.get("a#product#0")).toBe("BTE-LWS-CEN-0001");
     expect(assigned.get("b#product#0")).toBe("BTE-LWS-CEN-0002");
-    expect(assigned.get("b#quoteVariant#0")).toBe("BTE-LWS-CEN-0003");
-    expect(assigned.get("b#quoteVariant#1")).toBe("BTE-LWS-CEN-0004");
+    expect(assigned.get("b#model#0")).toBe("BTE-LWS-CEN-0003");
+    expect(assigned.get("b#model#1")).toBe("BTE-LWS-CEN-0004");
     expect([...assignSkus([...list].reverse())]).toEqual(expect.arrayContaining([...assigned]));
+  });
+
+  it("keeps a model's SKU when it moves from quote-only to buyable", () => {
+    const before = assignSkus([unit("a", "product", 0), unit("a", "quoteVariant", 0), unit("a", "quoteVariant", 1)]);
+    const after = assignSkus([unit("a", "product", 0), unit("a", "quoteVariant", 0), unit("a", "variant", 1)]);
+    expect([...after]).toEqual([...before]);
+  });
+
+  it("orders a product's models by their place in its model list, whichever list they are in", () => {
+    const product = {
+      ...products.find((p) => p.slug === "labnet-spectrafuge-16m")!,
+      variants: [{ sku: "second", label: "second", price: 100, position: 1 }],
+      quoteVariants: [{ sku: "first", description: "first", listPriceUsd: 1, position: 0 }],
+    };
+    expect(catalogUnits([product]).map((u) => [u.sku, u.index])).toEqual([
+      [product.sku, 0],
+      ["first", 0],
+      ["second", 1],
+    ]);
   });
 
   it("counts each brand and type separately", () => {

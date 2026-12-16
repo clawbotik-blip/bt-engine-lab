@@ -52,7 +52,8 @@ describe("getPurchasable", () => {
 describe("listPurchasable", () => {
   it("lists every incubator model in both voltages", () => {
     // 23 models in the SCO, SMI and SRI series, each in 115V and 230V.
-    expect(listPurchasable()).toHaveLength(46);
+    const incubatorSlugs = new Set(products.filter((p) => p.models).map((p) => p.slug));
+    expect(listPurchasable().filter((p) => incubatorSlugs.has(p.productSlug))).toHaveLength(46);
     expect(getPurchasable("SSI2")).toBeUndefined();
   });
 
@@ -68,7 +69,7 @@ describe("listPurchasable", () => {
 
 describe("purchasablesFor", () => {
   const priced: Product = {
-    ...productBySlug("labnet-fastpette-pro"),
+    ...productBySlug("lw-scientific-zipcombo"),
     purchaseMode: "buy",
     price: 24900,
     inStock: true,
@@ -81,10 +82,10 @@ describe("purchasablesFor", () => {
         productSlug: priced.slug,
         sku: priced.sku,
         mpn: undefined,
-        name: "Labnet FastPette Pro Pipet Controller",
+        name: "LW Scientific ZipCombo",
         price: 24900,
         currency: "usd",
-        shippingClass: "parcel",
+        shippingClass: "freight",
       },
     ]);
     expect(isBuyable(priced)).toBe(true);
@@ -129,12 +130,13 @@ describe("price display", () => {
   });
 
   it("shows Quote only for an unpriced product", () => {
-    expect(displayPrice(productBySlug("labnet-fastpette-pro"))).toBe("Quote only");
+    expect(displayPrice(productBySlug("lw-scientific-zipcombo"))).toBe("Quote only");
   });
 
   it("marks the catalog's buyable products", () => {
     expect(isBuyable(productBySlug("sco-co2-incubators"))).toBe(true);
-    expect(isBuyable(productBySlug("labnet-fastpette-pro"))).toBe(false);
+    expect(isBuyable(productBySlug("lw-scientific-zipcombo"))).toBe(false);
+    expect(isBuyable(productBySlug("labnet-fastpette-pro"))).toBe(true);
   });
 });
 

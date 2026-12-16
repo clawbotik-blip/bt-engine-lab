@@ -8,8 +8,8 @@ import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
-import { displayPrice, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
-import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
+import { displayPrice, formatCents, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
+import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PARCEL_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -168,7 +168,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 </Link>
               </div>
               <div className="mt-4 space-y-1 text-xs text-slate-500">
-                {buyable && product.shippingClass === "freight" && <p>{FREIGHT_NOTICE}</p>}
+                {buyable && <p>{product.shippingClass === "freight" ? FREIGHT_NOTICE : PARCEL_NOTICE}</p>}
                 {buyable && product.leadTimeDays !== undefined && <p>Typical lead time: {product.leadTimeDays} days.</p>}
                 {buyable && (
                   <p>
@@ -220,9 +220,65 @@ export default async function ProductDetailPage({ params }: Props) {
                 </section>
                 )}
 
+                {!product.models && product.variants && product.variants.length > 0 && (
+                  <section aria-labelledby="models-heading">
+                    <h2 id="models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
+                    <div className="rounded-xl border border-slate-100 overflow-x-auto">
+                      <table className="w-full text-sm min-w-[720px]" aria-label={`${product.name} models and prices`}>
+                        <thead>
+                          <tr className="bg-brand-navy text-white text-left">
+                            <th className="px-4 py-3 font-medium">SKU</th>
+                            <th className="px-4 py-3 font-medium">Mfr. part #</th>
+                            <th className="px-4 py-3 font-medium">Description</th>
+                            <th className="px-4 py-3 font-medium text-right">Price (USD)</th>
+                            <th className="px-4 py-3 font-medium text-center">Buy</th>
+                            <th className="px-4 py-3 font-medium text-center">Quote</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {product.variants.map((v, i) => (
+                            <tr key={v.sku} className={i % 2 === 0 ? "bg-brand-light" : "bg-white"}>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{v.sku}</td>
+                              <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap">{v.mpn ?? "—"}</td>
+                              <td className="px-4 py-3 text-slate-700">{v.label}</td>
+                              <td className="px-4 py-3 text-slate-700 text-right whitespace-nowrap">{formatCents(v.price)}</td>
+                              <td className="px-4 py-3 text-center">
+                                {getPurchasable(v.sku) ? (
+                                  <AddToCartButton
+                                    sku={v.sku}
+                                    label="Add to Cart"
+                                    ariaLabel={`Add ${v.mpn ?? v.sku} to cart`}
+                                    className="inline-flex items-center whitespace-nowrap rounded-md border border-navy-900/20 bg-white px-3 py-2 text-xs font-semibold text-brand-navy hover:border-cyan-500 hover:text-cyan-700 transition-colors"
+                                  />
+                                ) : (
+                                  "—"
+                                )}
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <Link
+                                  href={`/request-quote?product=${encodeURIComponent(product.name + " — " + (v.mpn ?? v.label))}&sku=${encodeURIComponent(v.sku)}`}
+                                  aria-label={`Request a quote for ${v.mpn ?? v.sku}`}
+                                  className="inline-flex items-center whitespace-nowrap rounded-md bg-cyan-500 px-3 py-1 text-xs font-semibold text-brand-navy hover:bg-cyan-400 transition-colors"
+                                >
+                                  Quote
+                                </Link>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-2">
+                      Prices in USD, before sales tax and shipping. Contact us for volume pricing.
+                    </p>
+                  </section>
+                )}
+
                 {product.quoteVariants && product.quoteVariants.length > 0 && (
                   <section aria-labelledby="quote-models-heading">
-                    <h2 id="quote-models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">Models &amp; Pricing</h2>
+                    <h2 id="quote-models-heading" className="scroll-mt-24 text-xl font-bold text-brand-navy mb-4">
+                      {product.variants && product.variants.length > 0 ? "Models Sold by Quote" : <>Models &amp; Pricing</>}
+                    </h2>
                     <div className="rounded-xl border border-slate-100 overflow-x-auto">
                       <table className="w-full text-sm min-w-[620px]" aria-label={`${product.name} models and pricing`}>
                         <thead>

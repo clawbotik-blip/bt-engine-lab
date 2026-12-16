@@ -6,19 +6,19 @@ import type { Product } from "@/lib/products";
  * there). Descriptions, applications and specifications are BT Engine Lab's
  * own wording, limited to facts in each product's short description.
  *
- * These products are quote-only. `referencePriceUsd` is another retailer's
- * public selling price on the import date, kept for internal reference. It is
- * NOT BT Engine Lab's price and must never be charged.
+ * A product with a `price` (in cents) is sold online; the rest are quote-only.
+ * The prices were approved by the owner on 2026-12-15 from manufacturer list
+ * price and distributor research: see docs/price-proposal.csv. Change a price
+ * only with the owner's approval, then run `npm run stripe:sync`.
  *
- * TODO(owner): replace `referencePriceUsd` with real dealer pricing from LW
- * Scientific before enabling checkout for any of these. To sell one online,
- * give it a `price` in cents and a `purchaseMode` of "buy" or "both"; until
- * then the cart and the checkout server both refuse it.
+ * `referencePriceUsd` is another retailer's public selling price on the import
+ * date, kept for internal reference. It is NOT BT Engine Lab's price and must
+ * never be charged.
  */
 
 /**
- * Off: LW Scientific products show "Quote only".
- * On: they also show "From $X (reference price)". Still quote-only either way.
+ * Off: products without a price show "Quote only".
+ * On: they also show "From $X (reference price)". They stay quote-only either way.
  */
 export const SHOW_LW_REFERENCE_PRICES = false;
 
@@ -38,13 +38,14 @@ type LwEntry = Required<
     | "referencePriceUsd"
   >
 > &
-  Pick<Product, "mpn">;
+  Pick<Product, "mpn" | "price" | "priceCheckedAt">;
 
 const entries: LwEntry[] = [
   {
     slug: "lw-scientific-biovid-4k",
     name: "LW Scientific BioVID 4K",
     sku: "BTE-LWS-CAM-0001",
+    mpn: "BVC-4K16-CMT3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID-4K Video Cam, 8mp, 4K, HDMI, USB, Software, SD card, C-mount",
@@ -54,11 +55,14 @@ const entries: LwEntry[] = [
     specifications: {"Sensor": "8 MP", "Video": "4K", "Outputs": "HDMI, USB", "Storage": "SD card", "Mount": "C-mount", "Included": "Software"},
     images: ["/images/products/lw-scientific/lw-scientific-biovid-4k-1.jpg", "/images/products/lw-scientific/lw-scientific-biovid-4k-2.jpg", "/images/products/lw-scientific/lw-scientific-biovid-4k-3.jpg", "/images/products/lw-scientific/lw-scientific-biovid-4k-4.jpg"],
     referencePriceUsd: 1586.67,
+    price: 175000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-biovid-hd-1080-plus",
     name: "LW Scientific BioVID HD 1080+",
     sku: "BTE-LWS-CAM-0003",
+    mpn: "BVC-1080-CMT3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID 1080 Video Cam, 2mp, 1080p, HDMI, USB, Software, SD card, C-mount",
@@ -68,11 +72,14 @@ const entries: LwEntry[] = [
     specifications: {"Sensor": "2 MP", "Video": "1080p", "Outputs": "HDMI, USB", "Storage": "SD card", "Mount": "C-mount", "Included": "Software"},
     images: ["/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-1.jpg", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-2.jpg", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-3.jpg", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-4.jpg"],
     referencePriceUsd: 1174.13,
+    price: 129500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-biovid-hd-1080-plus-monitor",
     name: "LW Scientific BioVID HD 1080+ Monitor",
     sku: "BTE-LWS-CAM-0004",
+    mpn: "BVC-1080-TVK3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID 1080+ Camera with 13.3 inch Monitor - Combo - mounts to any trinoc C-mount",
@@ -82,11 +89,14 @@ const entries: LwEntry[] = [
     specifications: {"Camera": "BioVID 1080+", "Monitor": "13.3-inch", "Mount": "Trinocular C-mount"},
     images: ["/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-1.webp", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-2.webp"],
     referencePriceUsd: 1700.0,
+    price: 187500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-biovid-4k-monitor",
     name: "LW Scientific BioVID-4K Monitor",
     sku: "BTE-LWS-CAM-0002",
+    mpn: "BVC-4K16-TVK3",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "BioVID-4K Camera with 13.3 inch Monitor - Combo - mounts to any trinoc C-mount",
@@ -96,6 +106,8 @@ const entries: LwEntry[] = [
     specifications: {"Camera": "BioVID 4K", "Monitor": "13.3-inch", "Mount": "Trinocular C-mount"},
     images: ["/images/products/lw-scientific/lw-scientific-biovid-4k-monitor-1.webp"],
     referencePriceUsd: 2085.33,
+    price: 230000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-biovidkit",
@@ -115,6 +127,7 @@ const entries: LwEntry[] = [
     slug: "lw-scientific-blood-rocker",
     name: "LW Scientific Blood Rocker",
     sku: "BTE-LWS-SHK-0001",
+    mpn: "MXL-BLF7-16T1",
     subcategory: "Shakers and Rockers",
     subcategorySlug: "shakers-and-rockers",
     shortDescription: "Rocker - Mixer, Blood tube rocker, 16 tubes, 110vAC (220v avail)",
@@ -124,6 +137,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "16 tubes", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-blood-rocker-1.jpg", "/images/products/lw-scientific/lw-scientific-blood-rocker-2.jpg", "/images/products/lw-scientific/lw-scientific-blood-rocker-3.jpg", "/images/products/lw-scientific/lw-scientific-blood-rocker-4.jpg"],
     referencePriceUsd: 408.0,
+    price: 45000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-bvp-scrn-1163",
@@ -139,6 +154,8 @@ const entries: LwEntry[] = [
     specifications: {"Screen": "13-inch, 1080p", "Input": "HDMI", "Mounting": "On BioVID cameras"},
     images: ["/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-1.webp", "/images/products/lw-scientific/lw-scientific-biovid-hd-1080-plus-monitor-1.webp", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-3.jpg", "/images/products/lw-scientific/lw-scientific-bvp-scrn-1163-4.jpg"],
     referencePriceUsd: 521.33,
+    price: 57500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-cna-tach-dhh7",
@@ -154,11 +171,14 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Hand-held strobe tachometer"},
     images: ["/images/products/lw-scientific/lw-scientific-cna-tach-dhh7-1.webp", "/images/products/lw-scientific/lw-scientific-cna-tach-dhh7-2.webp"],
     referencePriceUsd: 272.0,
+    price: 30000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-combo-v24t",
     name: "LW Scientific Combo V24T",
     sku: "BTE-LWS-CEN-0001",
+    mpn: "CMC-1224-77T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Combo V24T, digital, brushless, 12pl TT rotor and 24pl Crit rotor, 110/220v auto",
@@ -168,6 +188,8 @@ const entries: LwEntry[] = [
     specifications: {"Control": "Digital", "Motor": "Brushless", "Rotors": "12-place test tube; 24-place microhematocrit", "Power": "110/220 V, auto-switching"},
     images: ["/images/products/lw-scientific/lw-scientific-combo-v24t-1.jpg", "/images/products/lw-scientific/lw-scientific-combo-v24t-2.jpg", "/images/products/lw-scientific/lw-scientific-combo-v24t-3.jpg", "/images/products/lw-scientific/lw-scientific-combo-v24t-4.jpg"],
     referencePriceUsd: 1881.33,
+    price: 207500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-cpl-fxdr-05s3",
@@ -183,6 +205,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "5 slides", "Function": "Fix and dry", "Power": "100–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.webp", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg"],
     referencePriceUsd: 398.93,
+    price: 44000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-cpl-fxdr-10s3",
@@ -198,6 +222,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "10 slides", "Function": "Fix and dry", "Power": "100–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-cpl-fxdr-10s3-1.webp", "/images/products/lw-scientific/lw-scientific-cpl-fxdr-05s3-1.jpg"],
     referencePriceUsd: 462.4,
+    price: 51000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-difd-08kp",
@@ -213,6 +239,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Digital", "Keys": "8", "Power": "90–240 V AC adapter or 2 AA batteries"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-difd-08kp-3.jpg"],
     referencePriceUsd: 258.4,
+    price: 28500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-difm-05ky",
@@ -228,6 +256,8 @@ const entries: LwEntry[] = [
     specifications: {"Keys": "5"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg"],
     referencePriceUsd: 176.8,
+    price: 19500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-difm-08ky",
@@ -243,6 +273,8 @@ const entries: LwEntry[] = [
     specifications: {"Keys": "8"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-difm-05ky-1.jpg"],
     referencePriceUsd: 199.47,
+    price: 22000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-hemm-gldr",
@@ -258,6 +290,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Hemacytometer", "Chamber": "Neubauer"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-hemm-gldr-1.jpg"],
     referencePriceUsd: 163.2,
+    price: 18000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-refm-br32",
@@ -273,6 +307,8 @@ const entries: LwEntry[] = [
     specifications: {"Scale": "Brix 0–32%", "Measures": "Sugar content"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-br32-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-2.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-br32-3.jpg"],
     referencePriceUsd: 235.73,
+    price: 26000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ctl-refm-prsg",
@@ -288,6 +324,8 @@ const entries: LwEntry[] = [
     specifications: {"Measures": "Urine specific gravity; serum total protein"},
     images: ["/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-1.jpg", "/images/products/lw-scientific/lw-scientific-ctl-refm-prsg-2.jpg"],
     referencePriceUsd: 235.73,
+    price: 26000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-cytoprep",
@@ -317,6 +355,8 @@ const entries: LwEntry[] = [
     specifications: {"Heat blocks": "Two, 4-place, 50 ml", "Control": "Digital", "Power": "90–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-4.webp"],
     referencePriceUsd: 902.13,
+    price: 99500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-dbl-24pl-15dp",
@@ -332,11 +372,14 @@ const entries: LwEntry[] = [
     specifications: {"Heat blocks": "Two, 12-place, 15 ml", "Control": "Digital", "Power": "90–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-1.jpg", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-2.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-3.webp", "/images/products/lw-scientific/lw-scientific-dbl-08pl-50dp-4.webp"],
     referencePriceUsd: 902.13,
+    price: 99500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-digital-rotator",
     name: "LW Scientific Digital Rotator",
     sku: "BTE-LWS-ROT-0001",
+    mpn: "RTL-BLVD-24T3",
     subcategory: "Tube Rotators",
     subcategorySlug: "tube-rotators",
     shortDescription: "Rotator - variable speed, digital timer and tachometer, 100v-240v",
@@ -346,6 +389,8 @@ const entries: LwEntry[] = [
     specifications: {"Speed": "Variable", "Display": "Digital timer and tachometer", "Power": "100–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-digital-rotator-1.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-2.jpg", "/images/products/lw-scientific/lw-scientific-digital-rotator-3.jpg"],
     referencePriceUsd: 516.8,
+    price: 57000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-dm-dual-mag",
@@ -375,6 +420,8 @@ const entries: LwEntry[] = [
     specifications: {"Magnification": "10x / 20x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
     images: ["/images/products/lw-scientific/lw-scientific-dmm-s12n-pa77-1.webp"],
     referencePriceUsd: 1405.33,
+    price: 155000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-dmm-s13n-7ll3",
@@ -390,6 +437,8 @@ const entries: LwEntry[] = [
     specifications: {"Magnification": "10x / 30x", "Stand": "Dual LED light stand", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-dm-dual-mag-1.jpg"],
     referencePriceUsd: 566.67,
+    price: 62500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-dmm-s13n-pl77",
@@ -405,6 +454,8 @@ const entries: LwEntry[] = [
     specifications: {"Magnification": "10x / 30x", "Stand": "Pole stand", "Illumination": "None included"},
     images: ["/images/products/lw-scientific/lw-scientific-dmm-s13n-pl77-1.webp"],
     referencePriceUsd: 498.67,
+    price: 55000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-dry-bath",
@@ -476,6 +527,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8af-1503-1.webp", "/images/products/lw-scientific/lw-scientific-e8-3.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 453.33,
+    price: 50000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8af-150p",
@@ -491,6 +544,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8af-150p-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 503.2,
+    price: 55500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8af-cr03",
@@ -506,6 +561,8 @@ const entries: LwEntry[] = [
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "3,500 rpm, fixed", "Timer": "Yes", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8-combination-3.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 997.33,
+    price: 110000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8at-15t3",
@@ -521,6 +578,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "3,500 rpm", "Control": "Touch", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8at-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-e8-1.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 806.93,
+    price: 80946,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8at-15tp",
@@ -536,6 +595,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place", "Speed": "3,500 rpm", "Control": "Touch", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8at-15tp-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 865.87,
+    price: 95500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8at-crt3",
@@ -551,6 +612,8 @@ const entries: LwEntry[] = [
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "3,500 rpm", "Control": "Touch", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8-combination-1.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 1450.67,
+    price: 160000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8av-1503",
@@ -566,6 +629,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8av-1503-1.webp", "/images/products/lw-scientific/lw-scientific-e8-2.webp", "/images/products/lw-scientific/lw-scientific-e8-4.webp"],
     referencePriceUsd: 553.07,
+    price: 61000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8av-150p",
@@ -581,6 +646,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "12 V vehicle socket (cigarette-lighter plug)", "Included": "Car seat accessory"},
     images: ["/images/products/lw-scientific/lw-scientific-e8c-u8av-150p-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-1.webp", "/images/products/lw-scientific/lw-scientific-e8-portafuge-2.webp"],
     referencePriceUsd: 612.0,
+    price: 67500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-e8c-u8av-cr03",
@@ -596,6 +663,8 @@ const entries: LwEntry[] = [
     specifications: {"Carriers": "Test tube and microhematocrit (crit)", "Speed": "Variable, up to 3,500 rpm", "Timer": "Yes", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-e8-combination-2.webp", "/images/products/lw-scientific/lw-scientific-e8-combination-2.jpg"],
     referencePriceUsd: 1110.67,
+    price: 122500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-edm-mm3a-dal3",
@@ -611,6 +680,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Monocular", "Objectives": "Three", "Illumination": "LED", "Condenser": "Abbe, with iris diaphragm", "Focus": "Coaxial", "Stage": "Built-in mechanical stage"},
     images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 489.6,
+    price: 54000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-edm-mm4a-dal3",
@@ -626,6 +697,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Monocular", "Objectives": "Four", "Illumination": "LED", "Condenser": "Abbe, with iris diaphragm", "Focus": "Coaxial", "Stage": "Built-in mechanical stage"},
     images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 525.87,
+    price: 58000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-edm-tm3a-dal3",
@@ -641,6 +714,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Monocular with teaching head", "Objectives": "Three", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-edm-mm3a-dal3-1.jpg"],
     referencePriceUsd: 562.13,
+    price: 62000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-edm-tm4a-dal3",
@@ -671,6 +746,8 @@ const entries: LwEntry[] = [
     specifications: {"Mounting": "Wall", "Control": "Digital", "Power": "90–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-fwl-015l-d053-1.webp", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-1.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-2.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-3.jpg", "/images/products/lw-scientific/lw-scientific-fwl-015l-d053-4.jpg"],
     referencePriceUsd: 1065.33,
+    price: 117500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4-infinity",
@@ -728,6 +805,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: 1790.67,
+    price: 197500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4m-bn4a-isl3",
@@ -758,6 +837,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED", "Camera port": "0.5x focusable C-mount"},
     images: ["/images/products/lw-scientific/lw-scientific-i4-infinity-1.jpg"],
     referencePriceUsd: 2130.67,
+    price: 235000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4m-tn4a-isl3",
@@ -788,6 +869,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Optics": "Infinity PLAN", "Fluorescence": "LUMIN epi-fluorescence, 490/510 nm", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-i4s-epb4-ipl3-1.webp"],
     referencePriceUsd: 4578.67,
+    price: 505000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4s-ept4-ipl3",
@@ -803,6 +886,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Optics": "Infinity PLAN", "Fluorescence": "LUMIN epi-fluorescence, 490/510 nm", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-i4-lumin-1.jpg"],
     referencePriceUsd: 4918.67,
+    price: 542500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4s-seb4-ipl3",
@@ -818,6 +903,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Stage": "Heated", "Objectives": "Phase PLAN 10x, 20x, 40x, 100x", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-i4-semen-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-semen-2.jpg", "/images/products/lw-scientific/lw-scientific-i4-semen-3.jpg"],
     referencePriceUsd: 4488.0,
+    price: 495000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4s-set4-ipl3",
@@ -833,6 +920,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Stage": "Heated", "Objectives": "Phase PLAN 10x, 20x, 40x, 100x", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-i4-semen-1.jpg", "/images/products/lw-scientific/lw-scientific-i4-semen-2.jpg", "/images/products/lw-scientific/lw-scientific-i4-semen-3.jpg"],
     referencePriceUsd: 4850.67,
+    price: 535000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-i4s-t4bv-isl3",
@@ -848,6 +937,8 @@ const entries: LwEntry[] = [
     specifications: {"Microscope": "i4 Infinity, trinocular, S-Plan optics", "Camera": "BioVID 4K", "Monitor": "13.3-inch"},
     images: ["/images/products/lw-scientific/lw-scientific-biovidkit-1.jpg"],
     referencePriceUsd: null,
+    price: 424900,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-icl-010l-d031",
@@ -863,6 +954,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "10 L (0.35 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-icl-010l-d031-1.webp", "/images/products/lw-scientific/lw-scientific-icl-010l-d031-2.webp"],
     referencePriceUsd: 929.33,
+    price: 92250,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-icl-020l-d071",
@@ -878,6 +971,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "20 L (0.7 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-icl-020l-d071-1.webp", "/images/products/lw-scientific/lw-scientific-icl-020l-d071-2.webp"],
     referencePriceUsd: 1110.67,
+    price: 122500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-icl-030l-d101",
@@ -893,6 +988,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "30 L (1.0 cu.ft)", "Max temperature": "65 °C (150 °F)", "Control": "Digital", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-icl-030l-d101-1.webp", "/images/products/lw-scientific/lw-scientific-icl-030l-d101-2.webp"],
     referencePriceUsd: 1269.33,
+    price: 140000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ill-flr7-1071",
@@ -908,6 +1005,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Fluorescent ring light", "Power": "10 W", "Brightness": "Fixed (non-variable)"},
     images: ["/images/products/lw-scientific/lw-scientific-ill-flr7-1071-3.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-1.jpg", "/images/products/lw-scientific/lw-scientific-ill-flr7-1071-2.jpg"],
     referencePriceUsd: 158.67,
+    price: 17500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ill-leds-r603",
@@ -923,6 +1022,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Segmented LED ring light", "Bulbs": "60", "Brightness": "Variable"},
     images: ["/images/products/lw-scientific/lw-scientific-ill-leds-r603-1.jpg", "/images/products/lw-scientific/lw-scientific-ill-leds-r603-2.jpg"],
     referencePriceUsd: 430.67,
+    price: 47500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-ill-ledv-r483",
@@ -938,6 +1039,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "LED ring light", "Bulbs": "48", "Brightness": "Variable"},
     images: ["/images/products/lw-scientific/lw-scientific-ill-ledv-r483-1.jpg", "/images/products/lw-scientific/lw-scientific-ill-ledv-r483-2.jpg"],
     referencePriceUsd: 272.0,
+    price: 30000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-inm-b04a-ipl3",
@@ -953,6 +1056,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-1.jpg", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-2.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-3.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-4.png"],
     referencePriceUsd: 2312.0,
+    price: 255000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-inm-b05a-ipl3",
@@ -968,6 +1073,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Objectives": "5", "Optics": "Infinity PLAN", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-1.jpg", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-2.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-3.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-4.png"],
     referencePriceUsd: 2584.0,
+    price: 285000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-inm-t04a-ipl3",
@@ -983,6 +1090,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "Infinity PLAN", "Illumination": "LED", "Third port": "C-mount and eyetube"},
     images: ["/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-1.jpg", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-2.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-3.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-4.png"],
     referencePriceUsd: 2629.33,
+    price: 290000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-inm-t05a-ipl3",
@@ -998,6 +1107,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Objectives": "5", "Optics": "Infinity PLAN", "Illumination": "LED", "Third port": "C-mount and eyetube"},
     images: ["/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-1.jpg", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-2.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-3.png", "/images/products/lw-scientific/lw-scientific-inm-b04a-ipl3-4.png"],
     referencePriceUsd: 2901.33,
+    price: 320000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-inm-t4bv-ipl3",
@@ -1042,6 +1153,8 @@ const entries: LwEntry[] = [
     specifications: {"Type": "Inverted", "Head": "Trinocular", "Optics": "Infinity PLAN", "Objectives": "4x, 10x phase, 20x phase, 40x", "Illumination": "30 W halogen"},
     images: ["/images/products/lw-scientific/lw-scientific-l1m-t04a-dph3-1.jpg", "/images/products/lw-scientific/lw-scientific-l1m-t04a-dph3-2.jpg"],
     referencePriceUsd: 6523.47,
+    price: 719500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-m5c-08su-15t1",
@@ -1057,6 +1170,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place, swing-out", "Tube size": "3–15 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-2.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 2493.33,
+    price: 275000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-m5c-24au-15t1",
@@ -1072,6 +1187,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "24-place, angled", "Tube size": "3–15 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-m5c-24au-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 2493.33,
+    price: 275000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-m5c-bksu-15t1",
@@ -1087,6 +1204,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "Swing-out buckets, 24-place", "Tube size": "3–10 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-m5c-bksu-15t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: 3332.0,
+    price: 367500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-m5c-bksu-50t1",
@@ -1102,6 +1221,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "Swing-out buckets, 4-place", "Tube size": "50 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Power": "110 V (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-m5c-bksu-50t1-1.webp", "/images/products/lw-scientific/lw-scientific-m5c-bksu-50t1-2.webp", "/images/products/lw-scientific/lw-scientific-m5c-08su-15t1-1.jpg"],
     referencePriceUsd: null,
+    price: 295375,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-manual-counter",
@@ -1121,6 +1242,7 @@ const entries: LwEntry[] = [
     slug: "lw-scientific-megavid",
     name: "LW Scientific MegaVID",
     sku: "BTE-LWS-CAM-0009",
+    mpn: "MVC-12MP-WIFI",
     subcategory: "Microscope Cameras",
     subcategorySlug: "microscope-cameras",
     shortDescription: "MegaVID WiFi 12MP/4K Camera, WiFi to devices, USB to PC, HDMI, LAN, C-mount",
@@ -1130,6 +1252,8 @@ const entries: LwEntry[] = [
     specifications: {"Sensor": "12 MP", "Video": "4K", "Connections": "WiFi, USB, HDMI, LAN", "Mount": "C-mount"},
     images: ["/images/products/lw-scientific/lw-scientific-megavid-1.webp", "/images/products/lw-scientific/lw-scientific-megavid-2.webp", "/images/products/lw-scientific/lw-scientific-megavid-3.webp", "/images/products/lw-scientific/lw-scientific-megavid-1.jpg"],
     referencePriceUsd: 1178.67,
+    price: 130000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mhc-2412-77t1",
@@ -1145,6 +1269,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotors": "12-place microtube (1–2 ml); 24-place microhematocrit (75 mm)", "Control": "Digital", "Power": "110 V"},
     images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1360.0,
+    price: 128900,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mhc-24hd-75t1",
@@ -1160,6 +1286,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "24-place microhematocrit (75 mm)", "Max speed": "12,000 rpm", "Control": "Digital", "Included": "Reader disc", "Power": "110 V"},
     images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1224.0,
+    price: 135000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-minivid-usb",
@@ -1203,6 +1331,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "12-place microtube", "Tube size": "1–2 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "110 V"},
     images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1110.67,
+    price: 122500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mmc-24md-02t1",
@@ -1218,6 +1348,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "24-place microtube, with lid", "Tube size": "1–2 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "110 V"},
     images: ["/images/products/lw-scientific/lw-scientific-mhc-2412-77t1-1.jpg"],
     referencePriceUsd: 1722.67,
+    price: 190000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-muc-06ht-15t3",
@@ -1233,6 +1365,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "Hybrid swing-out with microhematocrit (crit) carriers", "Max speed": "3,400 rpm", "Control": "Touch", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-2.jpg"],
     referencePriceUsd: 1949.33,
+    price: 215000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-muc-06st-15t3",
@@ -1248,6 +1382,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "6-place, swing-out", "Tube size": "3–15 ml", "Max speed": "3,400 rpm", "Control": "Touch", "Feature": "0-Lock", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-3.jpg"],
     referencePriceUsd: 1269.33,
+    price: 140000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-muc-08at-15t3",
@@ -1263,6 +1399,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "8-place, angled", "Tube size": "3–15 ml", "Max speed": "3,400 rpm", "Control": "Touch", "Feature": "0-Lock", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-1.webp", "/images/products/lw-scientific/lw-scientific-muc-06ht-15t3-4.jpg"],
     referencePriceUsd: 992.8,
+    price: 109500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mvc-u5mp-emtn",
@@ -1278,6 +1416,8 @@ const entries: LwEntry[] = [
     specifications: {"Sensor": "5.1 MP", "Connection": "USB 2.0", "Mount": "Eyepiece or C-mount", "Included": "Software"},
     images: ["/images/products/lw-scientific/lw-scientific-minivid-usb-1.jpg", "/images/products/lw-scientific/lw-scientific-minivid-usb-2.jpg", "/images/products/lw-scientific/lw-scientific-minivid-usb-3.jpg"],
     referencePriceUsd: null,
+    price: 56138,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mvc-u6mp-usb3",
@@ -1293,6 +1433,8 @@ const entries: LwEntry[] = [
     specifications: {"Sensor": "6.3 MP", "Connection": "USB 3.0", "Included": "Software"},
     images: ["/images/products/lw-scientific/lw-scientific-minivid-usb-1.jpg", "/images/products/lw-scientific/lw-scientific-minivid-usb-2.jpg", "/images/products/lw-scientific/lw-scientific-minivid-usb-3.jpg"],
     referencePriceUsd: 992.8,
+    price: 109500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mx12",
@@ -1336,6 +1478,8 @@ const entries: LwEntry[] = [
     specifications: {"Heads": "Platform head and mixing cup", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7pl1-1.webp"],
     referencePriceUsd: 335.47,
+    price: 34000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mxl-tmv7-7rc1",
@@ -1351,6 +1495,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Rubber mixing cup", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-mxl-tmv7-7rc1-1.webp"],
     referencePriceUsd: 308.27,
+    price: 37000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-mxutouch",
@@ -1380,6 +1526,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 952.0,
+    price: 105000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-r3m-bn4a-dalp",
@@ -1410,6 +1558,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Objectives": "4", "Optics": "DIN PLAN", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1269.33,
+    price: 140000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-r3m-dn4a-dal3",
@@ -1425,6 +1575,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Dual binocular (teaching)", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 2244.0,
+    price: 233000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-r3m-mn4a-dal3",
@@ -1440,6 +1592,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Monocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-mn4a-dal3-1.webp"],
     referencePriceUsd: 748.0,
+    price: 82500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-r3m-tn4a-dal3",
@@ -1455,6 +1609,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "DIN achromat", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1201.33,
+    price: 132500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-r3m-tn4a-dalp",
@@ -1485,11 +1641,14 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Objectives": "4", "Optics": "DIN PLAN", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-1.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-2.jpg", "/images/products/lw-scientific/lw-scientific-r3m-bn4a-dal3-3.jpg"],
     referencePriceUsd: 1541.33,
+    price: 170000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-readywarm-station",
     name: "LW Scientific ReadyWARM Station",
     sku: "BTE-LWS-WRM-0001",
+    mpn: "FWL-04PL-BTD3",
     subcategory: "Slide Warmers",
     subcategorySlug: "slide-warmers",
     shortDescription: "USA ReadyWARM Workstation, table model, Digital, 90-240vAC Adpt",
@@ -1499,6 +1658,8 @@ const entries: LwEntry[] = [
     specifications: {"Format": "Table model", "Control": "Digital", "Power": "90–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-readywarm-station-1.jpg", "/images/products/lw-scientific/lw-scientific-readywarm-station-2.jpg", "/images/products/lw-scientific/lw-scientific-readywarm-station-3.jpg", "/images/products/lw-scientific/lw-scientific-readywarm-station-4.jpg"],
     referencePriceUsd: 702.67,
+    price: 77500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-revelation-iii",
@@ -1528,11 +1689,14 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "6 pipettes", "Speed": "2,500 rpm", "Timer": "Yes", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-shl-ppf7-06f1-1.jpg", "/images/products/lw-scientific/lw-scientific-shl-ppf7-06f1-2.jpg", "/images/products/lw-scientific/lw-scientific-shl-ppf7-06f1-3.jpg"],
     referencePriceUsd: 453.33,
+    price: 50000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-slide-warmer",
     name: "LW Scientific Slide Warmer",
     sku: "BTE-LWS-WRM-0002",
+    mpn: "SWL-14PL-77DP",
     subcategory: "Slide Warmers",
     subcategorySlug: "slide-warmers",
     shortDescription: "USA Slide Warmer, Digital, holds 14 slides, 12vDC, 90-240vAC Adpt",
@@ -1542,6 +1706,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "14 slides", "Control": "Digital", "Power": "12 V DC via 90–240 V AC adapter"},
     images: ["/images/products/lw-scientific/lw-scientific-slide-warmer-1.jpg", "/images/products/lw-scientific/lw-scientific-slide-warmer-2.jpg", "/images/products/lw-scientific/lw-scientific-slide-warmer-3.jpg", "/images/products/lw-scientific/lw-scientific-slide-warmer-4.jpg"],
     referencePriceUsd: 553.07,
+    price: 61000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-student-pro",
@@ -1613,6 +1779,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "10 L", "Type": "Circulating", "Temperature": "Variable", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-wbl-10lc-ssd1-1.webp", "/images/products/lw-scientific/lw-scientific-water-bath-1.webp"],
     referencePriceUsd: 1065.33,
+    price: 117500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-wbl-20lc-ssd1",
@@ -1628,6 +1796,8 @@ const entries: LwEntry[] = [
     specifications: {"Capacity": "20 L", "Type": "Circulating", "Temperature": "Variable", "Power": "110 V AC (220 V available)"},
     images: ["/images/products/lw-scientific/lw-scientific-wbl-20lc-ssd1-1.webp", "/images/products/lw-scientific/lw-scientific-water-bath-1.webp"],
     referencePriceUsd: 1156.0,
+    price: 127500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4-zoom",
@@ -1657,6 +1827,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Zoom range": "7x–45x", "Stand": "Dual LED light stand", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-7ll3-1.webp"],
     referencePriceUsd: 1405.33,
+    price: 155000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4m-bzm7-eml3",
@@ -1672,6 +1844,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Zoom range": "7x–45x", "Stand": "Embryo-GLO LED stand with tilt mirror", "Illumination": "LED", "Included": "Reticle"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-1.webp", "/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-2.webp"],
     referencePriceUsd: 2334.67,
+    price: 257500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4m-bzm7-pa77",
@@ -1687,6 +1861,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Binocular", "Zoom range": "3.5x–45x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-pa77-1.webp"],
     referencePriceUsd: 1994.67,
+    price: 220000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4m-tzm7-7ll3",
@@ -1702,6 +1878,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Zoom range": "7x–45x", "Stand": "Dual LED light stand", "Illumination": "LED"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-tzm7-7ll3-1.webp"],
     referencePriceUsd: 1722.67,
+    price: 190000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4m-tzm7-eml3",
@@ -1717,6 +1895,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Zoom range": "7x–45x", "Stand": "Embryo-GLO LED stand with tilt mirror", "Illumination": "LED", "Included": "Reticle"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-1.webp", "/images/products/lw-scientific/lw-scientific-z4m-bzm7-eml3-2.webp"],
     referencePriceUsd: 2652.0,
+    price: 292500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-z4m-tzm7-pa77",
@@ -1732,6 +1912,8 @@ const entries: LwEntry[] = [
     specifications: {"Head": "Trinocular", "Zoom range": "3.5x–45x", "Auxiliary lens": "0.5x", "Stand": "C-clamp flexible arm", "Illumination": "None included"},
     images: ["/images/products/lw-scientific/lw-scientific-z4m-bzm7-pa77-1.webp"],
     referencePriceUsd: 2312.0,
+    price: 255000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-zcc-06ad-02t3",
@@ -1747,6 +1929,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "6-place microtube", "Tube size": "0.5–2.0 ml", "Max speed": "12,000 rpm", "Control": "Digital", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 657.33,
+    price: 72500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-zcc-1206-77t3",
@@ -1762,6 +1946,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotors": "6-place microtube (1–2 ml); 12-place microhematocrit (40 mm)", "Control": "Digital", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-zcc-1206-77t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 770.67,
+    price: 85000,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-zcc-12hd-40t3",
@@ -1777,6 +1963,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "12-place microhematocrit (40 mm)", "Max speed": "12,000 rpm", "Control": "Digital", "Included": "EZ Reader", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-zcc-12hd-40t3-1.webp", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-1.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-2.jpg", "/images/products/lw-scientific/lw-scientific-zcc-06ad-02t3-3.jpg"],
     referencePriceUsd: 657.33,
+    price: 72500,
+    priceCheckedAt: "2026-12-15",
   },
   {
     slug: "lw-scientific-zipcombo",
@@ -1796,6 +1984,7 @@ const entries: LwEntry[] = [
     slug: "lw-scientific-zip-iq-tt",
     name: "LW Scientific Zip-IQ TT",
     sku: "BTE-LWS-CEN-0031",
+    mpn: "ZIC-06AD-15T3",
     subcategory: "Centrifuges",
     subcategorySlug: "centrifuges",
     shortDescription: "Zip-IQ TT - Digital, 6pl angled Test Tube rotor (1-15ml), 5,000rpm, 0-Lock, 90-240v",
@@ -1805,6 +1994,8 @@ const entries: LwEntry[] = [
     specifications: {"Rotor": "6-place, angled test tube", "Tube size": "1–15 ml", "Max speed": "5,000 rpm", "Control": "Digital", "Feature": "0-Lock", "Power": "90–240 V"},
     images: ["/images/products/lw-scientific/lw-scientific-zip-iq-tt-1.jpg", "/images/products/lw-scientific/lw-scientific-zip-iq-tt-2.jpg", "/images/products/lw-scientific/lw-scientific-zip-iq-tt-3.jpg", "/images/products/lw-scientific/lw-scientific-zip-iq-tt-4.jpg"],
     referencePriceUsd: 680.0,
+    price: 75000,
+    priceCheckedAt: "2026-12-15",
   },
 ];
 
@@ -1816,8 +2007,8 @@ export const lwScientificProducts: Product[] = entries.map((entry) => ({
   categorySlug: "lab-equipment",
   imageUrl: entry.images[0],
   featured: false,
-  // Quote-only until real pricing is in place (see the TODO above).
-  purchaseMode: "quote",
+  // Priced products can be bought or quoted; the rest are quote-only.
+  purchaseMode: entry.price !== undefined ? "both" : "quote",
   goodsType: "equipment",
   shippingClass: "freight",
   inStock: true,

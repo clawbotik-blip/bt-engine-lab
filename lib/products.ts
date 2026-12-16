@@ -53,6 +53,8 @@ export interface Product {
    * Never charged and never used by the cart or checkout; see `price` for that.
    */
   referencePriceUsd?: number | null;
+  /** When the price was last checked against its sources (YYYY-MM-DD). Not shown on the site. */
+  priceCheckedAt?: string;
   /**
    * Models of a quote-only product, one per SKU. Unlike `variants`, these can
    * never be put in the cart: the cart and checkout do not read this field.
@@ -64,6 +66,8 @@ export interface QuoteVariant {
   sku: string;
   /** Manufacturer part number. */
   mpn?: string;
+  /** Place in the product's full model list; keeps SKUs stable when a model becomes buyable. */
+  position?: number;
   description: string;
   /** The manufacturer's list price in dollars, for reference only. Never charged. */
   listPriceUsd: number;
@@ -79,6 +83,8 @@ export interface ProductVariant {
   sku: string;
   /** Manufacturer part number. */
   mpn?: string;
+  /** Place in the product's full model list; keeps SKUs stable when a model becomes buyable. */
+  position?: number;
   label: string;
   /** Price in cents. */
   price: number;

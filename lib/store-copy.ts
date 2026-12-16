@@ -24,3 +24,6 @@ export const PAYMENT_METHODS_NOTICE =
 export const CHECKOUT_AGREEMENT = "By placing this order you agree to our";
 
 export const PRICES_IN_USD = "Prices in USD";
+
+/** For buyable items that ship by parcel: shipping is charged at checkout, not invoiced later. */
+export const PARCEL_NOTICE = "Ships by parcel carrier. Flat-rate shipping is added at checkout.";

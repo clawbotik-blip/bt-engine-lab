@@ -52,8 +52,9 @@ export interface SkuUnit {
   mpn?: string;
 }
 
+/** Identifies a unit by product and place, not by whether it is buyable yet. */
 export function unitKey(unit: Pick<SkuUnit, "slug" | "kind" | "index">): string {
-  return `${unit.slug}#${unit.kind}#${unit.index}`;
+  return `${unit.slug}#${unit.kind === "product" ? "product" : "model"}#${unit.index}`;
 }
 
 function brandCode(product: Product): string {
@@ -71,33 +72,38 @@ function typeCode(product: Product): string {
   return code;
 }
 
-/** Every sellable unit, in catalog order: each product, then its models in order. */
+/**
+ * Every sellable unit, in catalog order: each product, then its models in the
+ * order of its model list. A model keeps its place whether it is buyable
+ * (`variants`) or quote-only (`quoteVariants`).
+ */
 export function catalogUnits(products: Product[]): SkuUnit[] {
   return products.flatMap((product) => {
     const base = { slug: product.slug, brandCode: brandCode(product), typeCode: typeCode(product) };
-    return [
-      { ...base, kind: "product" as const, index: 0, label: "", sku: product.sku, mpn: product.mpn },
-      ...(product.variants ?? []).map((v, index) => ({
+    const variants = product.variants ?? [];
+    const models = [
+      ...variants.map((v, i) => ({
         ...base,
         kind: "variant" as const,
-        index,
+        index: v.position ?? i,
         label: v.label,
         sku: v.sku,
         mpn: v.mpn,
       })),
-      ...(product.quoteVariants ?? []).map((v, index) => ({
+      ...(product.quoteVariants ?? []).map((v, i) => ({
         ...base,
         kind: "quoteVariant" as const,
-        index,
+        index: v.position ?? variants.length + i,
         label: v.description,
         sku: v.sku,
         mpn: v.mpn,
       })),
-    ];
+    ].sort((a, b) => a.index - b.index);
+    return [{ ...base, kind: "product" as const, index: 0, label: "", sku: product.sku, mpn: product.mpn }, ...models];
   });
 }
 
-const KIND_ORDER: Record<SkuUnitKind, number> = { product: 0, variant: 1, quoteVariant: 2 };
+const isModel = (unit: SkuUnit) => (unit.kind === "product" ? 0 : 1);
 
 /**
  * The SKU for every unit, keyed by `unitKey`. Numbers count up within each
@@ -110,7 +116,7 @@ export function assignSkus(units: SkuUnit[]): Map<string, string> {
       a.brandCode.localeCompare(b.brandCode) ||
       a.typeCode.localeCompare(b.typeCode) ||
       (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0) ||
-      KIND_ORDER[a.kind] - KIND_ORDER[b.kind] ||
+      isModel(a) - isModel(b) ||
       a.index - b.index,
   );
 
