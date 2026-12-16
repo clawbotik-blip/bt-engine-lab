@@ -2006,6 +2006,7 @@ const entries: LwEntry[] = [
  */
 const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "cell-counters",
+  "dry-baths",
   "microscope-cameras",
   "microscope-illumination",
   "refractometers",
@@ -2016,6 +2017,17 @@ const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "tube-rotators",
   "vortex-mixers",
 ]);
+
+/**
+ * The compact centrifuge families (E8, Porta-Fuge, ZipCombo, Zip-IQ) also ship
+ * by parcel. The larger MX5, MX12, MXU and Combo V24T stay on freight.
+ */
+const PARCEL_CENTRIFUGE_SLUG = /^lw-scientific-(e8|zcc|zip)/;
+
+function shipsByParcel(entry: Pick<LwEntry, "slug" | "subcategorySlug">): boolean {
+  if (entry.subcategorySlug === "centrifuges") return PARCEL_CENTRIFUGE_SLUG.test(entry.slug);
+  return PARCEL_SUBCATEGORIES.has(entry.subcategorySlug);
+}
 
 export const lwScientificProducts: Product[] = entries.map((entry) => ({
   ...entry,
@@ -2028,7 +2040,7 @@ export const lwScientificProducts: Product[] = entries.map((entry) => ({
   // Priced products can be bought or quoted; the rest are quote-only.
   purchaseMode: entry.price !== undefined ? "both" : "quote",
   goodsType: "equipment",
-  shippingClass: PARCEL_SUBCATEGORIES.has(entry.subcategorySlug) ? "parcel" : "freight",
+  shippingClass: shipsByParcel(entry) ? "parcel" : "freight",
   inStock: true,
   currency: "usd",
 }));

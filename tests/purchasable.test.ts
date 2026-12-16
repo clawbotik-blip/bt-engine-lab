@@ -85,7 +85,7 @@ describe("purchasablesFor", () => {
         name: "LW Scientific ZipCombo",
         price: 24900,
         currency: "usd",
-        shippingClass: "freight",
+        shippingClass: "parcel",
       },
     ]);
     expect(isBuyable(priced)).toBe(true);

@@ -136,6 +136,7 @@ describe("subcategories", () => {
 describe("LW Scientific shipping class", () => {
   const parcelTypes = [
     "cell-counters",
+    "dry-baths",
     "microscope-cameras",
     "microscope-illumination",
     "refractometers",
@@ -146,18 +147,34 @@ describe("LW Scientific shipping class", () => {
     "tube-rotators",
     "vortex-mixers",
   ];
+  const centrifuges = lwScientificProducts.filter((p) => p.subcategorySlug === "centrifuges");
+  const shipsBy = (slug: string) => lwScientificProducts.find((p) => p.slug === `lw-scientific-${slug}`)!.shippingClass;
 
-  it("ships small items by parcel and the larger instruments by freight", () => {
-    for (const p of lwScientificProducts) {
+  it("ships small product types by parcel and the larger instruments by freight", () => {
+    for (const p of lwScientificProducts.filter((p) => p.subcategorySlug !== "centrifuges")) {
       expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
     }
     const priced = lwScientificProducts.filter((p) => p.price !== undefined);
-    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(28);
-    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(62);
+    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(43);
+    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(47);
   });
 
-  it("keeps centrifuges, microscopes, incubators and baths on freight", () => {
-    for (const type of ["centrifuges", "microscopes", "incubators", "water-baths", "dry-baths"]) {
+  it("ships the compact E8 and Zip centrifuges by parcel", () => {
+    for (const slug of ["e8", "e8-portafuge", "e8c-u8af-1503", "e8c-u8at-crt3", "zipcombo", "zcc-06ad-02t3", "zip-iq-tt"]) {
+      expect(shipsBy(slug), slug).toBe("parcel");
+    }
+    expect(centrifuges.filter((p) => p.shippingClass === "parcel")).toHaveLength(17);
+  });
+
+  it("keeps the MX5, MX12, MXU and Combo V24T centrifuges on freight", () => {
+    for (const slug of ["mx5", "m5c-bksu-50t1", "mx12", "mmc-12md-02t1", "mhc-24hd-75t1", "mxutouch", "muc-08at-15t3", "combo-v24t"]) {
+      expect(shipsBy(slug), slug).toBe("freight");
+    }
+    expect(centrifuges.filter((p) => p.shippingClass === "freight")).toHaveLength(15);
+  });
+
+  it("keeps microscopes, incubators and water baths on freight", () => {
+    for (const type of ["microscopes", "incubators", "water-baths"]) {
       for (const p of lwScientificProducts.filter((p) => p.subcategorySlug === type)) {
         expect(p.shippingClass, p.slug).toBe("freight");
       }
