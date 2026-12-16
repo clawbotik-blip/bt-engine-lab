@@ -134,43 +134,14 @@ describe("subcategories", () => {
 });
 
 describe("LW Scientific shipping class", () => {
-  const parcelTypes = [
-    "cell-counters",
-    "centrifuges",
-    "dry-baths",
-    "incubators",
-    "microscope-cameras",
-    "microscope-illumination",
-    "refractometers",
-    "shakers-and-rockers",
-    "slide-preparation",
-    "slide-warmers",
-    "tachometers",
-    "tube-rotators",
-    "vortex-mixers",
-    "water-baths",
-  ];
-
-  it("ships these product types by parcel and everything else by freight", () => {
-    for (const p of lwScientificProducts) {
-      expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
-    }
-    const priced = lwScientificProducts.filter((p) => p.price !== undefined);
-    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(61);
-    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(29);
+  it("ships every LW Scientific product by parcel, microscopes included", () => {
+    for (const p of lwScientificProducts) expect(p.shippingClass, p.slug).toBe("parcel");
+    expect(lwScientificProducts.filter((p) => p.price !== undefined)).toHaveLength(90);
   });
 
-  it("ships every centrifuge by parcel, including the MX5", () => {
-    const centrifuges = lwScientificProducts.filter((p) => p.subcategorySlug === "centrifuges");
-    expect(centrifuges).toHaveLength(32);
-    for (const p of centrifuges) expect(p.shippingClass, p.slug).toBe("parcel");
-  });
-
-  it("keeps microscopes on freight", () => {
-    for (const type of ["microscopes"]) {
-      for (const p of lwScientificProducts.filter((p) => p.subcategorySlug === type)) {
-        expect(p.shippingClass, p.slug).toBe("freight");
-      }
+  it("leaves the large SCO, SMI and SRI incubator series on freight", () => {
+    for (const slug of ["sco-co2-incubators", "smi-microbiological-incubators", "sri-refrigerated-incubators"]) {
+      expect(products.find((p) => p.slug === slug)!.shippingClass, slug).toBe("freight");
     }
   });
 });

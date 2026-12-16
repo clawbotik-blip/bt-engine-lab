@@ -1999,28 +1999,6 @@ const entries: LwEntry[] = [
   },
 ];
 
-/**
- * Product types that ship by parcel carrier, all centrifuges included (owner's
- * decision, 2026-12-15). Everything else ships by freight, which is quoted and
- * invoiced after the order. The catalog has no weights, so this goes by type.
- */
-const PARCEL_SUBCATEGORIES: ReadonlySet<string> = new Set([
-  "cell-counters",
-  "centrifuges",
-  "dry-baths",
-  "incubators",
-  "microscope-cameras",
-  "microscope-illumination",
-  "refractometers",
-  "shakers-and-rockers",
-  "slide-preparation",
-  "slide-warmers",
-  "tachometers",
-  "tube-rotators",
-  "vortex-mixers",
-  "water-baths",
-]);
-
 export const lwScientificProducts: Product[] = entries.map((entry) => ({
   ...entry,
   id: entry.slug,
@@ -2032,7 +2010,8 @@ export const lwScientificProducts: Product[] = entries.map((entry) => ({
   // Priced products can be bought or quoted; the rest are quote-only.
   purchaseMode: entry.price !== undefined ? "both" : "quote",
   goodsType: "equipment",
-  shippingClass: PARCEL_SUBCATEGORIES.has(entry.subcategorySlug) ? "parcel" : "freight",
+  // Every LW Scientific product ships by parcel at the flat rate (owner's decision, 2026-12-15).
+  shippingClass: "parcel",
   inStock: true,
   currency: "usd",
 }));
