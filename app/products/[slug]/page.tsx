@@ -9,6 +9,7 @@ import AddToCartButton from "@/components/cart/AddToCartButton";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, formatCents, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
+import { productOffer } from "@/lib/structured-data";
 import { FREIGHT_NOTICE, OUT_OF_STOCK_NOTICE, PARCEL_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 interface Props {
@@ -59,12 +60,7 @@ export default async function ProductDetailPage({ params }: Props) {
     sku: product.sku,
     ...(product.mpn ? { mpn: product.mpn } : {}),
     image: product.images && product.images.length > 0 ? product.images : product.imageUrl,
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
-      seller: { "@type": "Organization", name: "BT Engine Lab LLC" },
-    },
+    offers: productOffer(product),
   };
 
   return (
