@@ -1,8 +1,8 @@
 import "server-only";
 import { Resend } from "resend";
 import type { OrderRecord } from "@/lib/server/orders";
-import { formatCents } from "@/lib/purchasable";
-import { FREIGHT_NOTICE } from "@/lib/store-copy";
+import { EMAIL_LOGO_PNG_BASE64 } from "@/lib/server/email-logo";
+import { LOGO_CID, renderBuyerEmail, renderSalesEmail, type RenderedEmail } from "@/lib/server/email-template";
 
 export interface Mailer {
   /** Order confirmed: to the buyer and to the sales inbox. */
@@ -13,77 +13,17 @@ export interface Mailer {
   orderFailed(order: OrderRecord): Promise<void>;
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function orderLines(order: OrderRecord): string[] {
-  return [
-    ...order.items.map(
-      (item) => `${item.quantity} × ${item.name}${item.sku ? ` [${item.sku}]` : ""} — ${formatCents(item.unitAmount * item.quantity)}`,
-    ),
-    "",
-    `Subtotal: ${formatCents(order.subtotal)}`,
-    `Shipping: ${order.hasFreight ? "Freight — quoted and billed separately" : formatCents(order.shipping)}`,
-    `Sales tax: ${formatCents(order.tax)}`,
-    `Total charged: ${formatCents(order.total)}`,
-  ];
-}
-
-function toHtml(lines: string[]): string {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#0f172a">${lines
-    .map((line) => (line === "" ? "<br>" : `<div>${escapeHtml(line)}</div>`))
-    .join("")}</div>`;
-}
-
-function buyerEmail(order: OrderRecord): { subject: string; lines: string[] } {
-  return {
-    subject: `Your BT Engine Lab order ${order.id}`,
-    lines: [
-      `Thank you${order.customerName ? `, ${order.customerName}` : ""}. We've received your order.`,
-      "",
-      `Order: ${order.id}`,
-      ...orderLines(order),
-      ...(order.hasFreight ? ["", FREIGHT_NOTICE] : []),
-      "",
-      "Questions? Reply to this email and our team will help.",
-      "BT Engine Lab LLC",
-    ],
-  };
-}
-
-function salesEmail(order: OrderRecord, headline: string): { subject: string; lines: string[] } {
-  return {
-    subject: `${headline} — order ${order.id} (${formatCents(order.total)})`,
-    lines: [
-      headline,
-      "",
-      `Order: ${order.id}`,
-      `Stripe session: ${order.stripeSessionId}`,
-      `Stripe customer: ${order.stripeCustomerId ?? "—"}`,
-      `Buyer: ${order.customerName ?? "—"} <${order.email}>${order.phone ? `, ${order.phone}` : ""}`,
-      "",
-      ...orderLines(order),
-      ...(order.hasFreight && order.status === "paid"
-        ? ["", "Action: get a freight quote and send the buyer a Stripe invoice for it."]
-        : []),
-    ],
-  };
-}
-
-interface Message {
-  subject: string;
-  lines: string[];
-}
+/** The logo the HTML shows, sent inline so it appears without a remote image request. */
+const LOGO_ATTACHMENT = {
+  filename: "bt-engine-lab-logo.png",
+  content: EMAIL_LOGO_PNG_BASE64,
+  contentType: "image/png",
+  contentId: LOGO_CID,
+};
 
 interface Delivery {
   to: string | undefined;
-  message: Message;
+  message: RenderedEmail;
   replyTo?: string;
   /** Stable per order, status and recipient, so a retried webhook cannot send it twice. */
   key: string;
@@ -112,8 +52,9 @@ export function getMailer(): Mailer {
           from,
           to,
           subject: message.subject,
-          text: message.lines.join("\n"),
-          html: toHtml(message.lines),
+          text: message.text,
+          html: message.html,
+          attachments: [LOGO_ATTACHMENT],
           ...(replyTo ? { replyTo } : {}),
         },
         { idempotencyKey: key },
@@ -134,7 +75,7 @@ export function getMailer(): Mailer {
   const key = (order: OrderRecord, recipient: string) => `order-${order.id}-${order.status}-${recipient}`;
   const toSales = (order: OrderRecord, headline: string): Delivery => ({
     to: sales,
-    message: salesEmail(order, headline),
+    message: renderSalesEmail(order, headline),
     replyTo: order.email || undefined,
     key: key(order, "sales"),
   });
@@ -142,7 +83,7 @@ export function getMailer(): Mailer {
   return {
     orderPaid(order) {
       return sendAll(order, [
-        { to: order.email || undefined, message: buyerEmail(order), replyTo: sales, key: key(order, "buyer") },
+        { to: order.email || undefined, message: renderBuyerEmail(order), replyTo: sales, key: key(order, "buyer") },
         toSales(order, "New paid order"),
       ]);
     },

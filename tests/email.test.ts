@@ -48,6 +48,17 @@ describe("getMailer", () => {
     expect(send.mock.calls[0][0].text).toContain("Freight is quoted and billed separately");
   });
 
+  it("sends the branded HTML with the logo attached inline", async () => {
+    await getMailer().orderPaid(ORDER);
+    for (const [message] of send.mock.calls) {
+      expect(message.html).toContain("cid:bt-engine-lab-logo");
+      expect(message.attachments).toEqual([
+        expect.objectContaining({ contentId: "bt-engine-lab-logo", contentType: "image/png" }),
+      ]);
+      expect(message.attachments[0].content.length).toBeGreaterThan(1000);
+    }
+  });
+
   it("uses a stable idempotency key per order, status and recipient so a retry cannot send twice", async () => {
     await getMailer().orderPaid(ORDER);
     await getMailer().orderPaid(ORDER);
