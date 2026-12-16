@@ -155,22 +155,26 @@ describe("LW Scientific shipping class", () => {
       expect(p.shippingClass, p.slug).toBe(parcelTypes.includes(p.subcategorySlug!) ? "parcel" : "freight");
     }
     const priced = lwScientificProducts.filter((p) => p.price !== undefined);
-    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(43);
-    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(47);
+    expect(priced.filter((p) => p.shippingClass === "parcel")).toHaveLength(50);
+    expect(priced.filter((p) => p.shippingClass === "freight")).toHaveLength(40);
   });
 
-  it("ships the compact E8 and Zip centrifuges by parcel", () => {
-    for (const slug of ["e8", "e8-portafuge", "e8c-u8af-1503", "e8c-u8at-crt3", "zipcombo", "zcc-06ad-02t3", "zip-iq-tt"]) {
+  it("ships the E8, Zip, MX12 and MXU centrifuges by parcel", () => {
+    for (const slug of [
+      "e8", "e8-portafuge", "e8c-u8af-1503", "e8c-u8at-crt3", "zipcombo", "zcc-06ad-02t3", "zip-iq-tt",
+      "mx12", "mmc-12md-02t1", "mmc-24md-02t1", "mhc-2412-77t1", "mhc-24hd-75t1",
+      "mxutouch", "muc-08at-15t3", "muc-06st-15t3", "muc-06ht-15t3",
+    ]) {
       expect(shipsBy(slug), slug).toBe("parcel");
     }
-    expect(centrifuges.filter((p) => p.shippingClass === "parcel")).toHaveLength(17);
+    expect(centrifuges.filter((p) => p.shippingClass === "parcel")).toHaveLength(26);
   });
 
-  it("keeps the MX5, MX12, MXU and Combo V24T centrifuges on freight", () => {
-    for (const slug of ["mx5", "m5c-bksu-50t1", "mx12", "mmc-12md-02t1", "mhc-24hd-75t1", "mxutouch", "muc-08at-15t3", "combo-v24t"]) {
+  it("keeps the MX5 and Combo V24T centrifuges on freight", () => {
+    for (const slug of ["mx5", "m5c-08su-15t1", "m5c-24au-15t1", "m5c-bksu-15t1", "m5c-bksu-50t1", "combo-v24t"]) {
       expect(shipsBy(slug), slug).toBe("freight");
     }
-    expect(centrifuges.filter((p) => p.shippingClass === "freight")).toHaveLength(15);
+    expect(centrifuges.filter((p) => p.shippingClass === "freight")).toHaveLength(6);
   });
 
   it("keeps microscopes, incubators and water baths on freight", () => {
