@@ -6,25 +6,40 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "test": "vitest run",
+    "postinstall": "prisma generate",
+    "db:push": "node --env-file-if-exists=.env.local node_modules/prisma/build/index.js db push",
+    "stripe:sync": "tsx scripts/sync-stripe-products.ts",
+    "skus:generate": "tsx scripts/generate-skus.ts",
+    "prices:check-age": "tsx scripts/check-price-age.ts"
   },
   "dependencies": {
     "@21st-sdk/agent": "latest",
     "@21st-sdk/nextjs": "latest",
     "@21st-sdk/react": "latest",
+    "@prisma/client": "^6.19.3",
     "framer-motion": "^11.0.0",
     "next": "^16.2.4",
     "react": "^18",
     "react-dom": "^18",
+    "resend": "^6.45.0",
+    "server-only": "^0.0.1",
+    "stripe": "^23.3.0",
     "zod": "^3.22.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "autoprefixer": "^10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.2.4",
     "postcss": "^8",
+    "prisma": "^6.19.3",
     "tailwindcss": "^3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }

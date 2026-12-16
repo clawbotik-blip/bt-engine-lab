@@ -74,7 +74,7 @@ export default function ProteomicsPage() {
           <SectionHeader
             eyebrow="Workflow"
             title="Sample to Discovery"
-            lede="BT Engine Lab carries curated instruments and consumables at every stage of the proteomics pipeline."
+            lede="BT Engine Lab can source instruments and consumables for each stage of the proteomics pipeline on request. Ask us for a quote."
             center
           />
           <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-0">
@@ -128,8 +128,8 @@ export default function ProteomicsPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative rounded-2xl overflow-hidden shadow-card-hover">
               <Image
-                src="https://images.unsplash.com/photo-1583911860205-72f8ac8ddcbe?w=900&q=80"
-                alt="Scientist working at a proteomics mass spectrometry instrument"
+                src="/images/site/proteomics-consultation.webp"
+                alt="Automated laboratory instrument with a monitor on a lab bench"
                 width={800}
                 height={500}
                 className="w-full h-auto object-cover"

@@ -1,13 +1,15 @@
 # Next.js
 .next/
+tsconfig.tsbuildinfo
 out/
 
 # Dependencies
 node_modules/
 
-# Environment
-.env.local
-.env.*.local
+# Environment (never commit real values; .env.example is the template)
+.env
+.env.*
+!.env.example
 
 # Build output
 build/

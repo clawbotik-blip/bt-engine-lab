@@ -1,12 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-      { protocol: "https", hostname: "placehold.co" },
-    ],
-  },
+  // Every image is served from public/ (see public/images/IMAGE-SOURCES.md),
+  // so no remote image hosts are allowed.
 };
 
 export default nextConfig;

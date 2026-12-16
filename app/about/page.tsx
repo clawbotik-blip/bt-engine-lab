@@ -124,7 +124,7 @@ export default function AboutPage() {
                 BT Engine Lab LLC is headquartered in <strong>Woodland Hills, CA</strong> — in the heart of Southern California&apos;s growing biotech corridor.
               </p>
               <p className="text-slate-600 mb-6">
-                We serve researchers across the United States and can accommodate special shipping requirements for temperature-sensitive or international orders on request.
+                We serve researchers across the United States. Online orders ship within the US; for delivery anywhere else, request a quote.
               </p>
               <address className="not-italic rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 space-y-1">
                 <div className="font-semibold text-brand-navy">BT Engine Lab LLC</div>

@@ -21,7 +21,7 @@ const valueProps = [
       </svg>
     ),
     title: "Expert Guidance",
-    body: "Our team understands proteomics and life science workflows from the bench up. We help you spec the right instrument or consumable — not just the one in stock.",
+    body: "Our team understands life science workflows from the bench up. We help you spec the right instrument — not just the one in stock.",
   },
   {
     icon: (
@@ -32,8 +32,8 @@ const valueProps = [
         <line x1="10" y1="14" x2="14" y2="14"/>
       </svg>
     ),
-    title: "Fast US Shipping",
-    body: "In-stock items ship same or next business day. We partner with trusted logistics providers to deliver temperature-sensitive supplies safely and on time.",
+    title: "US Shipping",
+    body: "We ship across the United States by parcel and freight carrier, and confirm the expected ship date after you order.",
   },
   {
     icon: (
@@ -64,7 +64,7 @@ export default function ValuePropGrid() {
             Built for Serious Research
           </h2>
           <p className="mt-4 text-slate-500 max-w-xl mx-auto">
-            We're a specialist supplier — not a general catalog. Everything we carry is chosen to support rigorous life science work.
+            We&apos;re a specialist supplier — not a general catalog. Everything we carry is chosen to support rigorous life science work.
           </p>
         </motion.div>
 

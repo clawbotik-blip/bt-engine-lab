@@ -3,29 +3,30 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import CartButton from "@/components/cart/CartButton";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { label: "Products",  href: "/products" },
   { label: "Solutions", href: "/solutions" },
   { label: "Services",  href: "/services" },
-  { label: "Resources", href: "/resources" },
   { label: "About",     href: "/about" },
   { label: "Contact",   href: "/contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false);
-  const [menuOpen, setMenuOpen]   = useState(false);
   const pathname = usePathname();
+  // The menu is open only for the page it was opened on, so navigating closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const menuOpen = menuOpenOn === pathname;
+  const setMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   const isHome = pathname === "/";
 
@@ -72,6 +73,9 @@ export default function Navbar() {
 
           {/* CTA + hamburger */}
           <div className="flex items-center gap-3">
+            <CartButton
+              className={scrolled || !isHome ? "text-brand-navy hover:bg-slate-100" : "text-white hover:bg-white/10"}
+            />
             <Link
               href="/request-quote"
               className="hidden sm:inline-flex items-center rounded-md bg-cyan-500 px-4 py-2 text-sm font-semibold text-brand-navy shadow-sm transition-all duration-200 hover:bg-cyan-400 hover:-translate-y-px hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
@@ -81,7 +85,7 @@ export default function Navbar() {
 
             {/* Hamburger */}
             <button
-              onClick={() => setMenuOpen((o) => !o)}
+              onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               className={`lg:hidden p-2 rounded-md transition-colors ${
