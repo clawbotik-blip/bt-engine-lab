@@ -78,7 +78,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
 - The cart lives in the browser and holds only SKUs and quantities. The server looks up every price in `lib/products.ts` when creating the checkout session, so a price sent by the browser is never used. Quote-only and unknown SKUs are rejected.
 - Stripe collects the address, calculates sales tax (Stripe Tax), and takes payment by card or US bank transfer (ACH).
 - **Freight is not charged at checkout.** Orders with freight items show a $0 "freight quoted separately" line. After the order, get a carrier quote and send the buyer a Stripe invoice for it (the customer is saved in Stripe for this). If the buyer declines the freight quote, refund the order in full before shipping.
-- Parcel items ship at one flat rate (`PARCEL_SHIPPING_CENTS`, default $35.00).
+- Parcel items ship at one flat rate (`PARCEL_SHIPPING_CENTS`, default $45.00).
 - Tax-exempt buyers are sent to the quote form; checkout does not handle exemption certificates.
 - ACH payments take a few business days. The order is recorded as "awaiting bank payment" and becomes "paid" (with the confirmation email) when the money clears.
 

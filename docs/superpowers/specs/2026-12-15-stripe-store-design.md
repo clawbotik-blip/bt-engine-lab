@@ -163,7 +163,7 @@ nothing. Then create a Checkout Session:
 - `shipping_address_collection: { allowed_countries: ["US"] }`
 - `shipping_options`: if the cart has any freight item → one option, $0,
   display name "Freight — quoted and billed separately". Otherwise → one flat
-  parcel rate from env `PARCEL_SHIPPING_CENTS` (default 3500; placeholder until the
+  parcel rate from env `PARCEL_SHIPPING_CENTS` (default 4500; placeholder until the
   owner gives a real rate — flagged for the owner).
 - `billing_address_collection: "required"`, `phone_number_collection: { enabled: true }`
 - `tax_id_collection: { enabled: true }`, `allow_promotion_codes: true`
