@@ -9,7 +9,7 @@ import { formatCents, getPurchasable } from "@/lib/purchasable";
 import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
 
 export default function CartDrawer() {
-  const { lines, subtotal, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
+  const { lines, subtotal, shipping, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -100,7 +100,14 @@ export default function CartDrawer() {
                               {item.name}
                             </Link>
                             <p className="mt-1 text-xs text-slate-400">
-                              SKU: <span className="font-mono">{item.sku}</span> · {formatCents(item.price)} each
+                              SKU: <span className="font-mono">{item.sku}</span>
+                              {item.mpn && (
+                                <>
+                                  {" · "}Mfr. part #: <span className="font-mono">{item.mpn}</span>
+                                </>
+                              )}
+                              {" · "}
+                              {formatCents(item.price)} each
                             </p>
                           </div>
                           <p className="shrink-0 text-sm font-semibold text-brand-navy tabular-nums">
@@ -112,7 +119,7 @@ export default function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => setQuantity(line.sku, line.quantity - 1)}
-                              aria-label={`Decrease quantity of ${item.sku}`}
+                              aria-label={`Decrease quantity of ${item.mpn ?? item.sku}`}
                               className="h-10 w-10 text-slate-600 hover:bg-slate-50 rounded-l-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                               −
@@ -125,7 +132,7 @@ export default function CartDrawer() {
                               type="button"
                               onClick={() => setQuantity(line.sku, line.quantity + 1)}
                               disabled={line.quantity >= MAX_QTY}
-                              aria-label={`Increase quantity of ${item.sku}`}
+                              aria-label={`Increase quantity of ${item.mpn ?? item.sku}`}
                               className="h-10 w-10 text-slate-600 hover:bg-slate-50 rounded-r-md disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
                               +
@@ -134,7 +141,7 @@ export default function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => remove(line.sku)}
-                            aria-label={`Remove ${item.sku} from cart`}
+                            aria-label={`Remove ${item.mpn ?? item.sku} from cart`}
                             className="text-xs font-medium text-slate-500 hover:text-brand-navy underline underline-offset-2 py-2"
                           >
                             Remove
@@ -146,10 +153,24 @@ export default function CartDrawer() {
                 </ul>
 
                 <div className="shrink-0 border-t border-slate-100 px-6 py-5 space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-sm font-medium text-slate-600">Subtotal (USD)</span>
-                    <span className="text-lg font-bold text-brand-navy tabular-nums">{formatCents(subtotal)}</span>
-                  </div>
+                  <dl className="space-y-1.5 text-sm">
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-slate-600">Subtotal</dt>
+                      <dd className="font-medium text-brand-navy tabular-nums">{formatCents(subtotal)}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-slate-600">Shipping</dt>
+                      <dd className="font-medium text-brand-navy tabular-nums">
+                        {hasFreight ? "Billed separately" : formatCents(shipping)}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between border-t border-slate-100 pt-2">
+                      <dt className="font-medium text-slate-600">Total before tax (USD)</dt>
+                      <dd className="text-lg font-bold text-brand-navy tabular-nums">
+                        {formatCents(hasFreight ? subtotal : subtotal + shipping)}
+                      </dd>
+                    </div>
+                  </dl>
                   <p className="text-xs text-slate-500">{TAX_NOTICE}</p>
                   {hasFreight && <p className="text-xs text-slate-500">{FREIGHT_NOTICE}</p>}
                   {error && (

@@ -6,7 +6,10 @@ export interface CartLine {
   quantity: number;
 }
 
-export const CART_STORAGE_KEY = "btel-cart-v1";
+/** v2: SKUs were regenerated (BTE-…), so carts saved under v1 are dropped. */
+export const CART_STORAGE_KEY = "btel-cart-v2";
+/** Keys of earlier cart formats, removed from the browser when the cart loads. */
+export const LEGACY_CART_STORAGE_KEYS = ["btel-cart-v1"];
 export const MAX_QTY = 99;
 
 export type CartAction =
@@ -85,4 +88,24 @@ export function cartCount(lines: CartLine[]): number {
 
 export function cartHasFreight(lines: CartLine[]): boolean {
   return lines.some((l) => getPurchasable(l.sku)?.shippingClass === "freight");
+}
+
+/**
+ * Shipping for an order with no freight. Each unit that has its own rate pays
+ * it; the flat parcel rate is added once if the order also holds a unit
+ * without one. Used by the cart and by checkout, so the two always agree.
+ */
+export function shippingTotal(units: { shippingCents?: number; quantity: number }[], flatRateCents: number): number {
+  const ownRates = units.reduce((sum, u) => sum + (u.shippingCents ?? 0) * u.quantity, 0);
+  const needsFlatRate = units.some((u) => u.shippingCents === undefined);
+  return ownRates + (needsFlatRate ? flatRateCents : 0);
+}
+
+/** The shipping the cart drawer shows. Lines that can no longer be bought count for nothing. */
+export function cartShipping(lines: CartLine[], flatRateCents: number): number {
+  const units = lines.flatMap((l) => {
+    const item = getPurchasable(l.sku);
+    return item ? [{ shippingCents: item.shippingCents, quantity: l.quantity }] : [];
+  });
+  return shippingTotal(units, flatRateCents);
 }

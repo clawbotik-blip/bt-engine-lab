@@ -65,6 +65,7 @@ describe("policies", () => {
     expect(text).toMatch(/invoice[^.]*Stripe|Stripe[^.]*invoice/i);
     expect(text).toMatch(/damage/i);
     expect(text).toMatch(/lead time/i);
+    expect(text).toMatch(/own shipping charge for each unit/i);
   });
 
   it("covers terms: California law, warranty, liability, research use and export", () => {
@@ -144,8 +145,9 @@ describe("policy pages and links", () => {
 });
 
 describe("checkout", () => {
-  const item = getPurchasable("SCO2W")!;
-  const opts = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 1500 };
+  // A freight item, so the freight notice appears too (the catalog has none today).
+  const item = { ...getPurchasable("BTE-CLT-INC-0002")!, shippingClass: "freight" as const };
+  const opts = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 2500 };
 
   it("links the Terms of Sale and Returns policy beside the terms checkbox", () => {
     const params = buildSessionParams([{ item, quantity: 1 }], opts);

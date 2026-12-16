@@ -1,7 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
 import { z } from "zod";
-import { MAX_QTY } from "@/lib/cart";
+import { MAX_QTY, shippingTotal } from "@/lib/cart";
 import { getPurchasable, type Purchasable } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, FREIGHT_SHIPPING_OPTION_NAME } from "@/lib/store-copy";
 import { PRODUCT_TAX_CODE } from "@/lib/tax";
@@ -86,6 +86,18 @@ function shippingOption(displayName: string, amount: number): Stripe.Checkout.Se
   };
 }
 
+/**
+ * Shipping charged at checkout for an order with no freight: each item that
+ * has its own rate pays it per unit, and the flat parcel rate is added once if
+ * the order also holds items without one.
+ */
+export function parcelShippingTotal(lines: CheckoutLine[], flatRateCents: number): number {
+  return shippingTotal(
+    lines.map(({ item, quantity }) => ({ shippingCents: item.shippingCents, quantity })),
+    flatRateCents,
+  );
+}
+
 export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions): Stripe.Checkout.SessionCreateParams {
   const hasFreight = lines.some((l) => l.item.shippingClass === "freight");
 
@@ -120,7 +132,7 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     shipping_options: [
       hasFreight
         ? shippingOption(FREIGHT_SHIPPING_OPTION_NAME, 0)
-        : shippingOption("Standard shipping", opts.parcelShippingCents),
+        : shippingOption("Standard shipping", parcelShippingTotal(lines, opts.parcelShippingCents)),
     ],
     billing_address_collection: "required",
     phone_number_collection: { enabled: true },

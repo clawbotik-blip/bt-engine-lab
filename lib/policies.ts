@@ -85,17 +85,18 @@ export const shippingPolicy: PolicySection[] = [
     ],
   },
   {
-    heading: "Freight for large equipment",
+    heading: "Freight shipments",
     paragraphs: [
       FREIGHT_NOTICE,
-      "Large equipment ships by freight carrier. Freight is not charged at checkout. After you order, we get a carrier quote for your delivery address and send it to you as a separate invoice through Stripe, our payment processor. Your order ships once the freight invoice is paid.",
+      "An item whose product page says it ships by freight goes by freight carrier. Freight is not charged at checkout. After you order, we get a carrier quote for your delivery address and send it to you as a separate invoice through Stripe, our payment processor. Your order ships once the freight invoice is paid.",
       "Tell us about loading docks, lift-gate needs, inside delivery or delivery-hour limits so the freight quote is accurate.",
     ],
   },
   {
     heading: "Parcel shipments",
     paragraphs: [
-      "Smaller items ship by parcel carrier at the flat rate shown at checkout.",
+      "Unless its product page says it ships by freight, an item ships by parcel carrier at the flat rate shown at checkout.",
+      "Some large items, such as floor-standing incubators, carry their own shipping charge for each unit instead of the flat rate. The product page states the amount, and it is added at checkout.",
     ],
   },
   {

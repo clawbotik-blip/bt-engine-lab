@@ -1,19 +1,12 @@
 import { NextResponse } from "next/server";
 import stripePrices from "@/lib/stripe-prices.json";
 import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/server/checkout";
+import { parcelShippingCents } from "@/lib/server/parcel-rate";
 import { getStripe, isLiveStripeKey } from "@/lib/server/stripe";
 import { pricesForMode } from "@/lib/stripe-sync";
 import { NO_STRIPE_MESSAGE } from "@/lib/store-copy";
 
 export const runtime = "nodejs";
-
-const DEFAULT_PARCEL_SHIPPING_CENTS = 1500;
-
-function parcelShippingCents(): number {
-  const raw = process.env.PARCEL_SHIPPING_CENTS?.trim();
-  if (!raw || !/^\d+$/.test(raw)) return DEFAULT_PARCEL_SHIPPING_CENTS;
-  return Number(raw);
-}
 
 function siteUrl(request: Request): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
@@ -50,7 +43,7 @@ export async function POST(request: Request) {
       buildSessionParams(cart.lines, {
         siteUrl: siteUrl(request),
         priceMap: pricesForMode(stripePrices, isLiveStripeKey()),
-        parcelShippingCents: parcelShippingCents(),
+        parcelShippingCents: parcelShippingCents(process.env.PARCEL_SHIPPING_CENTS),
       }),
     );
     if (!session.url) throw new Error(`Stripe returned no URL for session ${session.id}`);

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 
 const SITE_NAME = "BT Engine Lab";
 const SITE_TAGLINE = "Laboratory Equipment";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://btenginelabllc.com";
+
 
 export function buildMetadata({
   title,

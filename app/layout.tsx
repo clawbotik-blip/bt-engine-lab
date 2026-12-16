@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
+import { parcelShippingCents } from "@/lib/server/parcel-rate";
+import { SITE_URL } from "@/lib/site-url";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,9 +31,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "BT Engine Lab LLC" }],
   creator: "BT Engine Lab LLC",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://btenginelabllc.com"
-  ),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -89,7 +89,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <CartProvider>
+        <CartProvider parcelShippingCents={parcelShippingCents(process.env.PARCEL_SHIPPING_CENTS)}>
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

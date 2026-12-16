@@ -78,7 +78,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
 - The cart lives in the browser and holds only SKUs and quantities. The server looks up every price in `lib/products.ts` when creating the checkout session, so a price sent by the browser is never used. Quote-only and unknown SKUs are rejected.
 - Stripe collects the address, calculates sales tax (Stripe Tax), and takes payment by card or US bank transfer (ACH).
 - **Freight is not charged at checkout.** Orders with freight items show a $0 "freight quoted separately" line. After the order, get a carrier quote and send the buyer a Stripe invoice for it (the customer is saved in Stripe for this). If the buyer declines the freight quote, refund the order in full before shipping.
-- Parcel items ship at one flat rate (`PARCEL_SHIPPING_CENTS`, default $15.00).
+- Parcel items ship at one flat rate (`PARCEL_SHIPPING_CENTS`, default $45.00).
 - Tax-exempt buyers are sent to the quote form; checkout does not handle exemption certificates.
 - ACH payments take a few business days. The order is recorded as "awaiting bank payment" and becomes "paid" (with the confirmation email) when the money clears.
 
@@ -103,7 +103,7 @@ Products with a price can be bought online through Stripe's hosted checkout. Pro
    Commit `lib/stripe-prices.json`. Run the sync again whenever a price in `lib/products.ts` changes. If it has not been run, checkout still works using catalog prices directly.
 5. **Webhook, local** — with the [Stripe CLI](https://docs.stripe.com/stripe-cli):
    ```bash
-   stripe listen --forward-to localhost:3000/api/webhooks/stripe
+   stripe listen --all-snapshot --forward-to localhost:3000/api/webhooks/stripe
    ```
    Use the port your dev server prints. It is 3000 by default; if this site runs on another port (for example 3001 because something else has 3000), change it here, or the events go to the wrong site.
    Put the `whsec_…` value it prints in `.env.local` as `STRIPE_WEBHOOK_SECRET` and restart `npm run dev`.

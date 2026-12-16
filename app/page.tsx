@@ -3,10 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import HeroMolecular from "@/components/HeroMolecular";
 import SectionHeader from "@/components/SectionHeader";
-import CategoryCard from "@/components/CategoryCard";
+import CatalogShowcase from "@/components/CatalogShowcase";
 import ProductCard from "@/components/ProductCard";
 import ValuePropGrid from "@/components/ValuePropGrid";
-import { browsableCategories, getFeaturedProducts, products, subcategories } from "@/lib/products";
+import { getFeaturedProducts, products, subcategories } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "BT Engine Lab — Laboratory Equipment Supplier",
@@ -31,13 +31,7 @@ export default function HomePage() {
             lede={`${products.length} instruments across ${subcategories.length} product types, from compact microcentrifuges to floor-standing incubators.`}
             center
           />
-          <div className="mt-12 flex flex-wrap justify-center gap-6">
-            {browsableCategories.map((cat, i) => (
-              <div key={cat.slug} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
-                <CategoryCard category={cat} index={i} />
-              </div>
-            ))}
-          </div>
+          <CatalogShowcase />
           <div className="mt-10 text-center">
             <Link href="/products" className="btn-outline">
               View All Products

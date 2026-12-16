@@ -19,7 +19,7 @@ const ORDER: OrderRecord = {
   email: "buyer@lab.test",
   customerName: "Dr. Buyer",
   phone: null,
-  items: [{ sku: "SCO2W", name: "Incubator", quantity: 1, unitAmount: 418800 }],
+  items: [{ sku: "BTE-CLT-INC-0002", name: "Incubator", quantity: 1, unitAmount: 418800 }],
   subtotal: 418800,
   tax: 0,
   shipping: 0,

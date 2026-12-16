@@ -58,11 +58,21 @@ describe("LW Scientific catalog", () => {
   });
 });
 
-describe("LW Scientific products are quote-only", () => {
-  it("cannot be bought: no price, no variants, not purchasable", () => {
-    for (const p of lwScientificProducts) {
+describe("LW Scientific products without an approved price are quote-only", () => {
+  const priced = lwScientificProducts.filter((p) => p.price !== undefined);
+  const unpriced = lwScientificProducts.filter((p) => p.price === undefined);
+
+  it("sells the 90 approved products and keeps the other 30 quote-only", () => {
+    expect(priced).toHaveLength(90);
+    expect(unpriced).toHaveLength(30);
+    for (const p of priced) {
+      expect(p.purchaseMode, p.sku).toBe("both");
+      expect(p.variants, p.sku).toBeUndefined();
+      expect(getPurchasable(p.sku)?.price, p.sku).toBe(p.price);
+      expect(p.mpn, p.sku).toBeTruthy();
+    }
+    for (const p of unpriced) {
       expect(p.purchaseMode, p.sku).toBe("quote");
-      expect(p.price, p.sku).toBeUndefined();
       expect(p.variants, p.sku).toBeUndefined();
       expect(isBuyable(p), p.sku).toBe(false);
       expect(getPurchasable(p.sku), p.sku).toBeUndefined();
@@ -70,23 +80,26 @@ describe("LW Scientific products are quote-only", () => {
     }
   });
 
-  it("is rejected by the checkout server even if a cart asks for one", () => {
-    const result = checkCart([{ sku: "BioVID 4K", quantity: 1 }]);
-    expect(result.ok).toBe(false);
+  it("is rejected by the checkout server even if a cart asks for a quote-only one", () => {
+    for (const p of unpriced) expect(checkCart([{ sku: p.sku, quantity: 1 }]).ok, p.sku).toBe(false);
   });
 
   it("hides reference prices while the switch is off", () => {
     expect(SHOW_LW_REFERENCE_PRICES).toBe(false);
-    const camera = lwScientificProducts.find((p) => p.sku === "BioVID 4K")!;
-    expect(referencePriceLabel(camera)).toBeNull();
+    const family = lwScientificProducts.find((p) => p.slug === "lw-scientific-zipcombo")!;
+    expect(referencePriceLabel(family)).toBeNull();
   });
 
   it("labels a reference price clearly when the switch is on, and never invents one", () => {
-    const camera = lwScientificProducts.find((p) => p.sku === "BioVID 4K")!;
-    const unpriced = lwScientificProducts.find((p) => p.referencePriceUsd === null)!;
-    expect(referencePriceLabel(camera, true)).toBe("From $1,586.67 (reference price)");
-    expect(referencePriceLabel(unpriced, true)).toBeNull();
-    expect(referencePriceLabel(products.find((p) => p.sku === "SCO2W" || p.slug === "sco-co2-incubators")!, true)).toBeNull();
+    const family = lwScientificProducts.find((p) => p.slug === "lw-scientific-zipcombo")!;
+    const noReference = lwScientificProducts.find((p) => p.referencePriceUsd === null && p.price === undefined)!;
+    expect(referencePriceLabel(family, true)).toBe("From $512.61 (reference price)");
+    expect(referencePriceLabel(noReference, true)).toBeNull();
+    // A product sold at an approved price shows that price, never the reference price.
+    const camera = lwScientificProducts.find((p) => p.slug === "lw-scientific-biovid-4k")!;
+    expect(referencePriceLabel(camera, true)).toBeNull();
+    expect(displayPrice(camera)).toBe("$1,750.00");
+    expect(referencePriceLabel(products.find((p) => p.slug === "sco-co2-incubators")!, true)).toBeNull();
   });
 });
 
@@ -117,5 +130,22 @@ describe("subcategories", () => {
     const related = getRelatedProducts(centrifuge, 4);
     expect(related).toHaveLength(4);
     expect(related.every((p) => p.subcategorySlug === "centrifuges" && p.id !== centrifuge.id)).toBe(true);
+  });
+});
+
+describe("LW Scientific shipping class", () => {
+  it("ships every LW Scientific product by parcel, microscopes included", () => {
+    for (const p of lwScientificProducts) expect(p.shippingClass, p.slug).toBe("parcel");
+    expect(lwScientificProducts.filter((p) => p.price !== undefined)).toHaveLength(90);
+  });
+
+  it("ships the SCO, SMI and SRI incubator series by parcel too", () => {
+    for (const slug of ["sco-co2-incubators", "smi-microbiological-incubators", "sri-refrigerated-incubators"]) {
+      expect(products.find((p) => p.slug === slug)!.shippingClass, slug).toBe("parcel");
+    }
+  });
+
+  it("leaves nothing in the catalog on freight", () => {
+    expect(products.filter((p) => p.shippingClass === "freight")).toEqual([]);
   });
 });
