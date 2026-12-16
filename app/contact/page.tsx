@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BUSINESS } from "@/lib/business";
 import { z } from "zod";
 
 const contactSchema = z.object({
@@ -125,9 +126,10 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <LocationIcon />
                   <div className="text-slate-600">
-                    <div>BT Engine Lab LLC</div>
-                    <div>6200 Variel Ave, Apt 617</div>
-                    <div>Woodland Hills, CA 91367</div>
+                    <div>{BUSINESS.legalName}</div>
+                    {BUSINESS.addressLines.map((line) => (
+                      <div key={line}>{line}</div>
+                    ))}
                   </div>
                 </div>
                 <div className="flex items-center gap-3">

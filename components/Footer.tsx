@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { BUSINESS, POLICY_LINKS } from "@/lib/business";
+import { subcategories } from "@/lib/products";
+import { PAYMENT_METHODS_NOTICE, PRICES_IN_USD } from "@/lib/store-copy";
 
 const productsLinks = [
-  { label: "Lab Equipment",            href: "/products?category=lab-equipment" },
-  { label: "Proteomics Instruments",   href: "/products?category=proteomics-instruments" },
-  { label: "Chromatography",           href: "/products?category=chromatography" },
-  { label: "Mass Spectrometry",        href: "/products?category=mass-spectrometry" },
-  { label: "Consumables & Reagents",   href: "/products?category=consumables-reagents" },
-  { label: "Sample Prep",              href: "/products?category=sample-prep" },
+  { label: "All Products", href: "/products" },
+  ...subcategories.slice(0, 5).map((s) => ({ label: s.name, href: `/products?sub=${s.slug}` })),
 ];
 
 const solutionsLinks = [
@@ -19,7 +18,6 @@ const solutionsLinks = [
 const companyLinks = [
   { label: "About Us",       href: "/about" },
   { label: "Services",       href: "/services" },
-  { label: "Resources",      href: "/resources" },
   { label: "Contact",        href: "/contact" },
   { label: "Request a Quote",href: "/request-quote" },
 ];
@@ -36,17 +34,27 @@ export default function Footer() {
               <span className="font-bold text-base">BT Engine Lab</span>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-              Precision lab equipment, proteomics instruments, and life science supplies — sourced and supported by researchers, for researchers.
+              Microscopes, centrifuges, incubators, pipettors, and bench instruments for research, clinical, and teaching labs.
             </p>
             {/* NAP */}
             <address className="not-italic text-sm text-slate-400 space-y-1">
-              <div>6200 Variel Ave, Apt 617</div>
-              <div>Woodland Hills, CA 91367</div>
+              <div className="text-slate-300">{BUSINESS.legalName}</div>
+              {BUSINESS.addressLines.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
               <div>
-                <a href="tel:+13477773990" className="hover:text-cyan-400 transition-colors">
-                  (347) 777-3990
+                <a href={BUSINESS.phoneHref} className="hover:text-cyan-400 transition-colors">
+                  {BUSINESS.phoneDisplay}
                 </a>
               </div>
+              {BUSINESS.supportEmail && (
+                <div>
+                  <a href={`mailto:${BUSINESS.supportEmail}`} className="hover:text-cyan-400 transition-colors">
+                    {BUSINESS.supportEmail}
+                  </a>
+                </div>
+              )}
+              <div>{BUSINESS.hours}</div>
             </address>
           </div>
 
@@ -94,18 +102,26 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Payment methods */}
+      <div className="border-t border-white/10">
+        <p className="container-wide py-4 text-xs text-slate-400 text-center sm:text-left">
+          {PAYMENT_METHODS_NOTICE} {PRICES_IN_USD}. Payments are processed securely by Stripe.
+        </p>
+      </div>
+
       {/* Bottom bar */}
       <div className="border-t border-white/10">
         <div className="container-wide py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} BT Engine Lab LLC. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href="/legal/terms-of-sale" className="hover:text-slate-300 transition-colors">Terms of Sale</Link>
-            <Link href="/legal/shipping"      className="hover:text-slate-300 transition-colors">Shipping</Link>
-            <Link href="/legal/returns"       className="hover:text-slate-300 transition-colors">Returns &amp; Refunds</Link>
-            <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms"          className="hover:text-slate-300 transition-colors">Terms of Service</Link>
-            <Link href="/sitemap.xml"    className="hover:text-slate-300 transition-colors">Sitemap</Link>
-          </div>
+          <p>© {new Date().getFullYear()} {BUSINESS.legalName}. All rights reserved.</p>
+          <nav aria-label="Store policies" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {POLICY_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-slate-300 transition-colors">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">Contact</Link>
+            <Link href="/sitemap.xml" className="hover:text-slate-300 transition-colors">Sitemap</Link>
+          </nav>
         </div>
       </div>
     </footer>

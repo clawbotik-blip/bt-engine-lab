@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_SITE_URL, resolveSiteUrl } from "@/lib/site-url";
+
+describe("resolveSiteUrl", () => {
+  it("uses the configured address, without a trailing slash", () => {
+    expect(resolveSiteUrl("https://shop.example.com/")).toBe("https://shop.example.com");
+    expect(resolveSiteUrl("  http://localhost:3000  ")).toBe("http://localhost:3000");
+  });
+
+  it("falls back to the default when the setting is missing or blank", () => {
+    // A blank line copied from .env.example arrives as an empty string, not undefined.
+    for (const blank of [undefined, "", "   "]) expect(resolveSiteUrl(blank)).toBe(DEFAULT_SITE_URL);
+  });
+
+  it("falls back to the default when the setting is not a web address", () => {
+    for (const bad of ["not a url", "shop.example.com", "ftp://shop.example.com"]) {
+      expect(resolveSiteUrl(bad), bad).toBe(DEFAULT_SITE_URL);
+    }
+  });
+
+  it("always returns something new URL() accepts", () => {
+    for (const value of [undefined, "", "junk", "https://a.test"]) {
+      expect(() => new URL(resolveSiteUrl(value))).not.toThrow();
+    }
+  });
+});

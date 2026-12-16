@@ -32,8 +32,8 @@ const valueProps = [
         <line x1="10" y1="14" x2="14" y2="14"/>
       </svg>
     ),
-    title: "Fast US Shipping",
-    body: "In-stock items ship same or next business day. We partner with trusted logistics providers to deliver bench and freight equipment safely and on time.",
+    title: "US Shipping",
+    body: "We ship across the United States by parcel and freight carrier, and confirm the expected ship date after you order.",
   },
   {
     icon: (

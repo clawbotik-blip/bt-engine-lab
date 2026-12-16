@@ -10,11 +10,15 @@ export interface Purchasable {
   productId: string;
   productSlug: string;
   sku: string;
+  /** Manufacturer part number, when known. For display only. */
+  mpn?: string;
   name: string;
   /** Price in cents. */
   price: number;
   currency: "usd";
   shippingClass: ShippingClass;
+  /** Shipping charged for each unit, in cents, when the item has its own rate. */
+  shippingCents?: number;
 }
 
 function isValidPrice(price: number | undefined): price is number {
@@ -30,16 +34,17 @@ export function purchasablesFor(product: Product): Purchasable[] {
     productSlug: product.slug,
     currency: product.currency,
     shippingClass: product.shippingClass,
+    ...(product.shippingCents !== undefined ? { shippingCents: product.shippingCents } : {}),
   };
 
   if (product.variants && product.variants.length > 0) {
     return product.variants
       .filter((v) => isValidPrice(v.price))
-      .map((v) => ({ ...base, sku: v.sku, name: `${product.name} — ${v.label}`, price: v.price }));
+      .map((v) => ({ ...base, sku: v.sku, mpn: v.mpn, name: `${product.name} — ${v.label}`, price: v.price }));
   }
 
   if (isValidPrice(product.price)) {
-    return [{ ...base, sku: product.sku, name: product.name, price: product.price }];
+    return [{ ...base, sku: product.sku, mpn: product.mpn, name: product.name, price: product.price }];
   }
 
   return [];

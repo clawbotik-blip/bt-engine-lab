@@ -3,9 +3,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   CART_STORAGE_KEY,
+  LEGACY_CART_STORAGE_KEYS,
   cartCount,
   cartHasFreight,
   cartReducer,
+  cartShipping,
   cartSubtotal,
   parseStoredCart,
   type CartAction,
@@ -23,6 +25,7 @@ const listeners = new Set<() => void>();
 
 function readStorage(): CartLine[] {
   try {
+    for (const key of LEGACY_CART_STORAGE_KEYS) window.localStorage.removeItem(key);
     return parseStoredCart(window.localStorage.getItem(CART_STORAGE_KEY));
   } catch {
     return []; // storage blocked (private mode, disabled cookies)
@@ -68,6 +71,8 @@ interface CartContextValue {
   count: number;
   subtotal: number;
   hasFreight: boolean;
+  /** Shipping charged at checkout, in cents. Not meaningful when the cart has freight. */
+  shipping: number;
   isOpen: boolean;
   open: () => void;
   close: () => void;
@@ -85,7 +90,13 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 const GENERIC_CHECKOUT_ERROR = "We couldn't start checkout. Please try again, or request a quote.";
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+interface CartProviderProps {
+  children: React.ReactNode;
+  /** The store's flat parcel rate in cents, read on the server. */
+  parcelShippingCents: number;
+}
+
+export function CartProvider({ children, parcelShippingCents }: CartProviderProps) {
   const lines = useSyncExternalStore(subscribe, getLines, getServerLines);
   const [isOpen, setIsOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -147,6 +158,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       count: cartCount(lines),
       subtotal: cartSubtotal(lines),
       hasFreight: cartHasFreight(lines),
+      shipping: cartShipping(lines, parcelShippingCents),
       isOpen,
       open,
       close,
@@ -158,7 +170,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       error,
       pending,
     }),
-    [lines, isOpen, open, close, add, setQuantity, remove, clear, checkout, error, pending],
+    [lines, parcelShippingCents, isOpen, open, close, add, setQuantity, remove, clear, checkout, error, pending],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
