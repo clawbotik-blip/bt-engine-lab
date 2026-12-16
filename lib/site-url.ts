@@ -1,0 +1,18 @@
+export const DEFAULT_SITE_URL = "https://btenginelabllc.com";
+
+/**
+ * The site's public address from `NEXT_PUBLIC_SITE_URL`. A missing, blank or
+ * malformed value gives the default instead of breaking every page.
+ */
+export function resolveSiteUrl(raw: string | undefined): string {
+  const value = raw?.trim().replace(/\/+$/, "");
+  if (!value) return DEFAULT_SITE_URL;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? value : DEFAULT_SITE_URL;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
+}
+
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
