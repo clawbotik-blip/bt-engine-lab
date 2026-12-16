@@ -17,7 +17,7 @@ import { POST } from "@/app/api/checkout/route";
 
 const SCO2W = getPurchasable("BTE-CLT-INC-0002")!;
 const QUOTE_ONLY = "BP-TPEX-100";
-const OPTS = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 1500 };
+const OPTS = { siteUrl: "https://shop.test", priceMap: {}, parcelShippingCents: 2500 };
 
 const PARCEL_ITEM: Purchasable = {
   productId: "p-1",
@@ -168,7 +168,7 @@ describe("buildSessionParams", () => {
         shipping_rate_data: {
           type: "fixed_amount",
           display_name: "Standard shipping",
-          fixed_amount: { amount: 1500, currency: "usd" },
+          fixed_amount: { amount: 2500, currency: "usd" },
           tax_behavior: "exclusive",
         },
       },
