@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://btenginelabllc.com";
+export const DEFAULT_SITE_URL = "https://www.btenginelab.com";
 
 /**
  * The site's public address from `NEXT_PUBLIC_SITE_URL`. A missing, blank or

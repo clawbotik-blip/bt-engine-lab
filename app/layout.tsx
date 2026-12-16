@@ -49,7 +49,7 @@ const localBusinessJsonLd = {
   name: "BT Engine Lab LLC",
   description:
     "Laboratory equipment supplier — microscopes, centrifuges, incubators, pipettors, and bench instruments for research, clinical, and teaching labs.",
-  url: "https://btenginelabllc.com",
+  url: SITE_URL,
   telephone: "+13477773990",
   address: {
     "@type": "PostalAddress",

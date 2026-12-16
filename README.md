@@ -31,7 +31,7 @@ See [`.env.example`](.env.example) for all supported variables.
 |----------|---------|
 | `QUOTE_WEBHOOK_URL` | Webhook to receive quote form submissions (Zapier, Make, n8n, etc.) |
 | `CONTACT_WEBHOOK_URL` | Webhook to receive contact form submissions |
-| `NEXT_PUBLIC_SITE_URL` | Full site URL for SEO/OG (default: `https://btenginelabllc.com`) |
+| `NEXT_PUBLIC_SITE_URL` | Full site URL for SEO/OG (default: `https://www.btenginelab.com`) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 ID |
 
 ## Deploying to Vercel
