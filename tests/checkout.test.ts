@@ -7,6 +7,14 @@ const stripeMock = vi.hoisted(() => ({
   client: null as null | { checkout: { sessions: { create: ReturnType<typeof vi.fn> } } },
 }));
 
+/** Stands in for lib/stripe-prices.json, so these tests do not depend on what was last synced. */
+const pricesFile = vi.hoisted(() => ({
+  livemode: false,
+  prices: {} as Record<string, { priceId: string; amount: number }>,
+}));
+
+vi.mock("@/lib/stripe-prices.json", () => ({ default: pricesFile }));
+
 vi.mock("@/lib/server/stripe", () => ({
   getStripe: () => stripeMock.client,
   isLiveStripeKey: () => false,
@@ -244,6 +252,8 @@ describe("POST /api/checkout", () => {
     stripeMock.client = {
       checkout: { sessions: { create: vi.fn().mockResolvedValue({ url: "https://checkout.stripe.test/c/pay" }) } },
     };
+    pricesFile.livemode = false;
+    pricesFile.prices = {};
     vi.unstubAllEnvs();
   });
 
@@ -255,6 +265,22 @@ describe("POST /api/checkout", () => {
     const create = stripeMock.client!.checkout.sessions.create;
     expect(create).toHaveBeenCalledTimes(1);
     expect(create.mock.calls[0][0]).toEqual(buildSessionParams([{ item: SCO2W, quantity: 2 }], OPTS));
+  });
+
+  it("sends the synced Stripe price when one matches the catalog price", async () => {
+    pricesFile.prices = { [SCO2W.sku]: { priceId: "price_test_sco2w", amount: SCO2W.price } };
+    await POST(post({ items: [{ sku: SCO2W.sku, quantity: 1 }] }));
+    const params = stripeMock.client!.checkout.sessions.create.mock.calls[0][0];
+    expect(params.line_items).toEqual([{ price: "price_test_sco2w", quantity: 1 }]);
+  });
+
+  it("ignores synced prices made in the other Stripe mode", async () => {
+    pricesFile.livemode = true;
+    pricesFile.prices = { [SCO2W.sku]: { priceId: "price_live_sco2w", amount: SCO2W.price } };
+    await POST(post({ items: [{ sku: SCO2W.sku, quantity: 1 }] }));
+    const params = stripeMock.client!.checkout.sessions.create.mock.calls[0][0];
+    expect(params.line_items[0].price).toBeUndefined();
+    expect(params.line_items[0].price_data.unit_amount).toBe(SCO2W.price);
   });
 
   it("falls back to the request origin when no site URL is configured", async () => {
