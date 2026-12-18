@@ -22,6 +22,7 @@ export function memorySplitStore(now: () => Date = () => new Date()) {
         part2Url: null,
         heldAt: null,
         alertedAt: null,
+        payments: [],
         createdAt: now(),
         updatedAt: now(),
       };
@@ -45,6 +46,9 @@ export function memorySplitStore(now: () => Date = () => new Date()) {
     },
     async setPart2Payment(id, paymentId) {
       must(id).part2PaymentId = paymentId;
+    },
+    async setPayments(id, payments) {
+      must(id).payments = payments;
     },
     async transition(id, from, to) {
       const row = rows.get(id);

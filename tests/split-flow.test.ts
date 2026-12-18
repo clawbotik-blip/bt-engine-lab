@@ -260,12 +260,16 @@ describe("handleSplitEvent", () => {
         shippingAddress: SHIPPING,
         hasFreight: false,
         status: "paid",
-        payments: [
-          { sessionId: "cs_part1", paymentIntentId: "pi_1", amount: 274469, brand: "visa", last4: "4242" },
-          { sessionId: ctx.part2Id, paymentIntentId: "pi_2", amount: 183486, brand: "mastercard", last4: "4444" },
-        ],
       });
+      // The orders table keeps no per-card payments; they live on the split
+      // and are handed to the email with the order.
+      const payments = [
+        { sessionId: "cs_part1", paymentIntentId: "pi_1", amount: 274469, brand: "visa", last4: "4242" },
+        { sessionId: ctx.part2Id, paymentIntentId: "pi_2", amount: 183486, brand: "mastercard", last4: "4444" },
+      ];
+      expect((await ctx.row()).payments).toEqual(payments);
       expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+      expect(ctx.mailer.orderPaid.mock.calls[0][0]).toMatchObject({ total: 457955, payments });
       expect(ctx.mailer.splitNeedsAttention).not.toHaveBeenCalled();
       expect(await ctx.row()).toMatchObject({ status: "paid", part2PaymentId: "pi_2" });
     });
@@ -286,6 +290,7 @@ describe("handleSplitEvent", () => {
       await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow("email down");
       await handleSplitEvent(evt, ctx.deps);
       expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(2);
+      expect(ctx.mailer.orderPaid.mock.calls[1][0].payments).toHaveLength(2);
       expect(ctx.orders.orders.size).toBe(1);
       expect((await ctx.row()).status).toBe("paid");
     });

@@ -138,3 +138,56 @@ describe("renderSalesEmail", () => {
     expect(email.html).toContain(`src="cid:${LOGO_CID}"`);
   });
 });
+
+describe("an order paid with two cards", () => {
+  const SPLIT_ORDER: OrderRecord = {
+    ...ORDER,
+    payments: [
+      { sessionId: "cs_a", paymentIntentId: "pi_a", amount: 274469, brand: "visa", last4: "4242" },
+      { sessionId: "cs_b", paymentIntentId: "pi_b", amount: 118662, brand: "american_express", last4: "0005" },
+    ],
+  };
+
+  it.each([
+    ["the buyer's email", renderBuyerEmail(SPLIT_ORDER)],
+    ["the sales email", renderSalesEmail(SPLIT_ORDER, "New paid order")],
+  ])("lists each card and what it was charged in %s", (_name, email) => {
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("Paid with two cards");
+      expect(body).toContain("Visa ending 4242 — $2,744.69");
+      expect(body).toContain("American Express ending 0005 — $1,186.62");
+    }
+  });
+
+  it("still shows the one order total", () => {
+    expect(renderBuyerEmail(SPLIT_ORDER).html).toContain("$3,931.31");
+  });
+
+  it("says \"Card\" when Stripe gave no card details", () => {
+    const email = renderBuyerEmail({
+      ...SPLIT_ORDER,
+      payments: [
+        { sessionId: "cs_a", paymentIntentId: "pi_a", amount: 274469, brand: null, last4: null },
+        { sessionId: "cs_b", paymentIntentId: "pi_b", amount: 118662, brand: "visa", last4: null },
+      ],
+    });
+    expect(email.text).toContain("Card — $2,744.69");
+    expect(email.text).toContain("Visa — $1,186.62");
+  });
+
+  it("gives the sales inbox both payment ids for refunds", () => {
+    const email = renderSalesEmail(SPLIT_ORDER, "New paid order");
+    for (const id of ["pi_a", "pi_b"]) {
+      expect(email.text).toContain(id);
+      expect(email.html).toContain(id);
+    }
+  });
+
+  it.each([
+    ["the buyer's email", renderBuyerEmail(ORDER)],
+    ["the sales email", renderSalesEmail(ORDER, "New paid order")],
+  ])("is not mentioned in %s for an order paid in one go", (_name, email) => {
+    expect(email.text).not.toMatch(/two cards/i);
+    expect(email.html).not.toMatch(/two cards/i);
+  });
+});

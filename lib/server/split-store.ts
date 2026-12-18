@@ -1,6 +1,6 @@
 import "server-only";
 import type { Prisma, PrismaClient } from "@prisma/client";
-import type { OrderItem } from "@/lib/server/orders";
+import type { OrderItem, OrderPayment, OrderRecord } from "@/lib/server/orders";
 
 /**
  * started: payment 1 not yet made. first_held: the first card is held and the
@@ -25,6 +25,8 @@ export interface SplitRecord {
   part2Url: string | null;
   heldAt: Date | null;
   alertedAt: Date | null;
+  /** What each card was charged; empty until both are. */
+  payments: OrderPayment[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +44,8 @@ export interface SplitStore {
   markFirstHeld(id: string, data: { stripeCustomerId: string; part1PaymentId: string }): Promise<SplitRecord>;
   setPart2Session(id: string, data: { sessionId: string; url: string }): Promise<void>;
   setPart2Payment(id: string, paymentId: string): Promise<void>;
+  /** Saves what each card was charged, once both have been. */
+  setPayments(id: string, payments: OrderPayment[]): Promise<void>;
   /** Moves to `to` only from one of `from`. True when this call made the move. */
   transition(id: string, from: SplitStatus[], to: SplitStatus): Promise<boolean>;
   /** Notes that the owner was alerted. True only the first time. */
@@ -49,7 +53,12 @@ export interface SplitStore {
 }
 
 function toRecord(row: Prisma.SplitCheckoutGetPayload<object>): SplitRecord {
-  return { ...row, items: row.items as unknown as OrderItem[], status: row.status as SplitStatus };
+  return {
+    ...row,
+    items: row.items as unknown as OrderItem[],
+    status: row.status as SplitStatus,
+    payments: (row.payments as unknown as OrderPayment[] | null) ?? [],
+  };
 }
 
 export function prismaSplitStore(db: PrismaClient): SplitStore {
@@ -90,6 +99,10 @@ export function prismaSplitStore(db: PrismaClient): SplitStore {
       await table.update({ where: { id }, data: { part2PaymentId: paymentId } });
     },
 
+    async setPayments(id, payments) {
+      await table.update({ where: { id }, data: { payments: payments as unknown as Prisma.InputJsonValue } });
+    },
+
     async transition(id, from, to) {
       const { count } = await table.updateMany({ where: { id, status: { in: from } }, data: { status: to } });
       return count === 1;
@@ -100,4 +113,27 @@ export function prismaSplitStore(db: PrismaClient): SplitStore {
       return count === 1;
     },
   };
+}
+
+/**
+ * Fills in `payments` on the orders that were paid with two cards, from their
+ * split records. The orders table itself has no such column. Reading the split
+ * table is best-effort: if it is missing or unreachable the orders come back
+ * as they are, so the orders list never fails because of this feature.
+ */
+export async function attachSplitPayments(db: PrismaClient, orders: OrderRecord[]): Promise<OrderRecord[]> {
+  if (orders.length === 0) return orders;
+  try {
+    const rows = await db.splitCheckout.findMany({
+      where: { part2SessionId: { in: orders.map((order) => order.stripeSessionId) } },
+    });
+    const bySession = new Map(rows.map((row) => [row.part2SessionId, toRecord(row).payments]));
+    return orders.map((order) => {
+      const payments = bySession.get(order.stripeSessionId);
+      return payments?.length ? { ...order, payments } : order;
+    });
+  } catch (err) {
+    console.error("Could not load split payments:", err);
+    return orders;
+  }
 }

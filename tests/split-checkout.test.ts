@@ -41,6 +41,7 @@ const SPLIT: SplitRecord = {
   part2Url: null,
   heldAt: HELD_AT,
   alertedAt: null,
+  payments: [],
   createdAt: HELD_AT,
   updatedAt: HELD_AT,
 };

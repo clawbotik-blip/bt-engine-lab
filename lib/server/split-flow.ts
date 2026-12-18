@@ -116,7 +116,7 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
   const seen = await deps.orders.lookup(event.id, second.id);
   if (seen.order) {
     await deps.store.transition(split.id, ["first_held"], "paid");
-    await notifyOrder({ store: deps.orders, mailer: deps.mailer }, seen.order);
+    await notifyOrder({ store: deps.orders, mailer: deps.mailer }, { ...seen.order, payments: split.payments });
     return;
   }
 
@@ -177,9 +177,12 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
     status: "paid",
     payments: [paymentOf(first, payments[0]), paymentOf(second, payments[1])],
   };
+  // The orders table has no column for the two payments, so they are saved on
+  // the split first and handed to the emails alongside the saved order.
+  await deps.store.setPayments(split.id, input.payments);
   const { order } = await deps.orders.recordEvent(event.id, input);
   await deps.store.transition(split.id, ["first_held"], "paid");
-  await notifyOrder({ store: deps.orders, mailer: deps.mailer }, order);
+  await notifyOrder({ store: deps.orders, mailer: deps.mailer }, { ...order, payments: input.payments });
 }
 
 /**

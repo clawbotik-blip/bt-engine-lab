@@ -29,9 +29,6 @@ model Order {
   status           String
   /// The status the order emails were last sent for. Null until the first send succeeds.
   notifiedStatus   String?
-  /// The payments of an order split across two cards:
-  /// [{ sessionId, paymentIntentId, amount, brand, last4 }]. Empty otherwise.
-  payments         Json?
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -66,6 +63,10 @@ model SplitCheckout {
   heldAt           DateTime?
   /// When the owner was alerted that this split needs attention.
   alertedAt        DateTime?
+  /// What each card was charged, once both are:
+  /// [{ sessionId, paymentIntentId, amount, brand, last4 }]. Kept here and not
+  /// on Order so that the Order table is the same with or without this feature.
+  payments         Json?
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
 

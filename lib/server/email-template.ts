@@ -80,6 +80,19 @@ function totalLabel(order: OrderRecord): string {
   return order.status === "paid" ? "Total paid" : "Order total";
 }
 
+/** "Visa ending 4242 — $2,744.69" for each card of an order split across two. Empty otherwise. */
+function paymentLines(order: OrderRecord): string[] {
+  if (order.payments.length < 2) return [];
+  return order.payments.map((payment) => {
+    const brand = payment.brand
+      ? payment.brand.replace(/_/g, " ").replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
+      : "Card";
+    return `${brand}${payment.last4 ? ` ending ${payment.last4}` : ""} — ${formatCents(payment.amount)}`;
+  });
+}
+
+const TWO_CARDS_TITLE = "Paid with two cards";
+
 /* ---------- plain text ---------- */
 
 function textOrderLines(order: OrderRecord): string[] {
@@ -93,6 +106,7 @@ function textOrderLines(order: OrderRecord): string[] {
     `Shipping: ${shippingAmount(order)}`,
     `Sales tax: ${formatCents(order.tax)}`,
     `${totalLabel(order)}: ${formatCents(order.total)}`,
+    ...(paymentLines(order).length ? ["", `${TWO_CARDS_TITLE}:`, ...paymentLines(order)] : []),
   ];
 }
 
@@ -135,7 +149,14 @@ ${row("Shipping", shippingAmount(order))}
 ${row("Sales tax", formatCents(order.tax))}
 <tr><td colspan="2" style="padding-top:10px"><div style="border-top:2px solid ${NAVY};font-size:0;line-height:0">&nbsp;</div></td></tr>
 <tr><td style="padding-top:10px;font-size:16px;line-height:24px;font-weight:700;color:${NAVY}">${totalLabel(order)}</td><td align="right" style="padding-top:10px;font-size:20px;line-height:24px;font-weight:700;color:${NAVY}">${formatCents(order.total)}</td></tr>
-</table>`;
+</table>${paymentsBlock(order)}`;
+}
+
+/** Under the totals of an order split across two cards: what each card was charged. */
+function paymentsBlock(order: OrderRecord): string {
+  const lines = paymentLines(order);
+  if (!lines.length) return "";
+  return `<div style="margin-top:16px;text-align:right;font-size:13px;line-height:20px;color:${MUTED}"><strong style="color:${INK}">${TWO_CARDS_TITLE}</strong><br>${lines.map(esc).join("<br>")}</div>`;
 }
 
 function callout(text: string, accent = CYAN): string {
@@ -320,6 +341,7 @@ ${totalsTable(order)}
 ${idRow("Order id", order.id)}
 ${idRow("Stripe session", order.stripeSessionId)}
 ${idRow("Stripe customer", order.stripeCustomerId ?? "—")}
+${order.payments.map((payment, i) => idRow(`Payment ${i + 1}`, payment.paymentIntentId)).join("\n")}
 </table></div>`;
 
   const footer = `Sent by the ${esc(BUSINESS.name)} website to the sales inbox. Reply to this email to write to the buyer.`;
@@ -337,6 +359,7 @@ ${idRow("Stripe customer", order.stripeCustomerId ?? "—")}
     `Order id: ${order.id}`,
     `Stripe session: ${order.stripeSessionId}`,
     `Stripe customer: ${order.stripeCustomerId ?? "—"}`,
+    ...order.payments.map((payment, i) => `Payment ${i + 1}: ${payment.paymentIntentId}`),
   ].join("\n");
 
   return {

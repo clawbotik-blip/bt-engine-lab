@@ -1,6 +1,10 @@
 import { nextStatus, type OrderRecord, type OrderStore } from "@/lib/server/orders";
 
-/** An in-memory OrderStore with the same contract as the Prisma one. */
+/**
+ * An in-memory OrderStore with the same contract as the Prisma one, including
+ * that the orders table keeps no per-card payments: a saved order reads back
+ * with none.
+ */
 export function memoryOrderStore() {
   const events = new Set<string>();
   const orders = new Map<string, OrderRecord>();
@@ -13,6 +17,7 @@ export function memoryOrderStore() {
       if (events.has(eventId) && existing) return { order: existing, duplicate: true };
       const order: OrderRecord = {
         ...data,
+        payments: [],
         status: nextStatus(existing?.status ?? null, data.status),
         id: existing?.id ?? `order_${orders.size + 1}`,
         createdAt: existing?.createdAt ?? new Date(0),

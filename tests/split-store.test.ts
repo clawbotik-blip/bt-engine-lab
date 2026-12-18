@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { prismaSplitStore } from "@/lib/server/split-store";
+import { describe, expect, it, vi } from "vitest";
+import type { OrderRecord } from "@/lib/server/orders";
+import { attachSplitPayments, prismaSplitStore } from "@/lib/server/split-store";
 
 type Row = Record<string, unknown> & { id: string; status: string };
 
@@ -24,6 +25,7 @@ function fakeDb() {
         part2Url: null,
         heldAt: null,
         alertedAt: null,
+        payments: null,
         createdAt: new Date(0),
         updatedAt: new Date(0),
         ...data,
@@ -40,6 +42,9 @@ function fakeDb() {
       if (!row) throw new Error("not found");
       Object.assign(row, data);
       return row;
+    },
+    async findMany({ where }: { where: { part2SessionId: { in: string[] } } }) {
+      return [...rows.values()].filter((row) => where.part2SessionId.in.includes(row.part2SessionId as string));
     },
     async updateMany({ where, data }: { where: Record<string, unknown>; data: Record<string, unknown> }) {
       let count = 0;
@@ -112,10 +117,54 @@ describe("prismaSplitStore", () => {
     });
   });
 
+  it("has no payments until both cards are charged, then keeps what each was charged", async () => {
+    const store = prismaSplitStore(fakeDb().db);
+    const { id, payments } = await store.create(NEW_SPLIT);
+    expect(payments).toEqual([]);
+    const charged = [
+      { sessionId: "cs_1", paymentIntentId: "pi_1", amount: 274469, brand: "visa", last4: "4242" },
+      { sessionId: "cs_2", paymentIntentId: "pi_2", amount: 183486, brand: "mastercard", last4: "4444" },
+    ];
+    await store.setPayments(id, charged);
+    expect((await store.get(id))?.payments).toEqual(charged);
+  });
+
   it("marks the owner alerted only the first time", async () => {
     const store = prismaSplitStore(fakeDb().db);
     const { id } = await store.create(NEW_SPLIT);
     expect(await store.markAlerted(id)).toBe(true);
     expect(await store.markAlerted(id)).toBe(false);
+  });
+});
+
+describe("attachSplitPayments", () => {
+  const order = (stripeSessionId: string) => ({ stripeSessionId, payments: [] }) as unknown as OrderRecord;
+  const charged = [
+    { sessionId: "cs_1", paymentIntentId: "pi_1", amount: 274469, brand: "visa", last4: "4242" },
+    { sessionId: "cs_2", paymentIntentId: "pi_2", amount: 183486, brand: "mastercard", last4: "4444" },
+  ];
+
+  it("gives a split order its two payments and leaves other orders alone", async () => {
+    const { db } = fakeDb();
+    const store = prismaSplitStore(db);
+    const { id } = await store.create(NEW_SPLIT);
+    await store.setPart2Session(id, { sessionId: "cs_2", url: "https://pay.test/2" });
+    await store.setPayments(id, charged);
+
+    const [split, ordinary] = await attachSplitPayments(db, [order("cs_2"), order("cs_ordinary")]);
+    expect(split.payments).toEqual(charged);
+    expect(ordinary.payments).toEqual([]);
+  });
+
+  it("returns the orders unchanged when the split table cannot be read", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const db = { splitCheckout: { findMany: async () => Promise.reject(new Error("relation does not exist")) } };
+    const orders = [order("cs_2")];
+    expect(await attachSplitPayments(db as unknown as Parameters<typeof attachSplitPayments>[0], orders)).toEqual(orders);
+  });
+
+  it("does not ask the database when there are no orders", async () => {
+    const db = { splitCheckout: { findMany: async () => Promise.reject(new Error("should not be called")) } };
+    expect(await attachSplitPayments(db as unknown as Parameters<typeof attachSplitPayments>[0], [])).toEqual([]);
   });
 });

@@ -39,7 +39,11 @@ export interface OrderInput {
   shippingAddress: unknown | null;
   hasFreight: boolean;
   status: OrderStatus;
-  /** Both payments of a split order; empty for an order paid in one go. */
+  /**
+   * Both payments of a split order; empty for an order paid in one go. Kept on
+   * the split's record, not in the orders table, so an order read from the
+   * table has none until they are attached.
+   */
   payments: OrderPayment[];
 }
 
@@ -189,7 +193,8 @@ function toRecord(row: Prisma.OrderGetPayload<object>): OrderRecord {
     hasFreight: row.hasFreight,
     status: row.status as OrderStatus,
     notifiedStatus: (row.notifiedStatus as OrderStatus | null) ?? null,
-    payments: (row.payments as unknown as OrderPayment[] | null) ?? [],
+    // Not a column: the split flow attaches them from the split's own record.
+    payments: [],
   };
 }
 
@@ -206,10 +211,12 @@ export function prismaOrderStore(db: PrismaClient): OrderStore {
     },
 
     async recordEvent(eventId, data) {
+      // `payments` is not stored on the order; see SplitCheckout.payments.
+      const { payments: _payments, ...columns } = data;
+      void _payments;
       const fields = {
-        ...data,
+        ...columns,
         items: data.items as unknown as Prisma.InputJsonValue,
-        payments: data.payments as unknown as Prisma.InputJsonValue,
         shippingAddress: (data.shippingAddress ?? undefined) as Prisma.InputJsonValue | undefined,
       };
       return db.$transaction(async (tx) => {

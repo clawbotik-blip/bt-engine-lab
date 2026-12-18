@@ -99,6 +99,7 @@ describe("getMailer().splitNeedsAttention", () => {
     part2Url: null,
     heldAt: new Date(0),
     alertedAt: null,
+    payments: [],
     createdAt: new Date(0),
     updatedAt: new Date(0),
   };
