@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { DEFAULT_SITE_URL, resolveSiteUrl } from "@/lib/site-url";
+import { describe, expect, it, vi } from "vitest";
+import { DEFAULT_SITE_URL, requestSiteUrl, resolveSiteUrl } from "@/lib/site-url";
 
 describe("resolveSiteUrl", () => {
   it("uses the configured address, without a trailing slash", () => {
@@ -26,5 +26,19 @@ describe("resolveSiteUrl", () => {
 
   it("falls back to the live domain, not the retired one", () => {
     expect(DEFAULT_SITE_URL).toBe("https://www.btenginelab.com");
+  });
+});
+
+describe("requestSiteUrl", () => {
+  it("prefers the configured address, without a trailing slash", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://shop.test/");
+    expect(requestSiteUrl(new Request("http://localhost:3000/checkout/split/continue"))).toBe("https://shop.test");
+    vi.unstubAllEnvs();
+  });
+
+  it("falls back to where the request arrived when none is configured", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
+    expect(requestSiteUrl(new Request("http://localhost:3000/checkout/split/continue?x=1"))).toBe("http://localhost:3000");
+    vi.unstubAllEnvs();
   });
 });
