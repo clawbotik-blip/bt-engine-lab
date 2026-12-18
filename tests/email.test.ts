@@ -28,6 +28,7 @@ const ORDER: OrderRecord = {
   shippingAddress: null,
   hasFreight: true,
   status: "paid",
+  payments: [],
 };
 
 describe("getMailer", () => {

@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import {
   handleStripeEvent,
   nextStatus,
+  orderRecordFromRow,
   prismaOrderStore,
   type OrderInput,
   type OrderRecord,
@@ -370,6 +371,7 @@ const INPUT: OrderInput = {
   shippingAddress: null,
   hasFreight: true,
   status: "pending",
+  payments: [],
 };
 
 describe("prismaOrderStore.recordEvent", () => {
@@ -393,5 +395,33 @@ describe("prismaOrderStore.recordEvent", () => {
     await prismaOrderStore(db).recordEvent("evt_late", INPUT);
     const args = tx.order.upsert.mock.calls[0][0] as unknown as { update: { status: string } };
     expect(args.update.status).toBe("paid");
+  });
+});
+
+describe("order payments", () => {
+  it("records no separate payments for an ordinary order", async () => {
+    const mem = memoryStore();
+    await handleStripeEvent(event("checkout.session.completed", "evt_pay_1"), {
+      store: mem.store,
+      stripe: fakeStripe().stripe,
+      mailer: spyMailer(),
+    });
+    expect(mem.orders.get("cs_test_1")?.payments).toEqual([]);
+  });
+
+  it("reads a row saved before payments existed as having none", () => {
+    const row = { ...INPUT, id: "o1", createdAt: new Date(0), updatedAt: new Date(0), notifiedStatus: null, payments: null };
+    expect(orderRecordFromRow(row as unknown as Parameters<typeof orderRecordFromRow>[0]).payments).toEqual([]);
+  });
+
+  it("saves the two payments of a split order", async () => {
+    const { db, tx } = fakeDb();
+    const payments = [
+      { sessionId: "cs_a", paymentIntentId: "pi_a", amount: 274469, brand: "visa", last4: "4242" },
+      { sessionId: "cs_b", paymentIntentId: "pi_b", amount: 183486, brand: "mastercard", last4: "4444" },
+    ];
+    await prismaOrderStore(db).recordEvent("evt_split", { ...INPUT, payments });
+    const args = tx.order.upsert.mock.calls[0][0] as unknown as { create: { payments: unknown } };
+    expect(args.create.payments).toEqual(payments);
   });
 });

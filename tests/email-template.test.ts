@@ -26,6 +26,7 @@ const ORDER: OrderRecord = {
   },
   hasFreight: false,
   status: "paid",
+  payments: [],
 };
 
 describe("orderReference", () => {

@@ -13,6 +13,16 @@ export interface OrderItem {
   unitAmount: number;
 }
 
+/** One card payment of an order that was split across two cards. */
+export interface OrderPayment {
+  sessionId: string;
+  paymentIntentId: string;
+  /** What this card was charged, in cents, tax and shipping included. */
+  amount: number;
+  brand: string | null;
+  last4: string | null;
+}
+
 /** An order as read from a Stripe Checkout session. Amounts are cents. */
 export interface OrderInput {
   stripeSessionId: string;
@@ -29,6 +39,8 @@ export interface OrderInput {
   shippingAddress: unknown | null;
   hasFreight: boolean;
   status: OrderStatus;
+  /** Both payments of a split order; empty for an order paid in one go. */
+  payments: OrderPayment[];
 }
 
 export interface OrderRecord extends OrderInput {
@@ -110,6 +122,7 @@ async function orderFromSession(stripe: Stripe, session: Stripe.Checkout.Session
     shippingAddress: session.collected_information?.shipping_details ?? null,
     hasFreight: session.metadata?.hasFreight === "true",
     status,
+    payments: [],
   };
 }
 
@@ -173,6 +186,7 @@ function toRecord(row: Prisma.OrderGetPayload<object>): OrderRecord {
     hasFreight: row.hasFreight,
     status: row.status as OrderStatus,
     notifiedStatus: (row.notifiedStatus as OrderStatus | null) ?? null,
+    payments: (row.payments as unknown as OrderPayment[] | null) ?? [],
   };
 }
 
@@ -192,6 +206,7 @@ export function prismaOrderStore(db: PrismaClient): OrderStore {
       const fields = {
         ...data,
         items: data.items as unknown as Prisma.InputJsonValue,
+        payments: data.payments as unknown as Prisma.InputJsonValue,
         shippingAddress: (data.shippingAddress ?? undefined) as Prisma.InputJsonValue | undefined,
       };
       return db.$transaction(async (tx) => {
