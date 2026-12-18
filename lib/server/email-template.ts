@@ -1,4 +1,5 @@
 import type { OrderRecord } from "@/lib/server/orders";
+import type { SplitRecord } from "@/lib/server/split-store";
 import { formatCents } from "@/lib/purchasable";
 import { FREIGHT_NOTICE } from "@/lib/store-copy";
 import { BUSINESS, POLICY_LINKS } from "@/lib/business";
@@ -234,6 +235,58 @@ ${POLICY_LINKS.map((link) => `<a href="${SITE_URL}${link.href}" style="color:${C
     subject: `Your ${BUSINESS.name} order #${ref}`,
     text,
     html: layout({ preheader: `Order #${ref} is confirmed. ${totalLabel(order)}: ${formatCents(order.total)}.`, body, footer }),
+  };
+}
+
+/**
+ * The alert the sales inbox gets when an order split across two cards needs a
+ * person: `detail` says what happened. It names both payments so they can be
+ * found, finished or refunded in the Stripe dashboard.
+ */
+export function renderSplitAttentionEmail(split: SplitRecord, detail: string): RenderedEmail {
+  const rows: [string, string][] = [
+    ["Items subtotal", formatCents(split.subtotal)],
+    ["First card's share", formatCents(split.firstCardCents)],
+    ["Second card's share", formatCents(split.subtotal - split.firstCardCents)],
+    ["First payment", split.part1PaymentId ?? "—"],
+    ["Second payment", split.part2PaymentId ?? "—"],
+    ["Stripe customer", split.stripeCustomerId ?? "—"],
+    ["Split id", split.id],
+  ];
+  const items = split.items.map((item) => `${item.quantity} × ${item.name}`);
+  const cell = `padding:3px 12px 3px 0;font-size:13px;line-height:20px;vertical-align:top`;
+
+  const body = `${eyebrow("Action needed", "#DC2626")}
+<h1 style="margin:6px 0 4px;font-size:24px;line-height:32px;font-weight:700;color:${NAVY}">A split payment needs attention</h1>
+${callout(detail, "#DC2626")}
+<div style="margin-top:28px">${sectionTitle("Payments")}
+<table role="presentation" cellpadding="0" cellspacing="0">
+${rows.map(([label, value]) => `<tr><td style="${cell};color:${MUTED};white-space:nowrap">${esc(label)}</td><td style="${cell};color:${INK};word-break:break-all">${esc(value)}</td></tr>`).join("\n")}
+</table></div>
+<div style="margin-top:28px">${sectionTitle("Items")}<div style="font-size:14px;line-height:22px;color:${INK}">${items.map(esc).join("<br>")}</div></div>
+<p style="margin:28px 0 0;font-size:14px;line-height:22px;color:${INK}">Look up both payments in the Stripe dashboard, then finish or refund them so the buyer is charged on both cards or on neither.</p>`;
+
+  const text = [
+    "Action needed: a split payment needs attention",
+    "",
+    detail,
+    "",
+    ...rows.map(([label, value]) => `${label}: ${value}`),
+    "",
+    "Items:",
+    ...items.map((line) => `  ${line}`),
+    "",
+    "Look up both payments in the Stripe dashboard, then finish or refund them so the buyer is charged on both cards or on neither.",
+  ].join("\n");
+
+  return {
+    subject: `Action needed: split payment ${split.id.slice(-8).toUpperCase()} (${formatCents(split.subtotal)})`,
+    text,
+    html: layout({
+      preheader: detail,
+      body,
+      footer: `Sent by the ${esc(BUSINESS.name)} website to the sales inbox.`,
+    }),
   };
 }
 

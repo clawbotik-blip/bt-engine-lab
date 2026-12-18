@@ -131,7 +131,7 @@ async function orderFromSession(stripe: Stripe, session: Stripe.Checkout.Session
  * A failed send throws, so the webhook answers 500 and Stripe redelivers; the
  * redelivery finds the order saved but not yet notified and tries again.
  */
-async function notify(deps: { store: OrderStore; mailer: Mailer }, order: OrderRecord): Promise<void> {
+export async function notifyOrder(deps: { store: OrderStore; mailer: Mailer }, order: OrderRecord): Promise<void> {
   if (order.notifiedStatus === order.status) return;
   if (order.status === "paid") await deps.mailer.orderPaid(order);
   else if (order.status === "pending") await deps.mailer.orderPending(order);
@@ -155,6 +155,9 @@ export async function handleStripeEvent(
   // Only sessions created by this store's /api/checkout carry the cart. Payment
   // links or another site on the same Stripe account are not our orders.
   if (!session.metadata?.cart) return { handled: false };
+  // One half of an order paid with two cards is never an order by itself; the
+  // split flow records a single order once both cards are charged.
+  if (session.metadata.split) return { handled: false };
 
   const seen = await deps.store.lookup(event.id, session.id);
   let order = seen.order;
@@ -163,7 +166,7 @@ export async function handleStripeEvent(
     order = (await deps.store.recordEvent(event.id, input)).order;
   }
 
-  await notify(deps, order);
+  await notifyOrder(deps, order);
   return { handled: true };
 }
 

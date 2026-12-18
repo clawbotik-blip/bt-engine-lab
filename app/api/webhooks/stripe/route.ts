@@ -3,7 +3,10 @@ import type Stripe from "stripe";
 import { getDb } from "@/lib/server/db";
 import { getMailer } from "@/lib/server/email";
 import { handleStripeEvent, prismaOrderStore } from "@/lib/server/orders";
+import { handleSplitEvent } from "@/lib/server/split-flow";
+import { prismaSplitStore } from "@/lib/server/split-store";
 import { getStripe } from "@/lib/server/stripe";
+import { requestSiteUrl } from "@/lib/site-url";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,7 +38,18 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await handleStripeEvent(event, { store: prismaOrderStore(db), stripe, mailer: getMailer() });
+    // An order paid with two cards arrives as two sessions marked `split`;
+    // those go to the split flow, which charges both and records one order.
+    const object = event.data?.object as { metadata?: Record<string, string> | null } | undefined;
+    const result = object?.metadata?.split
+      ? await handleSplitEvent(event, {
+          store: prismaSplitStore(db),
+          orders: prismaOrderStore(db),
+          stripe,
+          mailer: getMailer(),
+          siteUrl: requestSiteUrl(request),
+        })
+      : await handleStripeEvent(event, { store: prismaOrderStore(db), stripe, mailer: getMailer() });
     return NextResponse.json({ received: true, handled: result.handled });
   } catch (err) {
     console.error(`Stripe webhook failed for event ${event.id}:`, err);

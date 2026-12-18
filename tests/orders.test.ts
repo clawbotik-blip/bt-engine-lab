@@ -64,6 +64,7 @@ function spyMailer() {
     orderPaid: vi.fn<Mailer["orderPaid"]>().mockResolvedValue(undefined),
     orderPending: vi.fn<Mailer["orderPending"]>().mockResolvedValue(undefined),
     orderFailed: vi.fn<Mailer["orderFailed"]>().mockResolvedValue(undefined),
+    splitNeedsAttention: vi.fn<Mailer["splitNeedsAttention"]>().mockResolvedValue(undefined),
   };
 }
 
@@ -395,6 +396,20 @@ describe("prismaOrderStore.recordEvent", () => {
     await prismaOrderStore(db).recordEvent("evt_late", INPUT);
     const args = tx.order.upsert.mock.calls[0][0] as unknown as { update: { status: string } };
     expect(args.update.status).toBe("paid");
+  });
+});
+
+describe("split sessions", () => {
+  it("are left to the split handler even if one carried a cart", async () => {
+    const mem = memoryStore();
+    const mailer = spyMailer();
+    const result = await handleStripeEvent(
+      event("checkout.session.completed", "evt_split_1", session({ metadata: { split: "split_1", part: "1", cart: "BTE-CLT-INC-0002:1" } })),
+      { store: mem.store, stripe: fakeStripe().stripe, mailer },
+    );
+    expect(result).toEqual({ handled: false });
+    expect(mem.orders.size).toBe(0);
+    expect(mailer.orderPaid).not.toHaveBeenCalled();
   });
 });
 

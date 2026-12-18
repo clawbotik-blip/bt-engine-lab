@@ -2,7 +2,14 @@ import "server-only";
 import { Resend } from "resend";
 import type { OrderRecord } from "@/lib/server/orders";
 import { EMAIL_LOGO_PNG_BASE64 } from "@/lib/server/email-logo";
-import { LOGO_CID, renderBuyerEmail, renderSalesEmail, type RenderedEmail } from "@/lib/server/email-template";
+import type { SplitRecord } from "@/lib/server/split-store";
+import {
+  LOGO_CID,
+  renderBuyerEmail,
+  renderSalesEmail,
+  renderSplitAttentionEmail,
+  type RenderedEmail,
+} from "@/lib/server/email-template";
 
 export interface Mailer {
   /** Order confirmed: to the buyer and to the sales inbox. */
@@ -11,6 +18,8 @@ export interface Mailer {
   orderPending(order: OrderRecord): Promise<void>;
   /** Bank payment failed: to the sales inbox only. */
   orderFailed(order: OrderRecord): Promise<void>;
+  /** An order split across two cards needs a person to look at it: to the sales inbox only. */
+  splitNeedsAttention(split: SplitRecord, detail: string): Promise<void>;
 }
 
 /** The logo the HTML shows, sent inline so it appears without a remote image request. */
@@ -92,6 +101,14 @@ export function getMailer(): Mailer {
     },
     orderFailed(order) {
       return sendAll(order, [toSales(order, "Bank payment failed")]);
+    },
+    async splitNeedsAttention(split, detail) {
+      const sent = await send({
+        to: sales,
+        message: renderSplitAttentionEmail(split, detail),
+        key: `split-${split.id}-attention`,
+      });
+      if (!sent) throw new Error(`The alert for split ${split.id} could not be sent`);
     },
   };
 }

@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type Stripe from "stripe";
-import { ensureSecondSession, type SplitDeps } from "@/lib/server/split-flow";
+import type { Mailer } from "@/lib/server/email";
+import { cancelSplit, ensureSecondSession, handleSplitEvent, type SplitDeps, type SplitEventDeps } from "@/lib/server/split-flow";
+import { memoryOrderStore } from "./stubs/order-memory";
 import { memorySplitStore } from "./stubs/split-memory";
 import { fakeSplitStripe } from "./stubs/split-stripe";
 
@@ -134,5 +136,291 @@ describe("ensureSecondSession", () => {
     await expect(ensureSecondSession(ctx.session(), ctx.deps)).rejects.toThrow("stripe down");
     const retry = await ensureSecondSession(ctx.session(), ctx.deps);
     expect(retry?.url).toBe("https://checkout.stripe.test/c/cs_part2_1");
+  });
+});
+
+function spyMailer() {
+  return {
+    orderPaid: vi.fn<Mailer["orderPaid"]>().mockResolvedValue(undefined),
+    orderPending: vi.fn<Mailer["orderPending"]>().mockResolvedValue(undefined),
+    orderFailed: vi.fn<Mailer["orderFailed"]>().mockResolvedValue(undefined),
+    splitNeedsAttention: vi.fn<Mailer["splitNeedsAttention"]>().mockResolvedValue(undefined),
+  };
+}
+
+function event(type: string, id: string, object: unknown): Stripe.Event {
+  return { id, type, data: { object } } as unknown as Stripe.Event;
+}
+
+/** A split with the first card held and the second payment page just completed with a held card. */
+async function bothCardsHeld() {
+  const base = await heldFirstPayment();
+  const orders = memoryOrderStore();
+  const mailer = spyMailer();
+  const deps: SplitEventDeps = { ...base.deps, orders: orders.store, mailer };
+
+  base.fake.addSession(base.session() as unknown as { id: string });
+  const second = await ensureSecondSession(base.session(), deps);
+  const part2Id = second!.split.part2SessionId!;
+  base.fake.addIntent("pi_2", 183486, { brand: "mastercard", last4: "4444" });
+
+  const part2 = (overrides: Record<string, unknown> = {}) => ({
+    id: part2Id,
+    object: "checkout.session",
+    status: "complete",
+    payment_intent: "pi_2",
+    customer: "cus_1",
+    currency: "usd",
+    amount_subtotal: 168800,
+    amount_total: 183486,
+    total_details: { amount_tax: 14686, amount_shipping: 0, amount_discount: 0 },
+    customer_details: { email: "buyer@lab.test", name: "Card Two Holder", phone: null },
+    metadata: { split: base.split.id, part: "2", hasFreight: "false" },
+    ...overrides,
+  });
+  const statusOf = (id: string) => base.fake.intents.get(id)!.status;
+  const row = async () => (await base.mem.store.get(base.split.id))!;
+  return { ...base, deps, orders, mailer, part2, part2Id, statusOf, row };
+}
+
+describe("handleSplitEvent", () => {
+  let ctx: Awaited<ReturnType<typeof bothCardsHeld>>;
+
+  beforeEach(async () => {
+    ctx = await bothCardsHeld();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  it("ignores events that are not about a split", async () => {
+    const ordinary = event("checkout.session.completed", "evt_o", { id: "cs_x", metadata: { cart: "A:1" } });
+    expect(await handleSplitEvent(ordinary, ctx.deps)).toEqual({ handled: false });
+    const other = event("payment_intent.succeeded", "evt_p", { id: "pi_1", metadata: { split: ctx.split.id, part: "1" } });
+    expect(await handleSplitEvent(other, ctx.deps)).toEqual({ handled: false });
+  });
+
+  describe("when payment 1 completes", () => {
+    it("opens payment 2 without recording an order, charging a card or sending an email", async () => {
+      const fresh = await heldFirstPayment();
+      const orders = memoryOrderStore();
+      const mailer = spyMailer();
+      const result = await handleSplitEvent(event("checkout.session.completed", "evt_1", fresh.session()), {
+        ...fresh.deps,
+        orders: orders.store,
+        mailer,
+      });
+      expect(result).toEqual({ handled: true });
+      expect((await fresh.mem.store.get(fresh.split.id))?.part2Url).toBeTruthy();
+      expect(orders.orders.size).toBe(0);
+      expect(fresh.fake.intents.get("pi_1")!.status).toBe("requires_capture");
+      expect(mailer.orderPaid).not.toHaveBeenCalled();
+    });
+
+    it("does nothing when it arrives after the order is already paid", async () => {
+      await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+      const create = vi.mocked(ctx.fake.api.checkout.sessions.create);
+      create.mockClear();
+      await handleSplitEvent(event("checkout.session.completed", "evt_1_late", ctx.session()), ctx.deps);
+      expect(create).not.toHaveBeenCalled();
+      expect(ctx.orders.orders.size).toBe(1);
+      expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+    });
+
+    it("releases the first card if the split was cancelled before the payment was confirmed", async () => {
+      const fresh = await heldFirstPayment();
+      await fresh.mem.store.transition(fresh.split.id, ["started"], "cancelled");
+      await handleSplitEvent(event("checkout.session.completed", "evt_1", fresh.session()), {
+        ...fresh.deps,
+        orders: memoryOrderStore().store,
+        mailer: spyMailer(),
+      });
+      expect(fresh.fake.intents.get("pi_1")!.status).toBe("canceled");
+    });
+  });
+
+  describe("when payment 2 completes", () => {
+    it("charges both cards and records one order with both payments", async () => {
+      const result = await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+
+      expect(result).toEqual({ handled: true });
+      expect(ctx.statusOf("pi_1")).toBe("succeeded");
+      expect(ctx.statusOf("pi_2")).toBe("succeeded");
+      expect(ctx.orders.orders.size).toBe(1);
+      expect(ctx.orders.orders.get(ctx.part2Id)).toMatchObject({
+        stripeSessionId: ctx.part2Id,
+        stripeCustomerId: "cus_1",
+        email: "buyer@lab.test",
+        customerName: "Dr. Buyer",
+        phone: "+13105550100",
+        items: [{ sku: "BTE-CLT-INC-0002", name: "SCO2W incubator", quantity: 1, unitAmount: 418800 }],
+        subtotal: 418800,
+        shipping: 2500,
+        tax: 36655,
+        total: 457955,
+        currency: "usd",
+        shippingAddress: SHIPPING,
+        hasFreight: false,
+        status: "paid",
+        payments: [
+          { sessionId: "cs_part1", paymentIntentId: "pi_1", amount: 274469, brand: "visa", last4: "4242" },
+          { sessionId: ctx.part2Id, paymentIntentId: "pi_2", amount: 183486, brand: "mastercard", last4: "4444" },
+        ],
+      });
+      expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+      expect(ctx.mailer.splitNeedsAttention).not.toHaveBeenCalled();
+      expect(await ctx.row()).toMatchObject({ status: "paid", part2PaymentId: "pi_2" });
+    });
+
+    it("stays one order, one email and one charge per card when Stripe delivers the event again", async () => {
+      const evt = event("checkout.session.completed", "evt_2", ctx.part2());
+      await handleSplitEvent(evt, ctx.deps);
+      await handleSplitEvent(evt, ctx.deps);
+      await handleSplitEvent(event("checkout.session.completed", "evt_2b", ctx.part2()), ctx.deps);
+      expect(ctx.orders.orders.size).toBe(1);
+      expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+      expect(ctx.fake.api.paymentIntents.capture).toHaveBeenCalledTimes(2);
+    });
+
+    it("sends the order email on a later delivery if it could not be sent the first time", async () => {
+      ctx.mailer.orderPaid.mockRejectedValueOnce(new Error("email down"));
+      const evt = event("checkout.session.completed", "evt_2", ctx.part2());
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow("email down");
+      await handleSplitEvent(evt, ctx.deps);
+      expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(2);
+      expect(ctx.orders.orders.size).toBe(1);
+      expect((await ctx.row()).status).toBe("paid");
+    });
+
+    it("charges nobody and raises no alarm when the first capture fails: Stripe will retry", async () => {
+      ctx.fake.failCaptureOf("pi_1");
+      const evt = event("checkout.session.completed", "evt_2", ctx.part2());
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+      expect(ctx.statusOf("pi_1")).toBe("requires_capture");
+      expect(ctx.statusOf("pi_2")).toBe("requires_capture");
+      expect(ctx.orders.orders.size).toBe(0);
+      expect(ctx.mailer.splitNeedsAttention).not.toHaveBeenCalled();
+    });
+
+    it("alerts the owner once when one card is charged and the other cannot be, then finishes when it can", async () => {
+      ctx.fake.failCaptureOf("pi_2");
+      const evt = event("checkout.session.completed", "evt_2", ctx.part2());
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+
+      expect(ctx.statusOf("pi_1")).toBe("succeeded");
+      expect(ctx.statusOf("pi_2")).toBe("requires_capture");
+      expect(ctx.orders.orders.size).toBe(0);
+      expect(ctx.mailer.orderPaid).not.toHaveBeenCalled();
+      expect(ctx.mailer.splitNeedsAttention).toHaveBeenCalledTimes(1);
+      expect(ctx.mailer.splitNeedsAttention.mock.calls[0][0]).toMatchObject({ id: ctx.split.id, part1PaymentId: "pi_1" });
+
+      ctx.fake.allowCaptureOf("pi_2");
+      await handleSplitEvent(evt, ctx.deps);
+      expect(ctx.statusOf("pi_2")).toBe("succeeded");
+      expect(ctx.orders.orders.size).toBe(1);
+      expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+      expect(ctx.fake.api.paymentIntents.capture.mock.calls.filter(([id]) => id === "pi_1")).toHaveLength(1);
+    });
+
+    it("charges neither card when the buyer cancelled in another tab and then paid", async () => {
+      await ctx.fake.api.paymentIntents.cancel("pi_1");
+      await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+      expect(ctx.statusOf("pi_1")).toBe("canceled");
+      expect(ctx.statusOf("pi_2")).toBe("canceled");
+      expect(ctx.fake.api.paymentIntents.capture).not.toHaveBeenCalled();
+      expect(ctx.orders.orders.size).toBe(0);
+      expect(ctx.mailer.orderPaid).not.toHaveBeenCalled();
+      expect(ctx.mailer.splitNeedsAttention).toHaveBeenCalledTimes(1);
+      expect((await ctx.row()).status).toBe("cancelled");
+    });
+
+    it("releases the second card when the split had already been cancelled", async () => {
+      await ctx.mem.store.transition(ctx.split.id, ["first_held"], "cancelled");
+      await ctx.fake.api.paymentIntents.cancel("pi_1");
+      await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+      expect(ctx.statusOf("pi_2")).toBe("canceled");
+      expect(ctx.orders.orders.size).toBe(0);
+    });
+
+    it("does not act on a payment 2 session that is not this split's", async () => {
+      const result = await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2({ id: "cs_forged" })), ctx.deps);
+      expect(result).toEqual({ handled: false });
+      expect(ctx.fake.api.paymentIntents.capture).not.toHaveBeenCalled();
+      expect(ctx.orders.orders.size).toBe(0);
+    });
+  });
+
+  describe("when payment 2 expires unpaid", () => {
+    it("releases the first card and records no order", async () => {
+      const evt = event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired", payment_intent: null }));
+      expect(await handleSplitEvent(evt, ctx.deps)).toEqual({ handled: true });
+      expect(ctx.statusOf("pi_1")).toBe("canceled");
+      expect((await ctx.row()).status).toBe("cancelled");
+      expect(ctx.orders.orders.size).toBe(0);
+      expect(ctx.mailer.orderPaid).not.toHaveBeenCalled();
+    });
+
+    it("releases only once when the event is delivered twice", async () => {
+      const evt = event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired", payment_intent: null }));
+      await handleSplitEvent(evt, ctx.deps);
+      await handleSplitEvent(evt, ctx.deps);
+      expect(ctx.fake.api.paymentIntents.cancel).toHaveBeenCalledTimes(1);
+    });
+
+    it("tries the release again on redelivery if Stripe failed the first time", async () => {
+      vi.mocked(ctx.fake.api.paymentIntents.cancel).mockRejectedValueOnce(new Error("stripe down"));
+      const evt = event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired", payment_intent: null }));
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow("stripe down");
+      await handleSplitEvent(evt, ctx.deps);
+      expect(ctx.statusOf("pi_1")).toBe("canceled");
+    });
+
+    it("leaves a paid order alone", async () => {
+      await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+      await handleSplitEvent(event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired" })), ctx.deps);
+      expect(ctx.statusOf("pi_1")).toBe("succeeded");
+      expect((await ctx.row()).status).toBe("paid");
+    });
+  });
+
+  it("closes a split whose first payment page expired unused", async () => {
+    const fresh = await heldFirstPayment();
+    const evt = event("checkout.session.expired", "evt_x1", fresh.session({ status: "expired", payment_intent: null }));
+    await handleSplitEvent(evt, { ...fresh.deps, orders: memoryOrderStore().store, mailer: spyMailer() });
+    expect((await fresh.mem.store.get(fresh.split.id))?.status).toBe("cancelled");
+  });
+});
+
+describe("cancelSplit", () => {
+  let ctx: Awaited<ReturnType<typeof bothCardsHeld>>;
+
+  beforeEach(async () => {
+    ctx = await bothCardsHeld();
+  });
+
+  it("closes the second payment page and releases the first card at once", async () => {
+    expect(await cancelSplit(ctx.split.id, ctx.deps)).toBe(true);
+    expect(ctx.statusOf("pi_1")).toBe("canceled");
+    expect(ctx.fake.sessions.get(ctx.part2Id)!.status).toBe("expired");
+    expect((await ctx.row()).status).toBe("cancelled");
+  });
+
+  it("is harmless to repeat, and for a split that does not exist", async () => {
+    await cancelSplit(ctx.split.id, ctx.deps);
+    expect(await cancelSplit(ctx.split.id, ctx.deps)).toBe(true);
+    expect(await cancelSplit("split_404", ctx.deps)).toBe(true);
+    expect(ctx.fake.api.paymentIntents.cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses, and releases nothing, once the second card has been approved", async () => {
+    ctx.fake.sessions.get(ctx.part2Id)!.status = "complete";
+    expect(await cancelSplit(ctx.split.id, ctx.deps)).toBe(false);
+    expect(ctx.statusOf("pi_1")).toBe("requires_capture");
+    expect((await ctx.row()).status).toBe("first_held");
+  });
+
+  it("refuses for an order that is already paid", async () => {
+    await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+    expect(await cancelSplit(ctx.split.id, ctx.deps)).toBe(false);
+    expect(ctx.statusOf("pi_1")).toBe("succeeded");
   });
 });

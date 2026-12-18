@@ -1,5 +1,7 @@
 import "server-only";
 import type Stripe from "stripe";
+import type { Mailer } from "@/lib/server/email";
+import { notifyOrder, type OrderInput, type OrderPayment, type OrderStore } from "@/lib/server/orders";
 import { buildSplitPart2Params } from "@/lib/server/split-checkout";
 import type { SplitRecord, SplitStore } from "@/lib/server/split-store";
 
@@ -68,4 +70,185 @@ export async function ensureSecondSession(
   if (!second.url) throw new Error(`Stripe returned no URL for session ${second.id}`);
   await deps.store.setPart2Session(split.id, { sessionId: second.id, url: second.url });
   return { url: second.url, split: { ...split, part2SessionId: second.id, part2Url: second.url } };
+}
+
+export interface SplitEventDeps extends SplitDeps {
+  orders: OrderStore;
+  mailer: Mailer;
+}
+
+/** Releases a held payment. A payment in any other state is left as it is. */
+async function releaseHold(stripe: Stripe, paymentId: string | null): Promise<void> {
+  if (!paymentId) return;
+  const payment = await stripe.paymentIntents.retrieve(paymentId);
+  if (payment.status === "requires_capture") await stripe.paymentIntents.cancel(paymentId);
+}
+
+/** Emails the owner about a split that needs a person, at most once per split. */
+async function alertOnce(deps: SplitEventDeps, split: SplitRecord, detail: string): Promise<void> {
+  if (await deps.store.markAlerted(split.id)) await deps.mailer.splitNeedsAttention(split, detail);
+}
+
+function cardOf(payment: Stripe.PaymentIntent): { brand: string | null; last4: string | null } {
+  const charge = payment.latest_charge;
+  const card = charge && typeof charge === "object" ? charge.payment_method_details?.card : null;
+  return { brand: card?.brand ?? null, last4: card?.last4 ?? null };
+}
+
+/**
+ * Both cards are approved: charge them and record the one order.
+ *
+ * Safe to run again for the same or a later delivery. A payment already
+ * charged is skipped, an order already saved is only re-notified. If one card
+ * has been charged and the other cannot be, the owner is alerted and the error
+ * is thrown so Stripe keeps redelivering until it goes through.
+ */
+async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, split: SplitRecord, deps: SplitEventDeps) {
+  const secondPaymentId = idOf(second.payment_intent);
+
+  if (split.status === "cancelled") {
+    // Cancelled (another tab, or the page expired) yet this card was approved.
+    await releaseHold(deps.stripe, secondPaymentId);
+    await alertOnce(deps, split, "The second card was approved after the order was cancelled. Its hold has been released; neither card was charged.");
+    return;
+  }
+
+  const seen = await deps.orders.lookup(event.id, second.id);
+  if (seen.order) {
+    await deps.store.transition(split.id, ["first_held"], "paid");
+    await notifyOrder({ store: deps.orders, mailer: deps.mailer }, seen.order);
+    return;
+  }
+
+  if (!secondPaymentId || !split.part1PaymentId || !split.part1SessionId) {
+    throw new Error(`Split ${split.id} is missing a payment`);
+  }
+  await deps.store.setPart2Payment(split.id, secondPaymentId);
+
+  const ids = [split.part1PaymentId, secondPaymentId];
+  let payments = await Promise.all(ids.map((id) => deps.stripe.paymentIntents.retrieve(id, { expand: ["latest_charge"] })));
+
+  if (payments[0].status === "canceled") {
+    // The first hold is gone, so the second card must not be charged alone.
+    await releaseHold(deps.stripe, secondPaymentId);
+    await deps.store.transition(split.id, ["first_held"], "cancelled");
+    await alertOnce(deps, split, "The first card's hold was released before the second card was approved. Neither card was charged.");
+    return;
+  }
+
+  try {
+    for (const payment of payments) {
+      if (payment.status === "succeeded") continue;
+      if (payment.status !== "requires_capture") throw new Error(`Payment ${payment.id} is ${payment.status}`);
+      await deps.stripe.paymentIntents.capture(payment.id);
+    }
+  } catch (err) {
+    const now = await Promise.all(ids.map((id) => deps.stripe.paymentIntents.retrieve(id)));
+    if (now.some((p) => p.status === "succeeded")) {
+      await alertOnce(deps, split, `One card has been charged and the other has not: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    throw err;
+  }
+  payments = await Promise.all(ids.map((id) => deps.stripe.paymentIntents.retrieve(id, { expand: ["latest_charge"] })));
+
+  // The buyer, address and shipping charge are the ones given in payment 1.
+  const first = await deps.stripe.checkout.sessions.retrieve(split.part1SessionId);
+  const sum = (pick: (s: Stripe.Checkout.Session) => number | null | undefined) => (pick(first) ?? 0) + (pick(second) ?? 0);
+  const paymentOf = (session: Stripe.Checkout.Session, payment: Stripe.PaymentIntent): OrderPayment => ({
+    sessionId: session.id,
+    paymentIntentId: payment.id,
+    amount: session.amount_total ?? payment.amount,
+    ...cardOf(payment),
+  });
+  const input: OrderInput = {
+    stripeSessionId: second.id,
+    stripeCustomerId: split.stripeCustomerId,
+    email: first.customer_details?.email ?? first.customer_email ?? "",
+    customerName: first.customer_details?.name ?? null,
+    phone: first.customer_details?.phone ?? null,
+    items: split.items,
+    subtotal: sum((s) => s.amount_subtotal),
+    tax: sum((s) => s.total_details?.amount_tax),
+    shipping: sum((s) => s.total_details?.amount_shipping),
+    total: sum((s) => s.amount_total),
+    currency: first.currency ?? "usd",
+    shippingAddress: first.collected_information?.shipping_details ?? null,
+    hasFreight: split.hasFreight,
+    status: "paid",
+    payments: [paymentOf(first, payments[0]), paymentOf(second, payments[1])],
+  };
+  const { order } = await deps.orders.recordEvent(event.id, input);
+  await deps.store.transition(split.id, ["first_held"], "paid");
+  await notifyOrder({ store: deps.orders, mailer: deps.mailer }, order);
+}
+
+/**
+ * Applies a Stripe Checkout event for one half of a split order. Like the
+ * ordinary order handler it is safe with repeated and out-of-order events, and
+ * it throws when something could not be finished so that Stripe redelivers.
+ */
+export async function handleSplitEvent(event: Stripe.Event, deps: SplitEventDeps): Promise<{ handled: boolean }> {
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.expired") return { handled: false };
+  const session = event.data.object as Stripe.Checkout.Session;
+  const splitId = session.metadata?.split;
+  const part = session.metadata?.part;
+  if (!splitId || (part !== "1" && part !== "2")) return { handled: false };
+
+  const split = await deps.store.get(splitId);
+  if (!split) return { handled: false };
+  // Only the sessions this split itself created may move it.
+  const ours = part === "1" ? split.part1SessionId : split.part2SessionId;
+  if (ours !== session.id) return { handled: false };
+
+  if (part === "1") {
+    if (event.type === "checkout.session.expired") {
+      await deps.store.transition(split.id, ["started"], "cancelled");
+    } else if (split.status === "cancelled") {
+      // Paid after the split was cancelled: nothing will follow, so let the card go.
+      await releaseHold(deps.stripe, idOf(session.payment_intent));
+    } else {
+      await ensureSecondSession(session, deps);
+    }
+    return { handled: true };
+  }
+
+  if (event.type === "checkout.session.expired") {
+    // The buyer never finished payment 2. Release the first card. Checked
+    // against the saved status rather than "did this call cancel it", so a
+    // redelivery finishes a release that failed part-way.
+    await deps.store.transition(split.id, ["first_held"], "cancelled");
+    const after = await deps.store.get(split.id);
+    if (after?.status === "cancelled") await releaseHold(deps.stripe, after.part1PaymentId);
+    return { handled: true };
+  }
+
+  await finalize(event, session, split, deps);
+  return { handled: true };
+}
+
+/**
+ * The buyer chose to cancel between the two payments: closes the second
+ * payment page and releases the first card straight away, instead of leaving
+ * the hold until that page expires. False when it is too late because the
+ * second card has already been approved.
+ */
+export async function cancelSplit(id: string, deps: SplitDeps): Promise<boolean> {
+  const split = await deps.store.get(id);
+  if (!split) return true;
+  if (split.status === "paid") return false;
+
+  if (split.part2SessionId) {
+    try {
+      await deps.stripe.checkout.sessions.expire(split.part2SessionId);
+    } catch (err) {
+      // Expiring fails for a page that is no longer open. If that is because
+      // the buyer just paid, the order is going through and must not be undone.
+      const second = await deps.stripe.checkout.sessions.retrieve(split.part2SessionId);
+      if (second.status === "complete") return false;
+      if (second.status === "open") throw err;
+    }
+  }
+  await deps.store.transition(split.id, ["started", "first_held"], "cancelled");
+  await releaseHold(deps.stripe, split.part1PaymentId);
+  return true;
 }
