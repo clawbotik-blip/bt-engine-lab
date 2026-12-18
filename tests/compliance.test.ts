@@ -1,11 +1,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import sitemap from "@/app/sitemap";
 import { BUSINESS, POLICY, POLICY_LINKS } from "@/lib/business";
 import { privacyPolicy, returnsPolicy, shippingPolicy, termsOfSale, type PolicySection } from "@/lib/policies";
 import { getPurchasable } from "@/lib/purchasable";
-import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE } from "@/lib/store-copy";
+import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, SPLIT_PAYMENT_NOTICE } from "@/lib/store-copy";
 
 vi.mock("@/lib/server/stripe", () => ({ getStripe: () => null, isLiveStripeKey: () => false }));
 import { buildSessionParams } from "@/lib/server/checkout";
@@ -168,5 +168,29 @@ describe("checkout", () => {
     expect(cart).toContain("/legal/terms-of-sale");
     expect(cart).toContain("/legal/returns");
     expect(cart).toContain("USD");
+  });
+});
+
+describe("split payment wording", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("is in the Terms of Sale only while paying with two cards is switched on", async () => {
+    vi.resetModules();
+    vi.stubEnv("SPLIT_PAYMENT_ENABLED", "true");
+    const on = await import("@/lib/policies");
+    expect(textOf(on.termsOfSale)).toContain(SPLIT_PAYMENT_NOTICE);
+
+    vi.resetModules();
+    vi.stubEnv("SPLIT_PAYMENT_ENABLED", "");
+    const off = await import("@/lib/policies");
+    expect(textOf(off.termsOfSale)).not.toMatch(/two credit cards/i);
+  });
+
+  it("promises that neither card is charged unless both are approved", () => {
+    expect(SPLIT_PAYMENT_NOTICE).toMatch(/two credit cards/);
+    expect(SPLIT_PAYMENT_NOTICE).toMatch(/neither card is charged unless both are approved/i);
   });
 });

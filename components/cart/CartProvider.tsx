@@ -80,8 +80,13 @@ interface CartContextValue {
   setQuantity: (sku: string, quantity: number) => void;
   remove: (sku: string) => void;
   clear: () => void;
-  /** Sends the cart to the server and redirects to Stripe Checkout. */
-  checkout: () => Promise<void>;
+  /** Whether the store currently lets a buyer pay one order with two cards. */
+  splitEnabled: boolean;
+  /**
+   * Sends the cart to the server and redirects to Stripe Checkout. With
+   * `split`, the order is paid with two cards and this starts the first.
+   */
+  checkout: (split?: { firstCardCents: number }) => Promise<void>;
   error: string | null;
   pending: boolean;
 }
@@ -94,9 +99,11 @@ interface CartProviderProps {
   children: React.ReactNode;
   /** The store's flat parcel rate in cents, read on the server. */
   parcelShippingCents: number;
+  /** Whether paying with two cards is switched on, read on the server. */
+  splitEnabled: boolean;
 }
 
-export function CartProvider({ children, parcelShippingCents }: CartProviderProps) {
+export function CartProvider({ children, parcelShippingCents, splitEnabled }: CartProviderProps) {
   const lines = useSyncExternalStore(subscribe, getLines, getServerLines);
   const [isOpen, setIsOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -128,7 +135,7 @@ export function CartProvider({ children, parcelShippingCents }: CartProviderProp
   const remove = useCallback((sku: string) => change({ type: "remove", sku }), [change]);
   const clear = useCallback(() => change({ type: "clear" }), [change]);
 
-  const checkout = useCallback(async () => {
+  const checkout = useCallback(async (split?: { firstCardCents: number }) => {
     // Read the store directly so "Buy Now" (add, then checkout) sees the new line.
     const items = getLines();
     if (items.length === 0) return;
@@ -138,7 +145,7 @@ export function CartProvider({ children, parcelShippingCents }: CartProviderProp
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify(split ? { items, split } : { items }),
       });
       const data: { url?: unknown; error?: unknown } = await response.json().catch(() => ({}));
       if (response.ok && typeof data.url === "string") {
@@ -166,11 +173,12 @@ export function CartProvider({ children, parcelShippingCents }: CartProviderProp
       setQuantity,
       remove,
       clear,
+      splitEnabled,
       checkout,
       error,
       pending,
     }),
-    [lines, parcelShippingCents, isOpen, open, close, add, setQuantity, remove, clear, checkout, error, pending],
+    [lines, parcelShippingCents, isOpen, open, close, add, setQuantity, remove, clear, splitEnabled, checkout, error, pending],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

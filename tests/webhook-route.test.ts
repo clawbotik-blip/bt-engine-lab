@@ -4,6 +4,7 @@ const mocks = vi.hoisted(() => ({
   stripe: null as null | { webhooks: { constructEvent: ReturnType<typeof vi.fn> } },
   db: null as null | object,
   handle: vi.fn(),
+  handleSplit: vi.fn(),
 }));
 
 vi.mock("@/lib/server/stripe", () => ({ getStripe: () => mocks.stripe }));
@@ -13,6 +14,9 @@ vi.mock("@/lib/server/orders", () => ({
   handleStripeEvent: mocks.handle,
   prismaOrderStore: () => ({}),
 }));
+
+vi.mock("@/lib/server/split-flow", () => ({ handleSplitEvent: mocks.handleSplit }));
+vi.mock("@/lib/server/split-store", () => ({ prismaSplitStore: () => ({}) }));
 
 import { POST } from "@/app/api/webhooks/stripe/route";
 
@@ -29,6 +33,7 @@ describe("POST /api/webhooks/stripe", () => {
     mocks.stripe = { webhooks: { constructEvent: vi.fn().mockReturnValue({ id: "evt_1", type: "checkout.session.completed" }) } };
     mocks.db = {};
     mocks.handle.mockReset().mockResolvedValue({ handled: true });
+    mocks.handleSplit.mockReset().mockResolvedValue({ handled: true });
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
@@ -67,6 +72,43 @@ describe("POST /api/webhooks/stripe", () => {
 
   it("answers 500 so Stripe retries when handling fails", async () => {
     mocks.handle.mockRejectedValue(new Error("database unavailable"));
+    const response = await POST(post());
+    expect(response.status).toBe(500);
+  });
+
+  it.each(["checkout.session.completed", "checkout.session.expired"])(
+    "hands a %s event for a split order to the split handler only",
+    async (type) => {
+      const event = { id: "evt_s", type, data: { object: { id: "cs_1", metadata: { split: "split_1", part: "2" } } } };
+      mocks.stripe!.webhooks.constructEvent.mockReturnValue(event);
+      vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://shop.test");
+      const response = await POST(post());
+      expect(response.status).toBe(200);
+      expect(mocks.handleSplit).toHaveBeenCalledTimes(1);
+      expect(mocks.handleSplit.mock.calls[0][0]).toBe(event);
+      expect(mocks.handleSplit.mock.calls[0][1]).toMatchObject({ siteUrl: "https://shop.test" });
+      expect(mocks.handle).not.toHaveBeenCalled();
+    },
+  );
+
+  it("keeps ordinary orders with the order handler", async () => {
+    mocks.stripe!.webhooks.constructEvent.mockReturnValue({
+      id: "evt_o",
+      type: "checkout.session.completed",
+      data: { object: { id: "cs_1", metadata: { cart: "A:1" } } },
+    });
+    await POST(post());
+    expect(mocks.handle).toHaveBeenCalledTimes(1);
+    expect(mocks.handleSplit).not.toHaveBeenCalled();
+  });
+
+  it("answers 500 so Stripe retries when a split cannot be finished", async () => {
+    mocks.stripe!.webhooks.constructEvent.mockReturnValue({
+      id: "evt_s",
+      type: "checkout.session.completed",
+      data: { object: { id: "cs_1", metadata: { split: "split_1", part: "2" } } },
+    });
+    mocks.handleSplit.mockRejectedValue(new Error("capture failed"));
     const response = await POST(post());
     expect(response.status).toBe(500);
   });

@@ -13,6 +13,16 @@ export interface OrderItem {
   unitAmount: number;
 }
 
+/** One card payment of an order that was split across two cards. */
+export interface OrderPayment {
+  sessionId: string;
+  paymentIntentId: string;
+  /** What this card was charged, in cents, tax and shipping included. */
+  amount: number;
+  brand: string | null;
+  last4: string | null;
+}
+
 /** An order as read from a Stripe Checkout session. Amounts are cents. */
 export interface OrderInput {
   stripeSessionId: string;
@@ -29,6 +39,12 @@ export interface OrderInput {
   shippingAddress: unknown | null;
   hasFreight: boolean;
   status: OrderStatus;
+  /**
+   * Both payments of a split order; empty for an order paid in one go. Kept on
+   * the split's record, not in the orders table, so an order read from the
+   * table has none until they are attached.
+   */
+  payments: OrderPayment[];
 }
 
 export interface OrderRecord extends OrderInput {
@@ -110,6 +126,7 @@ async function orderFromSession(stripe: Stripe, session: Stripe.Checkout.Session
     shippingAddress: session.collected_information?.shipping_details ?? null,
     hasFreight: session.metadata?.hasFreight === "true",
     status,
+    payments: [],
   };
 }
 
@@ -118,7 +135,7 @@ async function orderFromSession(stripe: Stripe, session: Stripe.Checkout.Session
  * A failed send throws, so the webhook answers 500 and Stripe redelivers; the
  * redelivery finds the order saved but not yet notified and tries again.
  */
-async function notify(deps: { store: OrderStore; mailer: Mailer }, order: OrderRecord): Promise<void> {
+export async function notifyOrder(deps: { store: OrderStore; mailer: Mailer }, order: OrderRecord): Promise<void> {
   if (order.notifiedStatus === order.status) return;
   if (order.status === "paid") await deps.mailer.orderPaid(order);
   else if (order.status === "pending") await deps.mailer.orderPending(order);
@@ -142,6 +159,9 @@ export async function handleStripeEvent(
   // Only sessions created by this store's /api/checkout carry the cart. Payment
   // links or another site on the same Stripe account are not our orders.
   if (!session.metadata?.cart) return { handled: false };
+  // One half of an order paid with two cards is never an order by itself; the
+  // split flow records a single order once both cards are charged.
+  if (session.metadata.split) return { handled: false };
 
   const seen = await deps.store.lookup(event.id, session.id);
   let order = seen.order;
@@ -150,7 +170,7 @@ export async function handleStripeEvent(
     order = (await deps.store.recordEvent(event.id, input)).order;
   }
 
-  await notify(deps, order);
+  await notifyOrder(deps, order);
   return { handled: true };
 }
 
@@ -173,6 +193,8 @@ function toRecord(row: Prisma.OrderGetPayload<object>): OrderRecord {
     hasFreight: row.hasFreight,
     status: row.status as OrderStatus,
     notifiedStatus: (row.notifiedStatus as OrderStatus | null) ?? null,
+    // Not a column: the split flow attaches them from the split's own record.
+    payments: [],
   };
 }
 
@@ -189,8 +211,11 @@ export function prismaOrderStore(db: PrismaClient): OrderStore {
     },
 
     async recordEvent(eventId, data) {
+      // `payments` is not stored on the order; see SplitCheckout.payments.
+      const { payments: _payments, ...columns } = data;
+      void _payments;
       const fields = {
-        ...data,
+        ...columns,
         items: data.items as unknown as Prisma.InputJsonValue,
         shippingAddress: (data.shippingAddress ?? undefined) as Prisma.InputJsonValue | undefined,
       };

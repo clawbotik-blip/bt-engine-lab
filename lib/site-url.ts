@@ -15,4 +15,14 @@ export function resolveSiteUrl(raw: string | undefined): string {
   }
 }
 
-export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+/**
+ * The address to build links back to the site from while answering a request:
+ * the configured one, else wherever the request itself arrived (local
+ * development and preview deployments have no configured address).
+ */
+export function requestSiteUrl(request: Request): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  return configured || new URL(request.url).origin;
+}
+
+export const SITE_URL =resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);

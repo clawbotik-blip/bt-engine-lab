@@ -20,6 +20,19 @@ export const OUT_OF_STOCK_NOTICE = "Out of stock online";
 export const PAYMENT_METHODS_NOTICE =
   "We accept Visa, Mastercard, American Express, Discover and US bank transfer (ACH).";
 
+/** Shown in the cart and the Terms of Sale. Describes paying one order with two cards. */
+export const SPLIT_PAYMENT_NOTICE =
+  "You can split an order across two credit cards. Neither card is charged unless both are approved; a temporary hold may show on the first card until then.";
+
+/** Beside the pay button on each of the two Stripe pages of a split order. */
+export const SPLIT_PART1_SUBMIT_NOTICE =
+  "This is payment 1 of 2. Your card is held, not charged, until your second card is approved.";
+export const SPLIT_PART2_SUBMIT_NOTICE =
+  "This is payment 2 of 2. Both cards are charged once this card is approved.";
+
+export const SPLIT_UNAVAILABLE_MESSAGE =
+  "Paying with two cards isn't available right now. Please check out with one card or request a quote.";
+
 /** The lead-in to the policy links beside the cart's checkout button. */
 export const CHECKOUT_AGREEMENT = "By placing this order you agree to our";
 

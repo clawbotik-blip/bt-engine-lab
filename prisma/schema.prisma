@@ -40,3 +40,35 @@ model ProcessedEvent {
   id        String   @id
   createdAt DateTime @default(now())
 }
+
+/// One order being paid with two credit cards. Each card is a separate Stripe
+/// Checkout session whose payment is held, and both are captured together.
+model SplitCheckout {
+  id               String    @id @default(cuid())
+  /// [{ sku, name, quantity, unitAmount }], as re-priced when the split started.
+  items            Json
+  /// Items subtotal in cents: what the two cards share between them.
+  subtotal         Int
+  firstCardCents   Int
+  hasFreight       Boolean   @default(false)
+  /// "started" | "first_held" | "paid" | "cancelled"
+  status           String    @default("started")
+  stripeCustomerId String?
+  part1SessionId   String?   @unique
+  part1PaymentId   String?
+  part2SessionId   String?   @unique
+  part2PaymentId   String?
+  part2Url         String?
+  /// When the first card was held; fixes when the second payment page expires.
+  heldAt           DateTime?
+  /// When the owner was alerted that this split needs attention.
+  alertedAt        DateTime?
+  /// What each card was charged, once both are:
+  /// [{ sessionId, paymentIntentId, amount, brand, last4 }]. Kept here and not
+  /// on Order so that the Order table is the same with or without this feature.
+  payments         Json?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([createdAt])
+}

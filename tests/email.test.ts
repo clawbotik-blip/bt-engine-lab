@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { OrderRecord } from "@/lib/server/orders";
+import type { SplitRecord } from "@/lib/server/split-store";
 
 const send = vi.hoisted(() => vi.fn());
 vi.mock("resend", () => ({
@@ -28,6 +29,7 @@ const ORDER: OrderRecord = {
   shippingAddress: null,
   hasFreight: true,
   status: "paid",
+  payments: [],
 };
 
 describe("getMailer", () => {
@@ -78,5 +80,63 @@ describe("getMailer", () => {
     send.mockResolvedValueOnce({ data: null, error: { message: "invalid recipient" } });
     await expect(getMailer().orderPaid(ORDER)).rejects.toThrow(/order email/i);
     expect(send).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("getMailer().splitNeedsAttention", () => {
+  const SPLIT: SplitRecord = {
+    id: "split_abc",
+    items: [{ sku: "BTE-CLT-INC-0002", name: "Incubator <SCO2W>", quantity: 1, unitAmount: 418800 }],
+    subtotal: 418800,
+    firstCardCents: 250000,
+    hasFreight: false,
+    status: "first_held",
+    stripeCustomerId: "cus_1",
+    part1SessionId: "cs_1",
+    part1PaymentId: "pi_first",
+    part2SessionId: "cs_2",
+    part2PaymentId: "pi_second",
+    part2Url: null,
+    heldAt: new Date(0),
+    alertedAt: null,
+    payments: [],
+    createdAt: new Date(0),
+    updatedAt: new Date(0),
+  };
+
+  beforeEach(() => {
+    send.mockReset().mockResolvedValue({ data: { id: "email_1" }, error: null });
+    vi.stubEnv("RESEND_API_KEY", "test-key");
+    vi.stubEnv("ORDER_FROM_EMAIL", "orders@store.test");
+    vi.stubEnv("SALES_EMAIL", "sales@store.test");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("tells the sales inbox, and nobody else, which payments to look at and why", async () => {
+    await getMailer().splitNeedsAttention(SPLIT, "One card has been charged and the other has not: card <declined>");
+    expect(send).toHaveBeenCalledTimes(1);
+    const [message, options] = send.mock.calls[0];
+    expect(message.to).toBe("sales@store.test");
+    expect(message.subject).toMatch(/^Action needed: split payment/);
+    for (const part of ["pi_first", "pi_second", "cus_1", "One card has been charged and the other has not", "$4,188.00"]) {
+      expect(message.text).toContain(part);
+      expect(message.html).toContain(part);
+    }
+    expect(message.html).toContain("card &lt;declined&gt;");
+    expect(message.html).not.toContain("<declined>");
+    expect(options).toEqual({ idempotencyKey: "split-split_abc-attention" });
+  });
+
+  it("skips quietly when email is not configured", async () => {
+    vi.stubEnv("SALES_EMAIL", "");
+    await expect(getMailer().splitNeedsAttention(SPLIT, "detail")).resolves.toBeUndefined();
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("reports a failed send so the alert is tried again", async () => {
+    send.mockResolvedValueOnce({ data: null, error: { message: "nope" } });
+    await expect(getMailer().splitNeedsAttention(SPLIT, "detail")).rejects.toThrow();
   });
 });

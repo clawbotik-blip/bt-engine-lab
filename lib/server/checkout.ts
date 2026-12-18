@@ -23,6 +23,8 @@ export const checkoutRequestSchema = z
       )
       .min(1)
       .max(50),
+    /** Present when the buyer pays with two cards: cents of the items subtotal for the first. */
+    split: z.object({ firstCardCents: z.number().int().positive() }).strict().optional(),
   })
   .strict();
 
@@ -75,7 +77,7 @@ function cartMetadata(lines: CheckoutLine[]): string {
   return out;
 }
 
-function shippingOption(displayName: string, amount: number): Stripe.Checkout.SessionCreateParams.ShippingOption {
+export function shippingOption(displayName: string, amount: number): Stripe.Checkout.SessionCreateParams.ShippingOption {
   return {
     shipping_rate_data: {
       type: "fixed_amount",
@@ -96,6 +98,21 @@ export function parcelShippingTotal(lines: CheckoutLine[], flatRateCents: number
     lines.map(({ item, quantity }) => ({ shippingCents: item.shippingCents, quantity })),
     flatRateCents,
   );
+}
+
+/** The one shipping option an order is offered: unpriced freight, or the parcel total. */
+export function orderShippingOption(
+  lines: CheckoutLine[],
+  parcelShippingCents: number,
+): Stripe.Checkout.SessionCreateParams.ShippingOption {
+  return lines.some((l) => l.item.shippingClass === "freight")
+    ? shippingOption(FREIGHT_SHIPPING_OPTION_NAME, 0)
+    : shippingOption("Standard shipping", parcelShippingTotal(lines, parcelShippingCents));
+}
+
+/** Shown beside the required terms checkbox, with links to the policies. */
+export function termsAcceptanceMessage(siteUrl: string): string {
+  return `I agree to the [Terms of Sale](${siteUrl}/legal/terms-of-sale) and the [Returns & Refunds policy](${siteUrl}/legal/returns).`;
 }
 
 export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions): Stripe.Checkout.SessionCreateParams {
@@ -129,11 +146,7 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     automatic_tax: { enabled: true },
     shipping_address_collection: { allowed_countries: ["US"] },
     // Freight is quoted and invoiced after the order, so checkout charges none.
-    shipping_options: [
-      hasFreight
-        ? shippingOption(FREIGHT_SHIPPING_OPTION_NAME, 0)
-        : shippingOption("Standard shipping", parcelShippingTotal(lines, opts.parcelShippingCents)),
-    ],
+    shipping_options: [orderShippingOption(lines, opts.parcelShippingCents)],
     billing_address_collection: "required",
     phone_number_collection: { enabled: true },
     tax_id_collection: { enabled: true },
@@ -143,10 +156,7 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     allowed_payment_method_types: ["card", "us_bank_account"],
     consent_collection: { terms_of_service: "required" },
     custom_text: {
-      // Shown beside the required terms checkbox, with links to the policies.
-      terms_of_service_acceptance: {
-        message: `I agree to the [Terms of Sale](${opts.siteUrl}/legal/terms-of-sale) and the [Returns & Refunds policy](${opts.siteUrl}/legal/returns).`,
-      },
+      terms_of_service_acceptance: { message: termsAcceptanceMessage(opts.siteUrl) },
       ...(hasFreight ? { submit: { message: FREIGHT_NOTICE } } : {}),
     },
     metadata: { cart: cartMetadata(lines), hasFreight: String(hasFreight) },

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { checkAdminRequest } from "@/lib/server/admin-auth";
 import { getDb } from "@/lib/server/db";
 import { orderRecordFromRow, type OrderRecord, type OrderStatus } from "@/lib/server/orders";
+import { attachSplitPayments } from "@/lib/server/split-store";
 import { formatCents } from "@/lib/purchasable";
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ async function loadOrders(): Promise<OrdersResult> {
   if (!db) return { state: "unconfigured" };
   try {
     const rows = await db.order.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
-    return { state: "ok", orders: rows.map(orderRecordFromRow) };
+    return { state: "ok", orders: await attachSplitPayments(db, rows.map(orderRecordFromRow)) };
   } catch (err) {
     console.error("Could not load orders:", err);
     return { state: "unreachable" };
@@ -61,7 +62,7 @@ export default async function AdminOrdersPage() {
         <h1 className="text-3xl font-bold text-brand-navy mb-2">Orders</h1>
         <p className="text-sm text-slate-500 mb-8">
           The 200 most recent orders, newest first. Times are Pacific. Refunds and freight invoices are handled in the
-          Stripe dashboard.
+          Stripe dashboard. An order paid with two cards has two payments to refund there.
         </p>
 
         {result.state === "unconfigured" ? (
@@ -111,6 +112,16 @@ export default async function AdminOrdersPage() {
                     </td>
                     <td className="px-4 py-3 text-right font-medium text-brand-navy tabular-nums whitespace-nowrap">
                       {formatCents(order.total)}
+                      {order.payments.length > 1 && (
+                        <div className="mt-1 text-xs font-normal text-slate-500">
+                          <div className="font-semibold text-slate-600">{order.payments.length} cards</div>
+                          {order.payments.map((payment) => (
+                            <div key={payment.paymentIntentId}>
+                              {payment.brand ?? "card"} {payment.last4 ? `••${payment.last4}` : ""} {formatCents(payment.amount)}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${STATUS_STYLE[order.status]}`}>

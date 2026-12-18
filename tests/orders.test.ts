@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import {
   handleStripeEvent,
   nextStatus,
+  orderRecordFromRow,
   prismaOrderStore,
   type OrderInput,
   type OrderRecord,
@@ -63,6 +64,7 @@ function spyMailer() {
     orderPaid: vi.fn<Mailer["orderPaid"]>().mockResolvedValue(undefined),
     orderPending: vi.fn<Mailer["orderPending"]>().mockResolvedValue(undefined),
     orderFailed: vi.fn<Mailer["orderFailed"]>().mockResolvedValue(undefined),
+    splitNeedsAttention: vi.fn<Mailer["splitNeedsAttention"]>().mockResolvedValue(undefined),
   };
 }
 
@@ -370,6 +372,7 @@ const INPUT: OrderInput = {
   shippingAddress: null,
   hasFreight: true,
   status: "pending",
+  payments: [],
 };
 
 describe("prismaOrderStore.recordEvent", () => {
@@ -393,5 +396,48 @@ describe("prismaOrderStore.recordEvent", () => {
     await prismaOrderStore(db).recordEvent("evt_late", INPUT);
     const args = tx.order.upsert.mock.calls[0][0] as unknown as { update: { status: string } };
     expect(args.update.status).toBe("paid");
+  });
+});
+
+describe("split sessions", () => {
+  it("are left to the split handler even if one carried a cart", async () => {
+    const mem = memoryStore();
+    const mailer = spyMailer();
+    const result = await handleStripeEvent(
+      event("checkout.session.completed", "evt_split_1", session({ metadata: { split: "split_1", part: "1", cart: "BTE-CLT-INC-0002:1" } })),
+      { store: mem.store, stripe: fakeStripe().stripe, mailer },
+    );
+    expect(result).toEqual({ handled: false });
+    expect(mem.orders.size).toBe(0);
+    expect(mailer.orderPaid).not.toHaveBeenCalled();
+  });
+});
+
+describe("order payments", () => {
+  it("records no separate payments for an ordinary order", async () => {
+    const mem = memoryStore();
+    await handleStripeEvent(event("checkout.session.completed", "evt_pay_1"), {
+      store: mem.store,
+      stripe: fakeStripe().stripe,
+      mailer: spyMailer(),
+    });
+    expect(mem.orders.get("cs_test_1")?.payments).toEqual([]);
+  });
+
+  it("reads an order row as having no separate payments", () => {
+    const row = { ...INPUT, id: "o1", createdAt: new Date(0), updatedAt: new Date(0), notifiedStatus: null };
+    expect(orderRecordFromRow(row as unknown as Parameters<typeof orderRecordFromRow>[0]).payments).toEqual([]);
+  });
+
+  it("never writes payments to the orders table, which has no such column", async () => {
+    const { db, tx } = fakeDb();
+    const payments = [
+      { sessionId: "cs_a", paymentIntentId: "pi_a", amount: 274469, brand: "visa", last4: "4242" },
+      { sessionId: "cs_b", paymentIntentId: "pi_b", amount: 183486, brand: "mastercard", last4: "4444" },
+    ];
+    await prismaOrderStore(db).recordEvent("evt_split", { ...INPUT, payments });
+    const args = tx.order.upsert.mock.calls[0][0] as unknown as { create: object; update: object };
+    expect(args.create).not.toHaveProperty("payments");
+    expect(args.update).not.toHaveProperty("payments");
   });
 });

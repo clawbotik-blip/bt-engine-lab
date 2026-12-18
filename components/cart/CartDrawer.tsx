@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCart } from "@/components/cart/CartProvider";
+import SplitPaymentForm from "@/components/cart/SplitPaymentForm";
 import { MAX_QTY } from "@/lib/cart";
 import { formatCents, getPurchasable } from "@/lib/purchasable";
 import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
@@ -189,6 +190,7 @@ export default function CartDrawer() {
                   >
                     {pending ? "Starting checkout…" : "Checkout"}
                   </button>
+                  <SplitPaymentForm />
                   <p className="text-xs text-slate-500">
                     {CHECKOUT_AGREEMENT}{" "}
                     <Link href="/legal/terms-of-sale" onClick={close} className="underline underline-offset-2 hover:text-brand-navy">
