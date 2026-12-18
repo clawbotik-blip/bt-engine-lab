@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 import { parcelShippingCents } from "@/lib/server/parcel-rate";
+import { splitEnabled } from "@/lib/server/split-checkout";
 import { SITE_URL } from "@/lib/site-url";
 
 const inter = Inter({
@@ -89,7 +90,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <CartProvider parcelShippingCents={parcelShippingCents(process.env.PARCEL_SHIPPING_CENTS)}>
+        <CartProvider
+          parcelShippingCents={parcelShippingCents(process.env.PARCEL_SHIPPING_CENTS)}
+          splitEnabled={splitEnabled()}
+        >
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

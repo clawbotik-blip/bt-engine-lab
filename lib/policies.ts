@@ -1,5 +1,5 @@
 import { BUSINESS, POLICY, howToReachUs } from "@/lib/business";
-import { FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
+import { FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, SPLIT_PAYMENT_NOTICE, TAX_EXEMPT_NOTICE } from "@/lib/store-copy";
 
 /**
  * The text of the store policies. They describe how checkout works today:
@@ -144,6 +144,8 @@ export const termsOfSale: PolicySection[] = [
     heading: "Payment",
     paragraphs: [
       `${PAYMENT_METHODS_NOTICE} Payment is processed by Stripe; we do not see or store your full card number.`,
+      // Said only while checkout really offers it, so the terms never promise more than the site does.
+      ...(process.env.SPLIT_PAYMENT_ENABLED?.trim() === "true" ? [SPLIT_PAYMENT_NOTICE] : []),
       "Orders paid by bank transfer are processed once the payment clears, which usually takes a few business days. Freight for large equipment is invoiced separately after the order, as described in our Shipping policy.",
     ],
   },
