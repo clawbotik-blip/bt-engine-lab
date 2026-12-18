@@ -2,7 +2,7 @@ import "server-only";
 import type Stripe from "stripe";
 import type { Mailer } from "@/lib/server/email";
 import { notifyOrder, type OrderInput, type OrderPayment, type OrderStore } from "@/lib/server/orders";
-import { buildSplitPart2Params } from "@/lib/server/split-checkout";
+import { SPLIT_SECOND_SESSION_SECONDS, buildSplitPart2Params } from "@/lib/server/split-checkout";
 import type { SplitRecord, SplitStore } from "@/lib/server/split-store";
 
 /**
@@ -15,6 +15,33 @@ export interface SplitDeps {
   store: SplitStore;
   stripe: Stripe;
   siteUrl: string;
+  /** The clock, for tests. Defaults to the real one. */
+  now?: () => Date;
+}
+
+/** How long after the hold the webhook keeps trying to open payment 2 before letting the card go. */
+const GIVE_UP_OPENING_SECOND_MS = 10 * 60 * 1000;
+
+/**
+ * When the payment 2 page expires, and the idempotency key for creating it.
+ * Right after the hold both come from the hold time alone, so the redirect and
+ * the webhook ask for the identical page. A later attempt means the first
+ * failed: Stripe requires 30 minutes of life from creation and replays a
+ * failure for a repeated key, so it gets an expiry from now and its own key.
+ */
+function secondPageTiming(split: SplitRecord, now: Date): { expiresAt: number; idempotencyKey: string } {
+  const held = Math.floor((split.heldAt ?? now).getTime() / 1000);
+  const nowSeconds = Math.floor(now.getTime() / 1000);
+  if (nowSeconds <= held + 30) {
+    return { expiresAt: held + SPLIT_SECOND_SESSION_SECONDS, idempotencyKey: `split-${split.id}-part2` };
+  }
+  const expiresAt = Math.ceil(nowSeconds / 60) * 60 + SPLIT_SECOND_SESSION_SECONDS;
+  return { expiresAt, idempotencyKey: `split-${split.id}-part2-${expiresAt}` };
+}
+
+/** Drops the empty fields of an address Checkout collected; Stripe takes only real values. */
+function addressParam(address: Stripe.Address | null | undefined): Stripe.AddressParam {
+  return Object.fromEntries(Object.entries(address ?? {}).filter(([, value]) => value != null && value !== ""));
 }
 
 function idOf(value: string | { id: string } | null | undefined): string | null {
@@ -53,23 +80,52 @@ export async function ensureSecondSession(
 
   const split = await deps.store.markFirstHeld(splitId, { stripeCustomerId: customerId, part1PaymentId: paymentId });
   if (split.status !== "first_held") return null;
-  if (split.part2Url) return { url: split.part2Url, split };
+  if (split.part2SessionId && split.part2Url) return existingSecondPage(split, deps);
 
   // Payment 2 collects no shipping address, so Stripe taxes it at the address
   // on the customer. Save the one given in payment 1 there before creating it.
   const shipping = session.collected_information?.shipping_details;
   if (shipping) {
     await deps.stripe.customers.update(customerId, {
-      shipping: { name: shipping.name, address: shipping.address as Stripe.AddressParam },
+      shipping: { name: shipping.name, address: addressParam(shipping.address) },
     });
   }
 
-  const second = await deps.stripe.checkout.sessions.create(buildSplitPart2Params(split, { siteUrl: deps.siteUrl }), {
-    idempotencyKey: `split-${split.id}-part2`,
-  });
+  const { expiresAt, idempotencyKey } = secondPageTiming(split, (deps.now ?? (() => new Date()))());
+  const second = await deps.stripe.checkout.sessions.create(
+    buildSplitPart2Params(split, { siteUrl: deps.siteUrl, expiresAt }),
+    { idempotencyKey },
+  );
   if (!second.url) throw new Error(`Stripe returned no URL for session ${second.id}`);
-  await deps.store.setPart2Session(split.id, { sessionId: second.id, url: second.url });
-  return { url: second.url, split: { ...split, part2SessionId: second.id, part2Url: second.url } };
+  const saved = await deps.store.setPart2Session(split.id, { sessionId: second.id, url: second.url });
+  if (saved.part2SessionId !== second.id && saved.part2Url) {
+    // Another caller's page was saved first. Only that one may take the second
+    // card, so close this one: a payment on it would never be charged.
+    await deps.stripe.checkout.sessions.expire(second.id).catch(() => undefined);
+    return { url: saved.part2Url, split: saved };
+  }
+  return { url: second.url, split: saved };
+}
+
+/**
+ * Where to send a buyer whose split already has its payment 2 page: back to it
+ * while it is open, on to the confirmation once the second card is approved,
+ * and nowhere (null) if it expired. An expired page means the buyer walked
+ * away, so the first card is released here as well as by Stripe's expiry
+ * event, in case that event never arrives.
+ */
+async function existingSecondPage(split: SplitRecord, deps: SplitDeps): Promise<{ url: string; split: SplitRecord } | null> {
+  const second = await deps.stripe.checkout.sessions.retrieve(split.part2SessionId!);
+  if (second.status === "complete") {
+    return { url: `${deps.siteUrl}/checkout/success?session_id=${encodeURIComponent(second.id)}`, split };
+  }
+  if (second.status === "expired") {
+    await deps.store.transition(split.id, ["first_held"], "cancelled");
+    const after = await deps.store.get(split.id);
+    if (after?.status === "cancelled") await releaseHold(deps.stripe, after.part1PaymentId);
+    return null;
+  }
+  return { url: split.part2Url!, split };
 }
 
 export interface SplitEventDeps extends SplitDeps {
@@ -86,7 +142,13 @@ async function releaseHold(stripe: Stripe, paymentId: string | null): Promise<vo
 
 /** Emails the owner about a split that needs a person, at most once per split. */
 async function alertOnce(deps: SplitEventDeps, split: SplitRecord, detail: string): Promise<void> {
-  if (await deps.store.markAlerted(split.id)) await deps.mailer.splitNeedsAttention(split, detail);
+  // Read afresh so the email names both payments, and mark it sent only once
+  // it has been: a failed send is tried again on Stripe's next delivery. The
+  // mailer's own idempotency key keeps two deliveries at once to one email.
+  const current = (await deps.store.get(split.id)) ?? split;
+  if (current.alertedAt) return;
+  await deps.mailer.splitNeedsAttention(current, detail);
+  await deps.store.markAlerted(split.id);
 }
 
 function cardOf(payment: Stripe.PaymentIntent): { brand: string | null; last4: string | null } {
@@ -210,7 +272,24 @@ export async function handleSplitEvent(event: Stripe.Event, deps: SplitEventDeps
       // Paid after the split was cancelled: nothing will follow, so let the card go.
       await releaseHold(deps.stripe, idOf(session.payment_intent));
     } else {
-      await ensureSecondSession(session, deps);
+      try {
+        await ensureSecondSession(session, deps);
+      } catch (err) {
+        // Throwing makes Stripe deliver again, which is the retry. But a card
+        // must not stay held for days behind a page that cannot be opened:
+        // after ten minutes of failing, cancel and let the card go.
+        const current = await deps.store.get(split.id);
+        const now = (deps.now ?? (() => new Date()))();
+        const stuck =
+          current?.status === "first_held" &&
+          !current.part2SessionId &&
+          current.heldAt &&
+          now.getTime() - current.heldAt.getTime() > GIVE_UP_OPENING_SECOND_MS;
+        if (!stuck) throw err;
+        console.error(`Split ${split.id}: payment 2 could not be opened, releasing the first card:`, err);
+        await deps.store.transition(split.id, ["first_held"], "cancelled");
+        await releaseHold(deps.stripe, current.part1PaymentId);
+      }
     }
     return { handled: true };
   }

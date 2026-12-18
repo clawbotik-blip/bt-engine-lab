@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SPLIT_MIN_PART_CENTS, SPLIT_REASON_MESSAGE, checkSplit, dollarsToCents, splitOffered } from "@/lib/split";
+import { SPLIT_MIN_PART_CENTS, SPLIT_REASON_MESSAGE, checkSplit, dollarsToCents, splitConfirmation, splitOffered } from "@/lib/split";
 
 describe("splitOffered", () => {
   it("needs room for the minimum on both cards", () => {
@@ -57,5 +57,29 @@ describe("dollarsToCents", () => {
 
   it.each(["abc", "", "   ", "-5", "2500.005", "1e3", "12.3.4", "2,50", "$", "5 0"])("rejects %j", (input) => {
     expect(dollarsToCents(input)).toBeNull();
+  });
+});
+
+describe("splitConfirmation", () => {
+  it("confirms the order only once both cards have been charged", () => {
+    expect(splitConfirmation("paid")).toMatchObject({ confirmed: true, totalLabel: "Total paid" });
+    expect(splitConfirmation("paid").message).toMatch(/charged/i);
+  });
+
+  it("says the cards are approved, not charged, while the order is being finalised", () => {
+    const text = splitConfirmation("first_held");
+    expect(text).toMatchObject({ confirmed: true, totalLabel: "Total" });
+    expect(text.message).toMatch(/approved/i);
+    expect(text.message).not.toMatch(/charged|paid/i);
+  });
+
+  it.each(["cancelled", "started", null] as const)("does not confirm an order for a split that is %s", (status) => {
+    const text = splitConfirmation(status);
+    expect(text.confirmed).toBe(false);
+    expect(`${text.heading} ${text.message}`).not.toMatch(/thank you|confirmed|on its way/i);
+  });
+
+  it("tells the buyer of a cancelled order that no card was charged", () => {
+    expect(splitConfirmation("cancelled").message).toMatch(/neither card (was|has been) charged/i);
   });
 });

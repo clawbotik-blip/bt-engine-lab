@@ -129,6 +129,15 @@ describe("prismaSplitStore", () => {
     expect((await store.get(id))?.payments).toEqual(charged);
   });
 
+  it("keeps the first payment 2 page saved and tells a later caller which one won", async () => {
+    const store = prismaSplitStore(fakeDb().db);
+    const { id } = await store.create(NEW_SPLIT);
+    const first = await store.setPart2Session(id, { sessionId: "cs_a", url: "https://pay.test/a" });
+    const later = await store.setPart2Session(id, { sessionId: "cs_b", url: "https://pay.test/b" });
+    expect(first.part2SessionId).toBe("cs_a");
+    expect(later).toMatchObject({ part2SessionId: "cs_a", part2Url: "https://pay.test/a" });
+  });
+
   it("marks the owner alerted only the first time", async () => {
     const store = prismaSplitStore(fakeDb().db);
     const { id } = await store.create(NEW_SPLIT);

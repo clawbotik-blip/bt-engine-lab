@@ -42,7 +42,11 @@ export interface SplitStore {
    * afterwards. A split that is no longer `started` is returned unchanged.
    */
   markFirstHeld(id: string, data: { stripeCustomerId: string; part1PaymentId: string }): Promise<SplitRecord>;
-  setPart2Session(id: string, data: { sessionId: string; url: string }): Promise<void>;
+  /**
+   * Saves the payment 2 page, unless one is already saved: the first wins.
+   * Returns the row as it stands, so a caller can tell whether its page won.
+   */
+  setPart2Session(id: string, data: { sessionId: string; url: string }): Promise<SplitRecord>;
   setPart2Payment(id: string, paymentId: string): Promise<void>;
   /** Saves what each card was charged, once both have been. */
   setPayments(id: string, payments: OrderPayment[]): Promise<void>;
@@ -92,7 +96,10 @@ export function prismaSplitStore(db: PrismaClient): SplitStore {
     },
 
     async setPart2Session(id, { sessionId, url }) {
-      await table.update({ where: { id }, data: { part2SessionId: sessionId, part2Url: url } });
+      await table.updateMany({ where: { id, part2SessionId: null }, data: { part2SessionId: sessionId, part2Url: url } });
+      const row = await get(id);
+      if (!row) throw new Error(`Split ${id} not found`);
+      return row;
     },
 
     async setPart2Payment(id, paymentId) {

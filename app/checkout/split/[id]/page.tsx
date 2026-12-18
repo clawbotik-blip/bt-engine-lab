@@ -41,9 +41,14 @@ export default async function SplitCheckoutPage({ params }: Props) {
   if (split?.status === "paid" && split.part2SessionId) {
     redirect(`/checkout/success?session_id=${encodeURIComponent(split.part2SessionId)}`);
   }
-  if (!split || split.status !== "first_held" || !split.part2Url) {
+  // A held first card always gets this page, even if payment 2 could not be
+  // opened: it is the buyer's one place to try again or release the hold.
+  if (!split || split.status !== "first_held" || !split.part1SessionId) {
     redirect("/checkout/cancel");
   }
+  // Through the continue address rather than straight to Stripe, so a page
+  // that has expired or was never opened is dealt with there.
+  const resumeUrl = `/checkout/split/continue?session_id=${encodeURIComponent(split.part1SessionId)}`;
 
   return (
     <div className="pt-32 pb-24 flex flex-col items-center justify-center text-center px-6 min-h-[60vh]">
@@ -57,7 +62,7 @@ export default async function SplitCheckoutPage({ params }: Props) {
         If you do nothing, the hold on your first card is released automatically within the hour.
       </p>
       <div className="flex flex-wrap justify-center gap-4 max-w-md">
-        <a href={split.part2Url} className="btn-primary">
+        <a href={resumeUrl} className="btn-primary">
           Return to payment 2 of 2
         </a>
         <CancelSplitButton splitId={split.id} className="btn-outline disabled:opacity-60" />

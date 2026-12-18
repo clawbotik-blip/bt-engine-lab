@@ -42,7 +42,9 @@ export function memorySplitStore(now: () => Date = () => new Date()) {
       return { ...row };
     },
     async setPart2Session(id, { sessionId, url }) {
-      Object.assign(must(id), { part2SessionId: sessionId, part2Url: url });
+      const row = must(id);
+      if (!row.part2SessionId) Object.assign(row, { part2SessionId: sessionId, part2Url: url });
+      return { ...row };
     },
     async setPart2Payment(id, paymentId) {
       must(id).part2PaymentId = paymentId;

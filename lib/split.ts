@@ -50,3 +50,58 @@ export function dollarsToCents(input: string): number | null {
   const total = dollars * 100 + cents;
   return Number.isSafeInteger(total) ? total : null;
 }
+
+/** What the confirmation page says for an order paid with two cards. */
+export interface SplitConfirmation {
+  /** False when there is no order to thank the buyer for. */
+  confirmed: boolean;
+  eyebrow: string;
+  heading: string;
+  message: string;
+  totalLabel: string;
+}
+
+/**
+ * The confirmation page's wording for a split in the given state (null when it
+ * could not be read). The second card being approved is not yet an order: the
+ * cards are charged a moment later, and the split may have been cancelled, so
+ * the page only says "charged" once it has happened.
+ */
+export function splitConfirmation(status: "started" | "first_held" | "paid" | "cancelled" | null): SplitConfirmation {
+  switch (status) {
+    case "paid":
+      return {
+        confirmed: true,
+        eyebrow: "Order confirmed",
+        heading: "Thank you for your order",
+        message: "Both cards have been charged.",
+        totalLabel: "Total paid",
+      };
+    case "first_held":
+      return {
+        confirmed: true,
+        eyebrow: "Order received",
+        heading: "Thank you for your order",
+        message: "Both cards are approved and we are finalising your order. Your receipt will follow by email as soon as it is complete.",
+        totalLabel: "Total",
+      };
+    case "cancelled":
+      return {
+        confirmed: false,
+        eyebrow: "Checkout",
+        heading: "This order was cancelled",
+        message:
+          "Neither card was charged. Any hold on your cards has been released; your bank may take a few days to stop showing it.",
+        totalLabel: "Total",
+      };
+    default:
+      return {
+        confirmed: false,
+        eyebrow: "Checkout",
+        heading: "We're still checking this order",
+        message:
+          "We could not find the details of this order yet. No card is charged until both payments are approved. Contact us if anything looks wrong.",
+        totalLabel: "Total",
+      };
+  }
+}

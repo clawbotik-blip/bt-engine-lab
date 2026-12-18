@@ -3,7 +3,8 @@ import Link from "next/link";
 import type Stripe from "stripe";
 import ClearCart from "./ClearCart";
 import { getDb } from "@/lib/server/db";
-import { prismaSplitStore } from "@/lib/server/split-store";
+import { prismaSplitStore, type SplitStatus } from "@/lib/server/split-store";
+import { splitConfirmation } from "@/lib/split";
 import { getStripe } from "@/lib/server/stripe";
 import { formatCents } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, FREIGHT_SHIPPING_OPTION_NAME } from "@/lib/store-copy";
@@ -59,10 +60,12 @@ function summaryOf(session: Stripe.Checkout.Session): Summary {
  * For the second payment of an order split across two cards: the whole order,
  * not just this card's half. The session Stripe returns the buyer with only
  * knows its own share, so the items come from the split's record and the
- * totals are the two payments added together. Null if either cannot be read,
- * in which case the page shows no figures rather than half of them.
+ * totals are the two payments added together, with the split's state: an
+ * approved second card is not an order until both are charged, and the split
+ * may have been cancelled. Null if it cannot be read, in which case the page
+ * confirms nothing rather than guess.
  */
-async function loadSplitSummary(second: Stripe.Checkout.Session): Promise<Summary | null> {
+async function loadSplit(second: Stripe.Checkout.Session): Promise<{ status: SplitStatus; summary: Summary } | null> {
   const splitId = second.metadata?.split;
   const stripe = getStripe();
   const db = getDb();
@@ -72,7 +75,7 @@ async function loadSplitSummary(second: Stripe.Checkout.Session): Promise<Summar
     if (!split?.part1SessionId || split.part2SessionId !== second.id) return null;
     const first = await stripe.checkout.sessions.retrieve(split.part1SessionId);
     const both = (pick: (s: Stripe.Checkout.Session) => number | null | undefined) => (pick(first) ?? 0) + (pick(second) ?? 0);
-    return {
+    const summary: Summary = {
       items: split.items.map((item) => ({
         key: item.sku || item.name,
         description: item.name,
@@ -84,6 +87,7 @@ async function loadSplitSummary(second: Stripe.Checkout.Session): Promise<Summar
       tax: both((s) => s.total_details?.amount_tax),
       total: both((s) => s.amount_total),
     };
+    return { status: split.status, summary };
   } catch {
     return null;
   }
@@ -118,11 +122,31 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
 
   const isSplit = Boolean(session.metadata?.split);
   // A split's cards are approved and held here and charged moments later by
-  // the webhook, so Stripe still reports this session as unpaid.
-  const paid = isSplit || session.payment_status !== "unpaid";
+  // the webhook, so what the page may say comes from the split's own state.
+  const split = isSplit ? await loadSplit(session) : null;
+  const wording = isSplit ? splitConfirmation(split?.status ?? null) : null;
+  if (wording && !wording.confirmed) {
+    return (
+      <div className="pt-32 pb-24 flex flex-col items-center justify-center text-center px-6 min-h-[60vh]">
+        <p className="eyebrow mb-4">{wording.eyebrow}</p>
+        <h1 className="text-3xl font-bold text-brand-navy mb-4">{wording.heading}</h1>
+        <p className="text-slate-500 mb-8 max-w-md">{wording.message}</p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link href="/contact" className="btn-primary">
+            Contact us
+          </Link>
+          <Link href="/products" className="btn-outline">
+            Browse products
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const paid = wording ? split?.status === "paid" : session.payment_status !== "unpaid";
   const hasFreight = session.metadata?.hasFreight === "true";
   const email = session.customer_details?.email;
-  const summary = isSplit ? await loadSplitSummary(session) : summaryOf(session);
+  const summary = isSplit ? (split?.summary ?? null) : summaryOf(session);
   const items = summary?.items ?? [];
   const rows: [string, string][] = summary
     ? [
@@ -140,12 +164,12 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         <p className="eyebrow mb-3">{paid ? "Order confirmed" : "Order received"}</p>
         <h1 className="text-3xl font-bold text-brand-navy mb-4">Thank you for your order</h1>
         <p className="text-slate-600 mb-8">
-          {isSplit
-            ? "Both cards are approved."
+          {wording
+            ? wording.message
             : paid
               ? "Your payment went through."
               : "Payment processing — bank transfers take a few business days. We'll start on your order as soon as it clears."}
-          {email ? ` A receipt is on its way to ${email}.` : ""}
+          {email && (!wording || paid) ? ` A receipt is on its way to ${email}.` : ""}
         </p>
 
         {summary && (

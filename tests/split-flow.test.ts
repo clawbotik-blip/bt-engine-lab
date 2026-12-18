@@ -24,7 +24,8 @@ async function heldFirstPayment() {
   });
   await mem.store.setPart1Session(split.id, "cs_part1");
   fake.addIntent("pi_1", 274469, { brand: "visa", last4: "4242" });
-  const deps: SplitDeps = { store: mem.store, stripe: fake.stripe, siteUrl: "https://shop.test" };
+  const clock = { now: HELD_AT };
+  const deps: SplitDeps = { store: mem.store, stripe: fake.stripe, siteUrl: "https://shop.test", now: () => clock.now };
   const session = (overrides: Record<string, unknown> = {}) =>
     ({
       id: "cs_part1",
@@ -41,7 +42,10 @@ async function heldFirstPayment() {
       metadata: { split: split.id, part: "1", hasFreight: "false" },
       ...overrides,
     }) as unknown as Stripe.Checkout.Session;
-  return { mem, fake, deps, split, session };
+  const minutesLater = (minutes: number) => {
+    clock.now = new Date(HELD_AT.getTime() + minutes * 60_000);
+  };
+  return { mem, fake, deps, split, session, minutesLater };
 }
 
 describe("ensureSecondSession", () => {
@@ -55,7 +59,13 @@ describe("ensureSecondSession", () => {
     const result = await ensureSecondSession(ctx.session(), ctx.deps);
 
     expect(result?.url).toBe("https://checkout.stripe.test/c/cs_part2_1");
-    expect(ctx.fake.api.customers.update).toHaveBeenCalledWith("cus_1", { shipping: SHIPPING });
+    // Stripe is sent only the address fields that have a value.
+    expect(ctx.fake.api.customers.update).toHaveBeenCalledWith("cus_1", {
+      shipping: {
+        name: "Receiving Dock",
+        address: { line1: "1 Lab Way", city: "LA", state: "CA", postal_code: "90001", country: "US" },
+      },
+    });
     expect(ctx.fake.api.customers.update.mock.invocationCallOrder[0]).toBeLessThan(
       ctx.fake.api.checkout.sessions.create.mock.invocationCallOrder[0],
     );
@@ -136,6 +146,59 @@ describe("ensureSecondSession", () => {
     await expect(ensureSecondSession(ctx.session(), ctx.deps)).rejects.toThrow("stripe down");
     const retry = await ensureSecondSession(ctx.session(), ctx.deps);
     expect(retry?.url).toBe("https://checkout.stripe.test/c/cs_part2_1");
+  });
+
+  it("can still open payment 2 minutes later, after Stripe failed at first", async () => {
+    const create = vi.mocked(ctx.fake.api.checkout.sessions.create);
+    create.mockRejectedValueOnce(new Error("stripe down"));
+    await expect(ensureSecondSession(ctx.session(), ctx.deps)).rejects.toThrow("stripe down");
+
+    ctx.minutesLater(5);
+    const retry = await ensureSecondSession(ctx.session(), ctx.deps);
+    expect(retry?.url).toBe("https://checkout.stripe.test/c/cs_part2_1");
+
+    // Stripe refuses a page that expires less than 30 minutes after it is
+    // made, and replays a failure for a repeated key: both must be fresh.
+    const [, [params, options]] = create.mock.calls as unknown as [unknown, [{ expires_at: number }, { idempotencyKey: string }]];
+    const nowSeconds = HELD_AT.getTime() / 1000 + 5 * 60;
+    expect(params.expires_at).toBeGreaterThanOrEqual(nowSeconds + 30 * 60 + 30);
+    expect(params.expires_at).toBeLessThanOrEqual(nowSeconds + 33 * 60);
+    expect(options.idempotencyKey).not.toBe((create.mock.calls[0][1] as { idempotencyKey: string }).idempotencyKey);
+  });
+
+  it("keeps the first payment 2 page if two were opened, and closes the other", async () => {
+    const create = vi.mocked(ctx.fake.api.checkout.sessions.create);
+    const real = create.getMockImplementation() as unknown as (params: unknown, options: unknown) => Promise<never>;
+    create.mockImplementationOnce(async (params, options) => {
+      // Another caller gets its page saved while this one is still asking Stripe.
+      ctx.fake.addSession({ id: "cs_other", status: "open" });
+      await ctx.mem.store.setPart2Session(ctx.split.id, { sessionId: "cs_other", url: "https://checkout.stripe.test/c/cs_other" });
+      return real(params, options);
+    });
+
+    const result = await ensureSecondSession(ctx.session(), ctx.deps);
+
+    expect(result?.url).toBe("https://checkout.stripe.test/c/cs_other");
+    expect((await ctx.mem.store.get(ctx.split.id))?.part2SessionId).toBe("cs_other");
+    expect(ctx.fake.sessions.get("cs_part2_2")?.status).toBe("expired");
+  });
+
+  it("releases the first card rather than send the buyer to a payment 2 page that has expired", async () => {
+    const first = await ensureSecondSession(ctx.session(), ctx.deps);
+    ctx.fake.sessions.get(first!.split.part2SessionId!)!.status = "expired";
+
+    expect(await ensureSecondSession(ctx.session(), ctx.deps)).toBeNull();
+    expect((await ctx.mem.store.get(ctx.split.id))?.status).toBe("cancelled");
+    expect(ctx.fake.intents.get("pi_1")?.status).toBe("canceled");
+  });
+
+  it("sends a buyer whose second card is already approved to the confirmation, not back to pay again", async () => {
+    const first = await ensureSecondSession(ctx.session(), ctx.deps);
+    ctx.fake.sessions.get(first!.split.part2SessionId!)!.status = "complete";
+
+    const again = await ensureSecondSession(ctx.session(), ctx.deps);
+    expect(again?.url).toBe(`https://shop.test/checkout/success?session_id=${first!.split.part2SessionId}`);
+    expect(ctx.fake.intents.get("pi_1")?.status).toBe("requires_capture");
   });
 });
 
@@ -223,6 +286,22 @@ describe("handleSplitEvent", () => {
       expect(create).not.toHaveBeenCalled();
       expect(ctx.orders.orders.size).toBe(1);
       expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
+    });
+
+    it("gives up and releases the first card when payment 2 still cannot be opened ten minutes on", async () => {
+      const fresh = await heldFirstPayment();
+      const deps: SplitEventDeps = { ...fresh.deps, orders: ctx.orders.store, mailer: ctx.mailer };
+      vi.mocked(fresh.fake.api.checkout.sessions.create).mockRejectedValue(new Error("stripe refuses"));
+      const evt = event("checkout.session.completed", "evt_1", fresh.session());
+
+      // Soon after the hold Stripe is asked to deliver again.
+      await expect(handleSplitEvent(evt, deps)).rejects.toThrow("stripe refuses");
+      expect(fresh.fake.intents.get("pi_1")?.status).toBe("requires_capture");
+
+      fresh.minutesLater(11);
+      expect(await handleSplitEvent(evt, deps)).toEqual({ handled: true });
+      expect(fresh.fake.intents.get("pi_1")?.status).toBe("canceled");
+      expect((await fresh.mem.store.get(fresh.split.id))?.status).toBe("cancelled");
     });
 
     it("releases the first card if the split was cancelled before the payment was confirmed", async () => {
@@ -316,7 +395,11 @@ describe("handleSplitEvent", () => {
       expect(ctx.orders.orders.size).toBe(0);
       expect(ctx.mailer.orderPaid).not.toHaveBeenCalled();
       expect(ctx.mailer.splitNeedsAttention).toHaveBeenCalledTimes(1);
-      expect(ctx.mailer.splitNeedsAttention.mock.calls[0][0]).toMatchObject({ id: ctx.split.id, part1PaymentId: "pi_1" });
+      expect(ctx.mailer.splitNeedsAttention.mock.calls[0][0]).toMatchObject({
+        id: ctx.split.id,
+        part1PaymentId: "pi_1",
+        part2PaymentId: "pi_2",
+      });
 
       ctx.fake.allowCaptureOf("pi_2");
       await handleSplitEvent(evt, ctx.deps);
@@ -324,6 +407,19 @@ describe("handleSplitEvent", () => {
       expect(ctx.orders.orders.size).toBe(1);
       expect(ctx.mailer.orderPaid).toHaveBeenCalledTimes(1);
       expect(ctx.fake.api.paymentIntents.capture.mock.calls.filter(([id]) => id === "pi_1")).toHaveLength(1);
+    });
+
+    it("alerts the owner on a later delivery if the alert could not be sent the first time", async () => {
+      ctx.fake.failCaptureOf("pi_2");
+      ctx.mailer.splitNeedsAttention.mockRejectedValueOnce(new Error("email down"));
+      const evt = event("checkout.session.completed", "evt_2", ctx.part2());
+
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+      await expect(handleSplitEvent(evt, ctx.deps)).rejects.toThrow();
+
+      // Failed once, sent once, and not sent a third time.
+      expect(ctx.mailer.splitNeedsAttention).toHaveBeenCalledTimes(2);
     });
 
     it("charges neither card when the buyer cancelled in another tab and then paid", async () => {

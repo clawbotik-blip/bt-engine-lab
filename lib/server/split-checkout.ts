@@ -108,7 +108,10 @@ export function buildSplitPart1Params(
  * It collects no shipping address, so it is taxed at the address already saved
  * on that customer and the buyer cannot send the two halves to different places.
  */
-export function buildSplitPart2Params(split: SplitRecord, opts: { siteUrl: string }): Stripe.Checkout.SessionCreateParams {
+export function buildSplitPart2Params(
+  split: SplitRecord,
+  opts: { siteUrl: string; expiresAt?: number },
+): Stripe.Checkout.SessionCreateParams {
   if (!split.heldAt || !split.stripeCustomerId) {
     throw new Error(`Split ${split.id} has no held first payment`);
   }
@@ -120,8 +123,9 @@ export function buildSplitPart2Params(split: SplitRecord, opts: { siteUrl: strin
     customer_update: { address: "auto", name: "auto" },
     custom_text: { submit: { message: SPLIT_PART2_SUBMIT_NOTICE } },
     // Fixed from the moment of the hold, so the redirect and the webhook ask
-    // Stripe for the identical session and its idempotency key holds.
-    expires_at: Math.floor(split.heldAt.getTime() / 1000) + SPLIT_SECOND_SESSION_SECONDS,
+    // Stripe for the identical session and its idempotency key holds. A later
+    // retry passes its own expiry, since Stripe wants at least 30 minutes.
+    expires_at: opts.expiresAt ?? Math.floor(split.heldAt.getTime() / 1000) + SPLIT_SECOND_SESSION_SECONDS,
     success_url: `${opts.siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${opts.siteUrl}/checkout/split/${split.id}`,
   };
