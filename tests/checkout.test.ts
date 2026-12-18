@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Purchasable } from "@/lib/purchasable";
-import { getPurchasable } from "@/lib/purchasable";
+import { getPurchasable, listPurchasable } from "@/lib/purchasable";
 import { FREIGHT_NOTICE, FREIGHT_SHIPPING_OPTION_NAME, NO_STRIPE_MESSAGE } from "@/lib/store-copy";
 
 const stripeMock = vi.hoisted(() => ({
@@ -20,6 +20,18 @@ vi.mock("@/lib/server/stripe", () => ({
   isLiveStripeKey: () => false,
 }));
 
+/** The database and split store the route would use; null database means "not configured". */
+const splitMock = vi.hoisted(() => ({
+  db: null as object | null,
+  mem: null as null | ReturnType<typeof import("./stubs/split-memory").memorySplitStore>,
+}));
+
+vi.mock("@/lib/server/db", () => ({ getDb: () => splitMock.db }));
+vi.mock("@/lib/server/split-store", () => ({ prismaSplitStore: () => splitMock.mem!.store }));
+
+import { memorySplitStore } from "./stubs/split-memory";
+import { SPLIT_REASON_MESSAGE } from "@/lib/split";
+import { SPLIT_UNAVAILABLE_MESSAGE } from "@/lib/store-copy";
 import { buildSessionParams, checkCart, checkoutRequestSchema } from "@/lib/server/checkout";
 import { POST } from "@/app/api/checkout/route";
 
@@ -66,8 +78,17 @@ describe("checkoutRequestSchema", () => {
     ["an empty SKU", { items: [{ sku: "", quantity: 1 }] }],
     ["more than 50 lines", { items: Array.from({ length: 51 }, () => ({ sku: "BTE-CLT-INC-0002", quantity: 1 })) }],
     ["a missing items list", {}],
+    ["a split amount that is not whole cents", { ...valid, split: { firstCardCents: 1.5 } }],
+    ["a split amount sent as text", { ...valid, split: { firstCardCents: "250000" } }],
+    ["a negative split amount", { ...valid, split: { firstCardCents: -1 } }],
+    ["a split with an extra field", { ...valid, split: { firstCardCents: 5000, secondCardCents: 1 } }],
+    ["an empty split", { ...valid, split: {} }],
   ])("rejects %s", (_name, body) => {
     expect(checkoutRequestSchema.safeParse(body).success).toBe(false);
+  });
+
+  it("accepts the amount for the first card of a split", () => {
+    expect(checkoutRequestSchema.safeParse({ ...valid, split: { firstCardCents: 250000 } }).success).toBe(true);
   });
 });
 
@@ -334,5 +355,102 @@ describe("POST /api/checkout", () => {
     stripeMock.client!.checkout.sessions.create.mockResolvedValue({ url: null });
     const response = await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 1 }] }));
     expect(response.status).toBe(502);
+  });
+});
+
+describe("POST /api/checkout with a split across two cards", () => {
+  const ITEMS = [{ sku: "BTE-CLT-INC-0002", quantity: 1 }];
+  let create: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    create = vi.fn().mockResolvedValue({ id: "cs_part1", url: "https://checkout.stripe.test/c/part1" });
+    stripeMock.client = { checkout: { sessions: { create } } };
+    pricesFile.prices = {};
+    splitMock.db = {};
+    splitMock.mem = memorySplitStore();
+    vi.unstubAllEnvs();
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://shop.test");
+    vi.stubEnv("SPLIT_PAYMENT_ENABLED", "true");
+  });
+
+  it("starts payment 1 of 2 and remembers the order as the server priced it", async () => {
+    const response = await POST(post({ items: ITEMS, split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ url: "https://checkout.stripe.test/c/part1" });
+
+    const [row] = [...splitMock.mem!.rows.values()];
+    expect(row).toMatchObject({
+      items: [{ sku: SCO2W.sku, name: SCO2W.name, quantity: 1, unitAmount: 418800 }],
+      subtotal: 418800,
+      firstCardCents: 250000,
+      hasFreight: false,
+      status: "started",
+      part1SessionId: "cs_part1",
+    });
+
+    expect(create).toHaveBeenCalledTimes(1);
+    const params = create.mock.calls[0][0];
+    expect(params.metadata).toEqual({ split: row.id, part: "1", hasFreight: "false" });
+    expect(params.line_items[0].price_data.unit_amount).toBe(250000);
+    expect(params.payment_intent_data.capture_method).toBe("manual");
+  });
+
+  it("refuses a split while the feature is switched off, even if the browser asks", async () => {
+    vi.stubEnv("SPLIT_PAYMENT_ENABLED", "");
+    const response = await POST(post({ items: ITEMS, split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: SPLIT_UNAVAILABLE_MESSAGE });
+    expect(create).not.toHaveBeenCalled();
+    expect(splitMock.mem!.rows.size).toBe(0);
+  });
+
+  it("refuses a split when there is no database to track it", async () => {
+    splitMock.db = null;
+    const response = await POST(post({ items: ITEMS, split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(400);
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [4999, SPLIT_REASON_MESSAGE.first_too_small],
+    [418800 - 4999, SPLIT_REASON_MESSAGE.second_too_small],
+    [418800, SPLIT_REASON_MESSAGE.second_too_small],
+    [9999999, SPLIT_REASON_MESSAGE.second_too_small],
+  ])("refuses %i cents on the first card and says why", async (firstCardCents, message) => {
+    const response = await POST(post({ items: ITEMS, split: { firstCardCents } }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: message });
+    expect(create).not.toHaveBeenCalled();
+    expect(splitMock.mem!.rows.size).toBe(0);
+  });
+
+  it("checks the split against the cart as it is now, not as the browser last saw it", async () => {
+    // The buyer chose $2,500 of a larger cart, then emptied most of it in another tab.
+    const cheaper = listPurchasable().find((p) => p.price >= 10000 && p.price < 250000)!;
+    const response = await POST(post({ items: [{ sku: cheaper.sku, quantity: 1 }], split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(400);
+    expect(create).not.toHaveBeenCalled();
+    expect(splitMock.mem!.rows.size).toBe(0);
+  });
+
+  it("fails a split cart with an item that can't be bought online like any other cart", async () => {
+    const response = await POST(post({ items: [...ITEMS, { sku: QUOTE_ONLY, quantity: 1 }], split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(400);
+    expect(await response.json()).toMatchObject({ invalidSkus: [QUOTE_ONLY] });
+    expect(splitMock.mem!.rows.size).toBe(0);
+  });
+
+  it("leaves an ordinary checkout exactly as it was when the feature is on", async () => {
+    await POST(post({ items: [{ sku: "BTE-CLT-INC-0002", quantity: 2 }] }));
+    expect(create.mock.calls[0][0]).toEqual(buildSessionParams([{ item: SCO2W, quantity: 2 }], OPTS));
+    expect(splitMock.mem!.rows.size).toBe(0);
+  });
+
+  it("hides Stripe's error details from the browser", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    create.mockRejectedValue(new Error("secret detail"));
+    const response = await POST(post({ items: ITEMS, split: { firstCardCents: 250000 } }));
+    expect(response.status).toBe(502);
+    expect(JSON.stringify(await response.json())).not.toContain("secret detail");
   });
 });
