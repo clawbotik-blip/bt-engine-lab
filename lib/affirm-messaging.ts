@@ -22,6 +22,16 @@ export function affirmAmountFor(prices: number[]): number | null {
   return lowest >= AFFIRM_MIN_CENTS && lowest <= AFFIRM_MAX_CENTS ? lowest : null;
 }
 
+/**
+ * The amount in cents for the cart's Affirm message: the total the cart shows,
+ * which leaves shipping out when freight is billed separately. Null for an
+ * empty cart or a total Affirm would not finance.
+ */
+export function affirmCartAmount(cart: { subtotal: number; shipping: number; hasFreight: boolean }): number | null {
+  if (cart.subtotal <= 0) return null;
+  return affirmAmountFor([cart.hasFreight ? cart.subtotal : cart.subtotal + cart.shipping]);
+}
+
 /** The amount in cents for a product's Affirm message; null for quote-only products. */
 export function affirmMessageAmount(product: Product): number | null {
   return affirmAmountFor(purchasablesFor(product).map((item) => item.price));

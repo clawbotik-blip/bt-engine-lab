@@ -38,7 +38,8 @@ function loadStripeJs(): Promise<void> {
 }
 
 /**
- * Affirm's pay-over-time message for a price, under it on a product page. The
+ * Affirm's pay-over-time message for an amount: under the price on a product page and
+ * under the total in the cart. The
  * wording, the figures and the "learn more" window are Stripe's and Affirm's.
  * Shows nothing until Stripe has something to say, and nothing at all without
  * a publishable key, if Stripe.js is blocked, or if Affirm has no plan for the

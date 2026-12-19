@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { AFFIRM_MAX_CENTS, AFFIRM_MIN_CENTS, affirmAmountFor, affirmMessageAmount } from "@/lib/affirm-messaging";
+import {
+  AFFIRM_MAX_CENTS,
+  AFFIRM_MIN_CENTS,
+  affirmAmountFor,
+  affirmCartAmount,
+  affirmMessageAmount,
+} from "@/lib/affirm-messaging";
 import { getProductBySlug, products, type Product } from "@/lib/products";
 import { isBuyable, purchasablesFor } from "@/lib/purchasable";
 
@@ -48,5 +54,26 @@ describe("affirmMessageAmount", () => {
     const quoteOnly = products.find((product) => !isBuyable(product));
     if (!quoteOnly) throw new Error("no quote-only product in the catalog");
     expect(affirmMessageAmount(quoteOnly)).toBeNull();
+  });
+});
+
+describe("affirmCartAmount", () => {
+  it("is the total the cart shows: subtotal plus parcel shipping", () => {
+    expect(affirmCartAmount({ subtotal: 350000, shipping: 4500, hasFreight: false })).toBe(354500);
+  });
+
+  it("leaves shipping out when freight is billed separately, as the cart's total does", () => {
+    expect(affirmCartAmount({ subtotal: 418800, shipping: 35000, hasFreight: true })).toBe(418800);
+  });
+
+  it("is nothing for an empty cart", () => {
+    expect(affirmCartAmount({ subtotal: 0, shipping: 0, hasFreight: false })).toBeNull();
+  });
+
+  it("is nothing outside $50 to $30,000", () => {
+    expect(affirmCartAmount({ subtotal: 400, shipping: 4500, hasFreight: false })).toBeNull();
+    expect(affirmCartAmount({ subtotal: 500, shipping: 4500, hasFreight: false })).toBe(5000);
+    expect(affirmCartAmount({ subtotal: 2995500, shipping: 4500, hasFreight: false })).toBe(3000000);
+    expect(affirmCartAmount({ subtotal: 2995501, shipping: 4500, hasFreight: false })).toBeNull();
   });
 });
