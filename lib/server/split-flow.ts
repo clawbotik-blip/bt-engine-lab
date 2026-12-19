@@ -133,11 +133,21 @@ export interface SplitEventDeps extends SplitDeps {
   mailer: Mailer;
 }
 
-/** Releases a held payment. A payment in any other state is left as it is. */
+/**
+ * Releases a held payment. A payment in any other state is left as it is.
+ * The buyer's cancel and Stripe's "expired" event can both get here at once;
+ * whichever loses finds the hold already released, which is the outcome wanted.
+ */
 async function releaseHold(stripe: Stripe, paymentId: string | null): Promise<void> {
   if (!paymentId) return;
   const payment = await stripe.paymentIntents.retrieve(paymentId);
-  if (payment.status === "requires_capture") await stripe.paymentIntents.cancel(paymentId);
+  if (payment.status !== "requires_capture") return;
+  try {
+    await stripe.paymentIntents.cancel(paymentId);
+  } catch (error) {
+    const now = await stripe.paymentIntents.retrieve(paymentId);
+    if (now.status !== "canceled") throw error;
+  }
 }
 
 /** Emails the owner about a split that needs a person, at most once per split. */

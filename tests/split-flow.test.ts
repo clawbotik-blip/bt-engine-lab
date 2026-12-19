@@ -487,6 +487,19 @@ describe("handleSplitEvent", () => {
       expect(ctx.statusOf("pi_1")).toBe("canceled");
     });
 
+    it("succeeds when the buyer's cancel released the hold a moment earlier", async () => {
+      // The cancel button and this event race: both read the payment as held,
+      // the button cancels first, and Stripe then refuses the second cancel.
+      vi.mocked(ctx.fake.api.paymentIntents.cancel).mockImplementationOnce(async (id: string) => {
+        ctx.fake.intents.get(id)!.status = "canceled";
+        throw new Error("You cannot cancel this PaymentIntent because it has a status of canceled.");
+      });
+      const evt = event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired", payment_intent: null }));
+      expect(await handleSplitEvent(evt, ctx.deps)).toEqual({ handled: true });
+      expect(ctx.statusOf("pi_1")).toBe("canceled");
+      expect((await ctx.row()).status).toBe("cancelled");
+    });
+
     it("leaves a paid order alone", async () => {
       await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
       await handleSplitEvent(event("checkout.session.expired", "evt_x", ctx.part2({ status: "expired" })), ctx.deps);
