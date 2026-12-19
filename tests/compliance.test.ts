@@ -86,6 +86,8 @@ describe("policies", () => {
     expect(text).toMatch(/Stripe/);
     expect(text).toMatch(/card number/i);
     expect(text).toMatch(/cookies/i);
+    // Stripe's script shows the Affirm message on product pages, before checkout.
+    expect(text).toMatch(/Stripe[^.]*script[^.]*product pages/i);
     expect(text).toMatch(/California Consumer Privacy Act|CCPA/);
     expect(text).toMatch(/do not sell/i);
     expect(text).toContain(BUSINESS.phoneDisplay);
