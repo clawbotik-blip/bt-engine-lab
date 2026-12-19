@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import AffirmMessage from "@/components/AffirmMessage";
 import { useCart } from "@/components/cart/CartProvider";
 import SplitPaymentForm from "@/components/cart/SplitPaymentForm";
+import { affirmCartAmount } from "@/lib/affirm-messaging";
 import { MAX_QTY } from "@/lib/cart";
 import { formatCents, getPurchasable } from "@/lib/purchasable";
 import { CHECKOUT_AGREEMENT, FREIGHT_NOTICE, PAYMENT_METHODS_NOTICE, TAX_EXEMPT_NOTICE, TAX_NOTICE } from "@/lib/store-copy";
@@ -13,6 +15,7 @@ export default function CartDrawer() {
   const { lines, subtotal, shipping, hasFreight, isOpen, close, setQuantity, remove, checkout, error, pending } = useCart();
   const reduceMotion = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
+  const affirmAmount = affirmCartAmount({ subtotal, shipping, hasFreight });
 
   // While open: Escape closes, focus moves into the drawer and returns on close.
   useEffect(() => {
@@ -172,6 +175,7 @@ export default function CartDrawer() {
                       </dd>
                     </div>
                   </dl>
+                  {affirmAmount !== null && <AffirmMessage amountCents={affirmAmount} className="min-h-[45px]" />}
                   <p className="text-xs text-slate-500">{TAX_NOTICE}</p>
                   {hasFreight && <p className="text-xs text-slate-500">{FREIGHT_NOTICE}</p>}
                   {error && (
