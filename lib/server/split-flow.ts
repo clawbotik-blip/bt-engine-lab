@@ -151,10 +151,12 @@ async function alertOnce(deps: SplitEventDeps, split: SplitRecord, detail: strin
   await deps.store.markAlerted(split.id);
 }
 
-function cardOf(payment: Stripe.PaymentIntent): { brand: string | null; last4: string | null } {
+/** What a payment was made with: the card's brand and last four digits, or "affirm" and no digits. */
+function methodOf(payment: Stripe.PaymentIntent): { brand: string | null; last4: string | null } {
   const charge = payment.latest_charge;
-  const card = charge && typeof charge === "object" ? charge.payment_method_details?.card : null;
-  return { brand: card?.brand ?? null, last4: card?.last4 ?? null };
+  const details = charge && typeof charge === "object" ? charge.payment_method_details : null;
+  if (details?.type === "affirm") return { brand: "affirm", last4: null };
+  return { brand: details?.card?.brand ?? null, last4: details?.card?.last4 ?? null };
 }
 
 /**
@@ -171,7 +173,7 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
   if (split.status === "cancelled") {
     // Cancelled (another tab, or the page expired) yet this card was approved.
     await releaseHold(deps.stripe, secondPaymentId);
-    await alertOnce(deps, split, "The second card was approved after the order was cancelled. Its hold has been released; neither card was charged.");
+    await alertOnce(deps, split, "The second payment was approved after the order was cancelled. Its hold has been released; neither payment was charged.");
     return;
   }
 
@@ -194,7 +196,7 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
     // The first hold is gone, so the second card must not be charged alone.
     await releaseHold(deps.stripe, secondPaymentId);
     await deps.store.transition(split.id, ["first_held"], "cancelled");
-    await alertOnce(deps, split, "The first card's hold was released before the second card was approved. Neither card was charged.");
+    await alertOnce(deps, split, "The first payment's hold was released before the second payment was approved. Neither payment was charged.");
     return;
   }
 
@@ -207,7 +209,7 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
   } catch (err) {
     const now = await Promise.all(ids.map((id) => deps.stripe.paymentIntents.retrieve(id)));
     if (now.some((p) => p.status === "succeeded")) {
-      await alertOnce(deps, split, `One card has been charged and the other has not: ${err instanceof Error ? err.message : String(err)}`);
+      await alertOnce(deps, split, `One payment has been charged and the other has not: ${err instanceof Error ? err.message : String(err)}`);
     }
     throw err;
   }
@@ -220,7 +222,7 @@ async function finalize(event: Stripe.Event, second: Stripe.Checkout.Session, sp
     sessionId: session.id,
     paymentIntentId: payment.id,
     amount: session.amount_total ?? payment.amount,
-    ...cardOf(payment),
+    ...methodOf(payment),
   });
   const input: OrderInput = {
     stripeSessionId: second.id,

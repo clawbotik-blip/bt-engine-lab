@@ -5,7 +5,7 @@ interface FakeIntent {
   id: string;
   status: string;
   amount: number;
-  latest_charge: { payment_method_details: { card: { brand: string; last4: string } } } | null;
+  latest_charge: { payment_method_details: { type: string; card?: { brand: string; last4: string }; affirm?: object } } | null;
 }
 
 /**
@@ -76,8 +76,9 @@ export function fakeSplitStripe() {
     intents,
     sessions,
     /** Adds a payment in the given state (default: authorised and held). */
-    addIntent(id: string, amount: number, card: { brand: string; last4: string }, status = "requires_capture") {
-      intents.set(id, { id, status, amount, latest_charge: { payment_method_details: { card } } });
+    addIntent(id: string, amount: number, method: { brand: string; last4: string } | "affirm", status = "requires_capture") {
+      const details = method === "affirm" ? { type: "affirm", affirm: {} } : { type: "card", card: method };
+      intents.set(id, { id, status, amount, latest_charge: { payment_method_details: details } });
     },
     addSession(session: Record<string, unknown> & { id: string }) {
       sessions.set(session.id, session);

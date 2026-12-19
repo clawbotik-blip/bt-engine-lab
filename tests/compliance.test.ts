@@ -186,11 +186,12 @@ describe("split payment wording", () => {
     vi.resetModules();
     vi.stubEnv("SPLIT_PAYMENT_ENABLED", "");
     const off = await import("@/lib/policies");
-    expect(textOf(off.termsOfSale)).not.toMatch(/two credit cards/i);
+    expect(textOf(off.termsOfSale)).not.toMatch(/two payments/i);
   });
 
-  it("promises that neither card is charged unless both are approved", () => {
-    expect(SPLIT_PAYMENT_NOTICE).toMatch(/two credit cards/);
-    expect(SPLIT_PAYMENT_NOTICE).toMatch(/neither card is charged unless both are approved/i);
+  it("promises that neither payment is charged unless both are approved", () => {
+    expect(SPLIT_PAYMENT_NOTICE).toMatch(/two payments/);
+    expect(SPLIT_PAYMENT_NOTICE).toMatch(/credit card or with Affirm/);
+    expect(SPLIT_PAYMENT_NOTICE).toMatch(/neither payment is charged unless both are approved/i);
   });
 });

@@ -55,11 +55,11 @@ export default async function SplitCheckoutPage({ params }: Props) {
       <p className="eyebrow mb-4">Payment 2 of 2</p>
       <h1 className="text-3xl font-bold text-brand-navy mb-4">Your second payment isn&apos;t finished</h1>
       <p className="text-slate-500 mb-3 max-w-md">
-        No card has been charged. Your first card is on hold until you finish or cancel.
+        Nothing has been charged. Your first payment is on hold until you finish or cancel.
       </p>
       <p className="text-slate-500 mb-8 max-w-md">
-        {formatCents(split.subtotal - split.firstCardCents)} plus sales tax is still to be paid with your second card.
-        If you do nothing, the hold on your first card is released automatically within the hour.
+        {formatCents(split.subtotal - split.firstCardCents)} plus sales tax is still to be paid with your second payment.
+        If you do nothing, the hold on your first payment is released automatically within the hour.
       </p>
       <div className="flex flex-wrap justify-center gap-4 max-w-md">
         <a href={resumeUrl} className="btn-primary">

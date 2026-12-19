@@ -153,7 +153,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
         ["Subtotal", formatCents(summary.subtotal)],
         ["Shipping", hasFreight ? FREIGHT_SHIPPING_OPTION_NAME : formatCents(summary.shipping)],
         ["Sales tax", formatCents(summary.tax)],
-        ...(isSplit ? ([["Payment", "Split across two cards"]] as [string, string][]) : []),
+        ...(isSplit ? ([["Payment", "Split into two payments"]] as [string, string][]) : []),
       ]
     : [];
 

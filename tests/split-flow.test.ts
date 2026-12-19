@@ -353,6 +353,18 @@ describe("handleSplitEvent", () => {
       expect(await ctx.row()).toMatchObject({ status: "paid", part2PaymentId: "pi_2" });
     });
 
+    it("records a payment made with Affirm as Affirm, with no card number", async () => {
+      ctx.fake.addIntent("pi_2", 183486, "affirm");
+      await handleSplitEvent(event("checkout.session.completed", "evt_2", ctx.part2()), ctx.deps);
+
+      expect(ctx.statusOf("pi_1")).toBe("succeeded");
+      expect(ctx.statusOf("pi_2")).toBe("succeeded");
+      expect((await ctx.row()).payments).toMatchObject([
+        { paymentIntentId: "pi_1", brand: "visa", last4: "4242" },
+        { paymentIntentId: "pi_2", brand: "affirm", last4: null },
+      ]);
+    });
+
     it("stays one order, one email and one charge per card when Stripe delivers the event again", async () => {
       const evt = event("checkout.session.completed", "evt_2", ctx.part2());
       await handleSplitEvent(evt, ctx.deps);
