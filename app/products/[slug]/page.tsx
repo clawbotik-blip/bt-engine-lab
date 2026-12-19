@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import AffirmMessage from "@/components/AffirmMessage";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
+import { affirmMessageAmount } from "@/lib/affirm-messaging";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, formatCents, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
@@ -42,6 +44,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
   // What can be bought online from this page (see lib/purchasable.ts).
   const buyable = isBuyable(product);
+  const affirmAmount = affirmMessageAmount(product);
   const hasVariants = (product.variants?.length ?? 0) > 0;
   const ownItem = getPurchasable(product.sku);
   const singleItem = !hasVariants && ownItem?.productId === product.id ? ownItem : undefined;
@@ -128,6 +131,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   {displayPrice(product)} <span className="text-sm font-medium text-slate-500">USD</span>
                 </p>
               )}
+              {buyable && affirmAmount !== null && <AffirmMessage amountCents={affirmAmount} className="mb-4 min-h-7" />}
               {referencePrice && (
                 <p className="text-lg font-semibold text-slate-600 mb-4">
                   {referencePrice}

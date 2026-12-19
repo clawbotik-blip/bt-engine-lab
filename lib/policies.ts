@@ -214,7 +214,7 @@ export const privacyPolicy: PolicySection[] = [
   {
     heading: "Cookies and analytics",
     paragraphs: [
-      "This website does not use advertising cookies or third-party analytics. When you go to checkout, Stripe sets its own cookies on its page to process the payment and prevent fraud.",
+      "This website does not use advertising cookies or third-party analytics. Stripe, our payment processor, runs its script on product pages to show Affirm's pay-over-time message, and may set its own cookies there to provide that service and prevent fraud. When you go to checkout, Stripe sets its own cookies on its page to process the payment and prevent fraud.",
     ],
   },
   {
