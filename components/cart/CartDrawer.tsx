@@ -175,7 +175,7 @@ export default function CartDrawer() {
                       </dd>
                     </div>
                   </dl>
-                  {affirmAmount !== null && <AffirmMessage amountCents={affirmAmount} className="min-h-[45px]" />}
+                  {affirmAmount !== null && <AffirmMessage amountCents={affirmAmount} className="min-h-7" />}
                   <p className="text-xs text-slate-500">{TAX_NOTICE}</p>
                   {hasFreight && <p className="text-xs text-slate-500">{FREIGHT_NOTICE}</p>}
                   {error && (
