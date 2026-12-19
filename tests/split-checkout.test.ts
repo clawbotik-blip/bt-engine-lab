@@ -116,6 +116,10 @@ describe("buildSplitPart1Params", () => {
     expect(params.payment_intent_data).toEqual({ capture_method: "manual", metadata: { split: "split_1", part: "1" } });
   });
 
+  it("never shows Link, so its bank payment cannot stand in for a card", () => {
+    expect(params.wallet_options).toEqual({ link: { display: "never" } });
+  });
+
   it("is marked as part 1 of a split and never as an ordinary order", () => {
     expect(params.metadata).toEqual({ split: "split_1", part: "1", hasFreight: "false" });
     expect(params.metadata).not.toHaveProperty("cart");
@@ -195,6 +199,7 @@ describe("buildSplitPart2Params", () => {
       billing_address_collection: "required",
       allow_promotion_codes: false,
       allowed_payment_method_types: ["card"],
+      wallet_options: { link: { display: "never" } },
       payment_intent_data: { capture_method: "manual", metadata: { split: "split_1", part: "2" } },
       custom_text: { submit: { message: SPLIT_PART2_SUBMIT_NOTICE } },
       metadata: { split: "split_1", part: "2", hasFreight: "false" },

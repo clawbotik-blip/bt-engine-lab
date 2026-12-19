@@ -70,6 +70,9 @@ function partBase(split: SplitRecord, part: 1 | 2) {
     billing_address_collection: "required",
     allow_promotion_codes: false,
     allowed_payment_method_types: ["card"],
+    // Link rides along with cards and brings its own bank payment, which is
+    // not a card and cannot be relied on to hold. Keep it off these pages.
+    wallet_options: { link: { display: "never" } },
     payment_intent_data: { capture_method: "manual", metadata: tag },
     metadata: { ...tag, hasFreight: String(split.hasFreight) },
   } satisfies Partial<Stripe.Checkout.SessionCreateParams>;
