@@ -151,9 +151,11 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     phone_number_collection: { enabled: true },
     tax_id_collection: { enabled: true },
     allow_promotion_codes: false,
-    // Card and ACH only. This filters the methods enabled in the Stripe
-    // dashboard, so ACH must also be switched on there to be offered.
-    allowed_payment_method_types: ["card", "us_bank_account"],
+    // Card, ACH and Affirm only. This filters the methods enabled in the Stripe
+    // dashboard, so ACH and Affirm must also be switched on there to be
+    // offered. Stripe shows Affirm only on orders it can finance (US buyers,
+    // $50 to $30,000 on this account).
+    allowed_payment_method_types: ["card", "us_bank_account", "affirm"],
     consent_collection: { terms_of_service: "required" },
     custom_text: {
       terms_of_service_acceptance: { message: termsAcceptanceMessage(opts.siteUrl) },

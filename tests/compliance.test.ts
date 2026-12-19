@@ -127,7 +127,7 @@ describe("policy pages and links", () => {
   });
 
   it("names the accepted payment methods", () => {
-    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "ACH"]) {
+    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "ACH", "Affirm"]) {
       expect(PAYMENT_METHODS_NOTICE).toContain(method);
     }
   });

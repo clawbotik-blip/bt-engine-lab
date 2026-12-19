@@ -67,7 +67,7 @@ export const returnsPolicy: PolicySection[] = [
     heading: "Refunds",
     paragraphs: [
       `We issue refunds within ${POLICY.refundBusinessDays} business days of confirming a cancellation or receiving and inspecting a return.`,
-      "Refunds go back to the original payment method. A card refund usually appears on your statement within 5 to 10 business days after we issue it, depending on your bank. A refund for a US bank transfer (ACH) goes back to the same bank account and can take a few business days longer.",
+      "Refunds go back to the original payment method. A card refund usually appears on your statement within 5 to 10 business days after we issue it, depending on your bank. A refund for a US bank transfer (ACH) goes back to the same bank account and can take a few business days longer. A refund for an order paid with Affirm goes back to Affirm, which adjusts or cancels your loan.",
       "If a refund is reduced, for example by a restocking fee, we tell you the amount and the reason before we issue it.",
     ],
   },
