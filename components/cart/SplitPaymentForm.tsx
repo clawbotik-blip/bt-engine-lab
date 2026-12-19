@@ -31,7 +31,7 @@ export default function SplitPaymentForm() {
         onClick={() => setOpen(true)}
         className="block w-full text-center text-sm font-medium text-cyan-700 underline underline-offset-2 hover:text-brand-navy py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded"
       >
-        Pay with two cards
+        Split into two payments
       </button>
     );
   }
@@ -50,18 +50,18 @@ export default function SplitPaymentForm() {
   return (
     <form onSubmit={submit} className="rounded-lg border border-slate-200 p-4 space-y-3" noValidate>
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-brand-navy">Pay with two cards</h3>
+        <h3 className="text-sm font-semibold text-brand-navy">Split into two payments</h3>
         <button
           type="button"
           onClick={() => setOpen(false)}
           className="text-xs font-medium text-slate-500 underline underline-offset-2 hover:text-brand-navy"
         >
-          Use one card
+          Pay all at once
         </button>
       </div>
       <div className="flex items-center justify-between gap-4">
         <label htmlFor={inputId} className="text-sm text-slate-600">
-          Amount on first card
+          First payment
         </label>
         <div className="relative w-36">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400" aria-hidden="true">
@@ -86,7 +86,7 @@ export default function SplitPaymentForm() {
         </div>
       </div>
       <div className="flex items-baseline justify-between text-sm">
-        <span className="text-slate-600">Second card</span>
+        <span className="text-slate-600">Second payment</span>
         <span className="font-medium text-brand-navy tabular-nums" aria-live="polite">
           {split?.ok ? formatCents(split.secondCents) : "—"}
         </span>
@@ -100,7 +100,7 @@ export default function SplitPaymentForm() {
         </p>
       )}
       <button type="submit" disabled={pending} className="btn-primary w-full py-3 disabled:opacity-60 disabled:hover:translate-y-0">
-        {pending ? "Starting checkout…" : "Continue with two cards"}
+        {pending ? "Starting checkout…" : "Continue to payment 1 of 2"}
       </button>
       <p className="text-xs text-slate-500">{SPLIT_PAYMENT_NOTICE}</p>
     </form>

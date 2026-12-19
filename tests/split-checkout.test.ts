@@ -111,8 +111,8 @@ describe("buildSplitPart1Params", () => {
     ]);
   });
 
-  it("holds the card instead of charging it, and takes cards only", () => {
-    expect(params.allowed_payment_method_types).toEqual(["card"]);
+  it("holds the payment instead of charging it, and takes cards and Affirm only", () => {
+    expect(params.allowed_payment_method_types).toEqual(["card", "affirm"]);
     expect(params.payment_intent_data).toEqual({ capture_method: "manual", metadata: { split: "split_1", part: "1" } });
   });
 
@@ -198,7 +198,7 @@ describe("buildSplitPart2Params", () => {
       automatic_tax: { enabled: true },
       billing_address_collection: "required",
       allow_promotion_codes: false,
-      allowed_payment_method_types: ["card"],
+      allowed_payment_method_types: ["card", "affirm"],
       wallet_options: { link: { display: "never" } },
       payment_intent_data: { capture_method: "manual", metadata: { split: "split_1", part: "2" } },
       custom_text: { submit: { message: SPLIT_PART2_SUBMIT_NOTICE } },
@@ -208,6 +208,10 @@ describe("buildSplitPart2Params", () => {
       cancel_url: "https://shop.test/checkout/split/split_1",
     });
     expect(SPLIT_SECOND_SESSION_SECONDS).toBe(31 * 60);
+  });
+
+  it("gives the payment no shipping address, which Stripe refuses on a page that calculates tax", () => {
+    expect(params.payment_intent_data).not.toHaveProperty("shipping");
   });
 
   it("cannot be built before the first card is held", () => {

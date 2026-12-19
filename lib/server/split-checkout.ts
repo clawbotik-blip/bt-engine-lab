@@ -57,10 +57,11 @@ function partLineItem(split: SplitRecord, part: 1 | 2, amount: number): Stripe.C
 }
 
 /**
- * What both payment pages of a split share. Cards only, because a bank debit
- * cannot be held; and held rather than charged, so neither card is charged
- * until both are approved. The `split` metadata (and the absence of `cart`)
- * keeps ordinary order handling away from these sessions.
+ * What both payment pages of a split share. Cards and Affirm only, because
+ * both can be held and a bank debit cannot; and held rather than charged, so
+ * neither payment is charged until both are approved. Affirm must also be
+ * switched on in the Stripe dashboard to be offered. The `split` metadata (and
+ * the absence of `cart`) keeps ordinary order handling away from these sessions.
  */
 function partBase(split: SplitRecord, part: 1 | 2) {
   const tag = { split: split.id, part: String(part) };
@@ -69,9 +70,9 @@ function partBase(split: SplitRecord, part: 1 | 2) {
     automatic_tax: { enabled: true },
     billing_address_collection: "required",
     allow_promotion_codes: false,
-    allowed_payment_method_types: ["card"],
-    // Link rides along with cards and brings its own bank payment, which is
-    // not a card and cannot be relied on to hold. Keep it off these pages.
+    allowed_payment_method_types: ["card", "affirm"],
+    // Link rides along with cards and brings its own bank payment, which
+    // cannot be relied on to hold. Keep it off these pages.
     wallet_options: { link: { display: "never" } },
     payment_intent_data: { capture_method: "manual", metadata: tag },
     metadata: { ...tag, hasFreight: String(split.hasFreight) },
@@ -119,6 +120,8 @@ export function buildSplitPart2Params(
     throw new Error(`Split ${split.id} has no held first payment`);
   }
   return {
+    // The payment is given no shipping address of its own, though Affirm likes
+    // one: Stripe refuses it on a page that calculates tax automatically.
     ...partBase(split, 2),
     line_items: [partLineItem(split, 2, split.subtotal - split.firstCardCents)],
     customer: split.stripeCustomerId,

@@ -62,7 +62,7 @@ export default async function AdminOrdersPage() {
         <h1 className="text-3xl font-bold text-brand-navy mb-2">Orders</h1>
         <p className="text-sm text-slate-500 mb-8">
           The 200 most recent orders, newest first. Times are Pacific. Refunds and freight invoices are handled in the
-          Stripe dashboard. An order paid with two cards has two payments to refund there.
+          Stripe dashboard. An order split into two payments has two payments to refund there.
         </p>
 
         {result.state === "unconfigured" ? (
@@ -114,7 +114,7 @@ export default async function AdminOrdersPage() {
                       {formatCents(order.total)}
                       {order.payments.length > 1 && (
                         <div className="mt-1 text-xs font-normal text-slate-500">
-                          <div className="font-semibold text-slate-600">{order.payments.length} cards</div>
+                          <div className="font-semibold text-slate-600">{order.payments.length} payments</div>
                           {order.payments.map((payment) => (
                             <div key={payment.paymentIntentId}>
                               {payment.brand ?? "card"} {payment.last4 ? `••${payment.last4}` : ""} {formatCents(payment.amount)}

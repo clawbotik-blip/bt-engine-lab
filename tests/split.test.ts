@@ -79,7 +79,7 @@ describe("splitConfirmation", () => {
     expect(`${text.heading} ${text.message}`).not.toMatch(/thank you|confirmed|on its way/i);
   });
 
-  it("tells the buyer of a cancelled order that no card was charged", () => {
-    expect(splitConfirmation("cancelled").message).toMatch(/neither card (was|has been) charged/i);
+  it("tells the buyer of a cancelled order that neither payment was charged", () => {
+    expect(splitConfirmation("cancelled").message).toMatch(/neither payment (was|has been) charged/i);
   });
 });

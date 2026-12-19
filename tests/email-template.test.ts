@@ -153,7 +153,7 @@ describe("an order paid with two cards", () => {
     ["the sales email", renderSalesEmail(SPLIT_ORDER, "New paid order")],
   ])("lists each card and what it was charged in %s", (_name, email) => {
     for (const body of [email.text, email.html]) {
-      expect(body).toContain("Paid with two cards");
+      expect(body).toContain("Paid in two payments");
       expect(body).toContain("Visa ending 4242 — $2,744.69");
       expect(body).toContain("American Express ending 0005 — $1,186.62");
     }
@@ -175,6 +175,17 @@ describe("an order paid with two cards", () => {
     expect(email.text).toContain("Visa — $1,186.62");
   });
 
+  it("names a payment made with Affirm as Affirm", () => {
+    const email = renderBuyerEmail({
+      ...SPLIT_ORDER,
+      payments: [SPLIT_ORDER.payments[0], { sessionId: "cs_b", paymentIntentId: "pi_b", amount: 118662, brand: "affirm", last4: null }],
+    });
+    for (const body of [email.text, email.html]) {
+      expect(body).toContain("Visa ending 4242 — $2,744.69");
+      expect(body).toContain("Affirm — $1,186.62");
+    }
+  });
+
   it("gives the sales inbox both payment ids for refunds", () => {
     const email = renderSalesEmail(SPLIT_ORDER, "New paid order");
     for (const id of ["pi_a", "pi_b"]) {
@@ -187,7 +198,7 @@ describe("an order paid with two cards", () => {
     ["the buyer's email", renderBuyerEmail(ORDER)],
     ["the sales email", renderSalesEmail(ORDER, "New paid order")],
   ])("is not mentioned in %s for an order paid in one go", (_name, email) => {
-    expect(email.text).not.toMatch(/two cards/i);
-    expect(email.html).not.toMatch(/two cards/i);
+    expect(email.text).not.toMatch(/two payments/i);
+    expect(email.html).not.toMatch(/two payments/i);
   });
 });

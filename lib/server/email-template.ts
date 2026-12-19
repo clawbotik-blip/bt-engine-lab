@@ -91,7 +91,7 @@ function paymentLines(order: OrderRecord): string[] {
   });
 }
 
-const TWO_CARDS_TITLE = "Paid with two cards";
+const TWO_CARDS_TITLE = "Paid in two payments";
 
 /* ---------- plain text ---------- */
 

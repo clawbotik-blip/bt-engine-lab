@@ -29,10 +29,10 @@ export function checkSplit(subtotalCents: number, firstCardCents: number): Split
 }
 
 export const SPLIT_REASON_MESSAGE: Record<SplitRejection, string> = {
-  not_offered: "Orders under $100.00 can't be split across two cards.",
+  not_offered: "Orders under $100.00 can't be split into two payments.",
   not_whole_cents: "Enter an amount in dollars and cents, like 2500.00.",
-  first_too_small: "The first card must carry at least $50.00.",
-  second_too_small: "Leave at least $50.00 for the second card.",
+  first_too_small: "The first payment must be at least $50.00.",
+  second_too_small: "Leave at least $50.00 for the second payment.",
 };
 
 const DOLLARS = /^\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?$/;
@@ -74,7 +74,7 @@ export function splitConfirmation(status: "started" | "first_held" | "paid" | "c
         confirmed: true,
         eyebrow: "Order confirmed",
         heading: "Thank you for your order",
-        message: "Both cards have been charged.",
+        message: "Both payments have been charged.",
         totalLabel: "Total paid",
       };
     case "first_held":
@@ -82,7 +82,7 @@ export function splitConfirmation(status: "started" | "first_held" | "paid" | "c
         confirmed: true,
         eyebrow: "Order received",
         heading: "Thank you for your order",
-        message: "Both cards are approved and we are finalising your order. Your receipt will follow by email as soon as it is complete.",
+        message: "Both payments are approved and we are finalising your order. Your receipt will follow by email as soon as it is complete.",
         totalLabel: "Total",
       };
     case "cancelled":
@@ -91,7 +91,7 @@ export function splitConfirmation(status: "started" | "first_held" | "paid" | "c
         eyebrow: "Checkout",
         heading: "This order was cancelled",
         message:
-          "Neither card was charged. Any hold on your cards has been released; your bank may take a few days to stop showing it.",
+          "Neither payment was charged. Any hold has been released; your bank may take a few days to stop showing it.",
         totalLabel: "Total",
       };
     default:
@@ -100,7 +100,7 @@ export function splitConfirmation(status: "started" | "first_held" | "paid" | "c
         eyebrow: "Checkout",
         heading: "We're still checking this order",
         message:
-          "We could not find the details of this order yet. No card is charged until both payments are approved. Contact us if anything looks wrong.",
+          "We could not find the details of this order yet. Nothing is charged until both payments are approved. Contact us if anything looks wrong.",
         totalLabel: "Total",
       };
   }
