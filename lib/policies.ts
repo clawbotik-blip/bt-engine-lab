@@ -206,7 +206,7 @@ export const privacyPolicy: PolicySection[] = [
     bullets: [
       "Quote requests and contact messages: your name, email address, phone number, organization, job title, the products you ask about, and anything you write in the message.",
       "Orders: your name, email address, phone number, billing and shipping addresses, the items ordered, and a tax ID if you provide one.",
-      "Payment: card and bank details are entered on Stripe's checkout page and go to Stripe. We do not receive or store your full card number or bank account number. Stripe tells us whether the payment succeeded.",
+      "Payment: card and bank details are entered on Stripe's checkout page and go to Stripe. We do not receive or store your full card number or bank account number. Stripe tells us whether the payment succeeded. If you pay with Apple Pay or Google Pay on that page, Apple or Google provides your saved card under its own privacy policy, and Google may use data from the payment page for its own analytics.",
       "Your cart: the items in your cart are saved in your browser's local storage so they are still there when you come back. This stays on your device.",
       "Server logs: like most websites, our hosting provider records technical details of each request, such as IP address, browser type and the page requested.",
     ],
