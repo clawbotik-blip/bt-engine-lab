@@ -12,6 +12,7 @@ const quoteSchema = z.object({
   quantity:     z.string().optional(),
   timeline:     z.string().optional(),
   notes:        z.string().optional(),
+  financing:    z.boolean().optional(),
 });
 
 export async function POST(request: Request) {
@@ -23,7 +24,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Validation failed", details: result.error.issues }, { status: 400 });
     }
 
-    const data = result.data;
+    // `financingRequested` repeats the tick box in words, so it reads plainly
+    // in whatever email or sheet the webhook feeds.
+    const financing = result.data.financing ?? false;
+    const data = { ...result.data, financing, financingRequested: financing ? "Yes" : "No" };
 
     // Forward to webhook if configured
     const webhookUrl = process.env.QUOTE_WEBHOOK_URL;
