@@ -8,6 +8,7 @@ import ProductGallery from "@/components/ProductGallery";
 import QuoteForm from "@/components/QuoteForm";
 import AddToCartButton from "@/components/cart/AddToCartButton";
 import { affirmMessageAmount } from "@/lib/affirm-messaging";
+import { FINANCING_PRODUCT_LINK, FINANCING_PRODUCT_NOTICE, financingQuoteHref } from "@/lib/financing";
 import { isStudioPhoto } from "@/lib/photos";
 import { getProductBySlug, getRelatedProducts, products } from "@/lib/products";
 import { displayPrice, formatCents, getPurchasable, isBuyable, listPriceLabel, referencePriceLabel } from "@/lib/purchasable";
@@ -186,6 +187,15 @@ export default async function ProductDetailPage({ params }: Props) {
                   </p>
                 )}
                 {!buyable && <p>This item is sold by quote. Shipping is quoted with your price.</p>}
+                <p>
+                  {FINANCING_PRODUCT_NOTICE}{" "}
+                  <Link
+                    href={financingQuoteHref(product)}
+                    className="underline underline-offset-2 hover:text-brand-navy"
+                  >
+                    {FINANCING_PRODUCT_LINK}
+                  </Link>
+                </p>
                 <p>
                   <Link href="/legal/shipping" className="underline underline-offset-2 hover:text-brand-navy">
                     Shipping

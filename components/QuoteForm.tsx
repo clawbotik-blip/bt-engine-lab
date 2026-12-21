@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { z } from "zod";
+import { FINANCING_CHECKBOX_LABEL } from "@/lib/financing";
 
 const quoteSchema = z.object({
   firstName:     z.string().min(1, "First name is required"),
@@ -14,6 +16,7 @@ const quoteSchema = z.object({
   quantity:      z.string().optional(),
   timeline:      z.string().optional(),
   notes:         z.string().optional(),
+  financing:     z.boolean(),
 });
 
 type QuoteData = z.infer<typeof quoteSchema>;
@@ -22,10 +25,12 @@ type FieldErrors = Partial<Record<keyof QuoteData, string>>;
 interface Props {
   prefillProduct?: string;
   prefillSku?: string;
+  /** Start with the financing box ticked (the "Ask about financing" links). */
+  prefillFinancing?: boolean;
   compact?: boolean;
 }
 
-export default function QuoteForm({ prefillProduct = "", compact = false }: Props) {
+export default function QuoteForm({ prefillProduct = "", prefillFinancing = false, compact = false }: Props) {
   const [values, setValues]   = useState<QuoteData>({
     firstName:    "",
     lastName:     "",
@@ -37,6 +42,7 @@ export default function QuoteForm({ prefillProduct = "", compact = false }: Prop
     quantity:     "",
     timeline:     "",
     notes:        "",
+    financing:    prefillFinancing,
   });
   const [errors, setErrors]   = useState<FieldErrors>({});
   const [status, setStatus]   = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -162,6 +168,26 @@ export default function QuoteForm({ prefillProduct = "", compact = false }: Prop
             onChange={set("notes")}
           />
         </Field>
+
+        {/* Financing */}
+        <label htmlFor="financing" className="flex items-start gap-3 text-sm text-slate-700 cursor-pointer">
+          <input
+            id="financing"
+            type="checkbox"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-cyan-600 focus:ring-cyan-500"
+            checked={values.financing}
+            onChange={(e) => setValues((v) => ({ ...v, financing: e.target.checked }))}
+          />
+          <span>
+            {FINANCING_CHECKBOX_LABEL}
+            <span className="block text-xs text-slate-500">
+              We&apos;ll reply with the options available for your order.{" "}
+              <Link href="/financing" className="underline underline-offset-2 hover:text-brand-navy">
+                How financing works
+              </Link>
+            </span>
+          </span>
+        </label>
 
         {status === "error" && (
           <p role="alert" className="text-sm text-red-600">

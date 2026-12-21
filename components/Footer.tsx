@@ -20,6 +20,7 @@ const companyLinks = [
   { label: "Services",       href: "/services" },
   { label: "Contact",        href: "/contact" },
   { label: "Request a Quote",href: "/request-quote" },
+  { label: "Financing",      href: "/financing" },
 ];
 
 export default function Footer() {
