@@ -18,7 +18,7 @@ export const OUT_OF_STOCK_NOTICE = "Out of stock online";
 
 /** Shown in the footer, the cart and the Terms of Sale. Must match what Stripe Checkout offers. */
 export const PAYMENT_METHODS_NOTICE =
-  "We accept Visa, Mastercard, American Express, Discover and US bank transfer (ACH). Pay over time with Affirm on eligible orders.";
+  "We accept Visa, Mastercard, American Express, Discover and US bank transfer (ACH). Pay over time with Affirm or Sunbit on eligible orders.";
 
 /** Shown in the cart and the Terms of Sale. Describes paying one order in two payments. */
 export const SPLIT_PAYMENT_NOTICE =

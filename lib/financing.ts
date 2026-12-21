@@ -19,7 +19,7 @@ export const FINANCING_OPTIONS: FinancingOption[] = [
     title: "Pay over time with Affirm",
     summary: "Monthly payments on eligible online orders.",
     detail:
-      "Choose Affirm on the payment page at checkout. Affirm shows your plans and makes its decision there, and eligibility is up to Affirm. Look for the Affirm line under a product's price for an estimate.",
+      "Choose Affirm on the payment page at checkout. Affirm shows your plans and makes its decision there, and eligibility is up to Affirm. Look for the Affirm line under a product's price for an estimate. Sunbit monthly payments are also offered on the payment page for eligible orders, and eligibility is up to Sunbit.",
   },
   {
     id: "split",

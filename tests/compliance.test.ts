@@ -129,7 +129,7 @@ describe("policy pages and links", () => {
   });
 
   it("names the accepted payment methods", () => {
-    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "ACH", "Affirm"]) {
+    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "ACH", "Affirm", "Sunbit"]) {
       expect(PAYMENT_METHODS_NOTICE).toContain(method);
     }
   });
