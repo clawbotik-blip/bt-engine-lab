@@ -151,11 +151,12 @@ export function buildSessionParams(lines: CheckoutLine[], opts: SessionOptions):
     phone_number_collection: { enabled: true },
     tax_id_collection: { enabled: true },
     allow_promotion_codes: false,
-    // Card, ACH and Affirm only. This filters the methods enabled in the Stripe
-    // dashboard, so ACH and Affirm must also be switched on there to be
-    // offered. Stripe shows Affirm only on orders it can finance (US buyers,
-    // $50 to $30,000 on this account).
-    allowed_payment_method_types: ["card", "us_bank_account", "affirm"],
+    // Card, ACH, Affirm and Sunbit only. This filters the methods enabled in
+    // the Stripe dashboard, so ACH, Affirm and Sunbit must also be switched on
+    // there to be offered. Stripe shows the pay-over-time methods only on
+    // orders they can finance (US buyers; Affirm $50 to $30,000 on this
+    // account, Sunbit $60 to $19,999.99).
+    allowed_payment_method_types: ["card", "us_bank_account", "affirm", "sunbit"],
     consent_collection: { terms_of_service: "required" },
     custom_text: {
       terms_of_service_acceptance: { message: termsAcceptanceMessage(opts.siteUrl) },
