@@ -85,6 +85,9 @@ describe("policies", () => {
     expect(text).toMatch(/quote/i);
     expect(text).toMatch(/Stripe/);
     expect(text).toMatch(/card number/i);
+    // Wallets on Stripe's page hand the saved card to Apple or Google, and Google may use page data for analytics.
+    expect(text).toMatch(/Apple Pay or Google Pay/);
+    expect(text).toMatch(/Google may use[^.]*analytics/);
     expect(text).toMatch(/cookies/i);
     // Stripe's script shows the Affirm message on product pages and in the cart, before checkout.
     expect(text).toMatch(/Stripe[^.]*script[^.]*product pages and in the cart/i);
@@ -129,7 +132,7 @@ describe("policy pages and links", () => {
   });
 
   it("names the accepted payment methods", () => {
-    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "ACH", "Affirm", "Sunbit"]) {
+    for (const method of ["Visa", "Mastercard", "American Express", "Discover", "Apple Pay", "Google Pay", "ACH", "Affirm", "Sunbit"]) {
       expect(PAYMENT_METHODS_NOTICE).toContain(method);
     }
   });
